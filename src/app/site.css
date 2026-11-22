@@ -452,6 +452,10 @@
   transform-origin: 80% 100%;
 }
 
+.sv-front--bl {
+  transform-origin: 20% 100%;
+}
+
 @keyframes depth-back {
   from {
     translate: 0 0;
@@ -615,110 +619,136 @@
 }
 
 /* ============================================================
-   Engagements : un fil qui se plie en pictogrammes
+   Engagements : le fil du client, repris tel quel
    ============================================================ */
 
-.sv-wire__row {
-  /* Les deux extrémités du fil s'effacent. */
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-  view-timeline: --wire block;
+.sv-wire__stage {
+  /* Les unités cqw ci-dessous suivent la largeur du fil. */
+  container-type: inline-size;
 }
 
-.sv-wire__cell {
-  text-align: center;
+.sv-wire__full {
+  display: none;
 }
 
-.sv-wire__svg {
+.sv-wire__list {
+  display: grid;
+  gap: 2rem 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .sv-wire__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Écran étroit : une fenêtre de l'image par engagement, fondue sur les côtés. */
+.sv-wire__crop {
   display: block;
   width: 100%;
-  height: auto;
-  overflow: visible;
-  /* Le fil est posé sur la page : une ombre courte dessous, comme un fil de cuivre. */
-  filter: drop-shadow(0 3px 2px color-mix(in oklab, var(--olive) 22%, transparent));
-}
-
-.sv-wire__edge {
-  stroke: #7a2e15;
-  stroke-width: 6.4;
-}
-
-.sv-wire__core {
-  stroke: #c0623b;
-  stroke-width: 3.4;
-}
-
-.sv-wire__light {
-  stroke: #f2b999;
-  stroke-width: 1;
-  opacity: 0.55;
-  transform: translate(-1px, -1px);
-}
-
-.sv-wire__tick {
-  stroke: #a94725;
-  stroke-width: 1.4;
-  opacity: 0.8;
+  aspect-ratio: 500 / 230;
+  background-repeat: no-repeat;
+  background-size: 400% auto;
+  background-position: var(--crop) 0;
+  background-image: url("/img/photos/engagements-fil-2000.webp");
+  background-image: image-set(
+    url("/img/photos/engagements-fil-2000.avif") type("image/avif"),
+    url("/img/photos/engagements-fil-2000.webp") type("image/webp")
+  );
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
 
 .sv-wire__label {
-  margin: 0.15rem auto 0;
-  max-width: 12rem;
+  margin: 0.1rem auto 0;
+  max-width: 14rem;
+  text-align: center;
   font-family: var(--font-display);
-  font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+  font-size: clamp(1.25rem, 5vw, 1.5rem);
   font-weight: 500;
   line-height: 1.25;
   color: var(--olive);
   text-wrap: balance;
 }
 
-/* Au défilement, le fil se dessine d'un pictogramme à l'autre. */
-@keyframes wire-draw {
-  0% {
-    stroke-dashoffset: 1;
-    opacity: 0;
+@media (min-width: 1024px) {
+  .sv-wire__full {
+    display: block;
   }
-  2% {
-    opacity: 1;
+
+  .sv-wire__full img {
+    display: block;
+    width: 100%;
+    height: auto;
   }
-  100% {
-    stroke-dashoffset: 0;
-    opacity: 1;
+
+  /* Libellés centrés sous chaque pictogramme, aux positions exactes du visuel. */
+  .sv-wire__list {
+    position: relative;
+    display: block;
+    height: 7cqw;
+    margin-top: 0.2cqw;
+  }
+
+  .sv-wire__list li {
+    position: absolute;
+    top: 0;
+    left: var(--x);
+    width: 19cqw;
+    transform: translateX(-50%);
+  }
+
+  .sv-wire__crop {
+    display: none;
+  }
+
+  .sv-wire__label {
+    max-width: none;
+    margin: 0;
+    font-size: clamp(1.1rem, 1.9cqw, 1.5rem);
   }
 }
 
-@keyframes wire-fade {
+/* Au défilement, le fil se dévoile de gauche à droite, puis les libellés apparaissent. */
+@keyframes wire-wipe {
   from {
-    opacity: 0;
-    transform: scale(0.85);
+    clip-path: inset(0 100% 0 0);
   }
   to {
-    opacity: 1;
-    transform: none;
+    clip-path: inset(0 0 0 0);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .sv-wire [data-draw] {
-      stroke-dasharray: 1;
-      animation: wire-draw linear both;
-      animation-timeline: --wire;
-      animation-range: entry calc(var(--i, 0) * 11%) entry calc(52% + var(--i, 0) * 11%);
-    }
-
-    .sv-wire [data-fade] {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: wire-fade linear both;
-      animation-timeline: --wire;
-      animation-range: entry calc(var(--i, 0) * 11% + 25%) entry calc(60% + var(--i, 0) * 11%);
+    /* Écran étroit : chaque extrait se dévoile quand il entre dans l'écran. */
+    .sv-wire__crop {
+      animation: wire-wipe linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
     }
 
     .sv-wire__label {
       animation: reveal-up linear both;
-      animation-timeline: --wire;
-      animation-range: entry calc(var(--i, 0) * 11% + 20%) entry calc(60% + var(--i, 0) * 11%);
+      animation-timeline: view();
+      animation-range: entry 20% entry 100%;
+    }
+
+    @media (min-width: 1024px) {
+      .sv-wire__stage {
+        view-timeline: --wire block;
+      }
+
+      .sv-wire__full {
+        animation: wire-wipe linear both;
+        animation-timeline: --wire;
+        animation-range: cover 0% cover 30%;
+      }
+
+      .sv-wire__label {
+        animation-timeline: --wire;
+        animation-range: cover calc(10% + var(--i, 0) * 5%) cover calc(30% + var(--i, 0) * 3%);
+      }
     }
   }
 }
@@ -894,9 +924,11 @@
 }
 
 .sv-chip[aria-pressed="true"] {
+  /* Le choix actif est entouré d'un trait terracotta (1 px de bordure + 1 px d'anneau, sans décalage). */
   border-color: var(--terracotta);
-  background: var(--terracotta);
-  color: var(--ivory);
+  background: transparent;
+  color: var(--terracotta);
+  box-shadow: 0 0 0 1px var(--terracotta);
 }
 
 /* Photo agrandie (<dialog> natif). */

@@ -124,22 +124,23 @@ function zoneStyle(zone: SwayZone): CSSProperties {
 
 /**
  * Voiles de profondeur de champ (fabriqués par `npm run assets:profondeur`) : la photo elle-même,
- * floutée sur place près du feuillage de l'olivier (haut à gauche) et de la lavande (bas à droite),
- * et jamais sur la véranda. Ils font la taille de la photo et sont DANS son cadre : ils
+ * bien floutée sur place près du feuillage de l'olivier (haut à gauche), de la lavande (bas à droite)
+ * et du sol (bas à gauche), et jamais sur la véranda. Ils font la taille de la photo et sont DANS son cadre : ils
  * la suivent au défilement et dans son zoom lent, et se balancent comme les zones nettes voisines
  * (mêmes amplitude et rythme que `olivier-feuillage` et `lavande`). Pas de profondeur par décalage
  * indépendant : un flou qui glisse seul sur l'image se détache d'elle et ne paraît plus lui appartenir.
  */
 const FOREGROUNDS = [
-  { slug: "hero-voile-haut-gauche", className: "sv-front--tl", amp: 0.55, dur: 7.4, delay: -1.2 },
+  { slug: "hero-flou-haut-gauche", className: "sv-front--tl", amp: 0.55, dur: 7.4, delay: -1.2 },
   {
-    slug: "hero-voile-bas-droite",
+    slug: "hero-flou-bas-droite",
     className: "sv-front--br",
     amp: 0.9,
     dur: 4.3,
     delay: -2.9,
     skew: true,
   },
+  { slug: "hero-flou-bas-gauche", className: "sv-front--bl", amp: 0.5, dur: 6.2, delay: -4.4 },
 ] as const;
 
 /** Photo plein cadre du hero, avec les arbres, la lavande et les fleurs qui bougent doucement. */

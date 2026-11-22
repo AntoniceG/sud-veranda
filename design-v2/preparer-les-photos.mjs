@@ -19,15 +19,25 @@ const OUT = path.join(root, "public/img/photos");
 
 // Le hero est servi jusqu'à pleine largeur ; les autres photos s'affichent en tuiles (480, 960) et en
 // plein écran dans la visionneuse (1280). La carte a ses propres largeurs.
-const WIDTHS = { hero: [828, 1200, 1672], "carte-france": [700, 1050, 1402] };
+const WIDTHS = {
+  hero: [828, 1200, 1672],
+  "carte-france": [700, 1050, 1402],
+  "engagements-fil": [1000, 2000],
+};
 
 // La carte contient du texte et des contours fins : on la compresse beaucoup moins que les photos.
-const QUALITY = { "carte-france": { avif: 82, webp: 96 } };
+const QUALITY = {
+  "carte-france": { avif: 82, webp: 96 },
+  "engagements-fil": { avif: 84, webp: 96 },
+};
 const DEFAULT_QUALITY = { avif: 58, webp: 80 };
 const DEFAULT_WIDTHS = [480, 960, 1280];
 
 // Images dont le fond uni devient transparent (la carte se pose sur n'importe quelle section).
-const TRANSPARENT_BACKGROUND = new Set(["carte-france"]);
+const TRANSPARENT_BACKGROUND = new Set(["carte-france", "engagements-fil"]);
+
+// Dessins au trait sans aplat blanc à préserver : le fond devient transparent aussi à l'intérieur des formes.
+const CLEAR_INTERIORS = new Set(["engagements-fil"]);
 
 /**
  * Retire le fond uni qui entoure un dessin, sans toucher à l'intérieur (la neige blanche d'une carte
@@ -38,7 +48,7 @@ const TRANSPARENT_BACKGROUND = new Set(["carte-france"]);
  *      d'où la couleur d'origine. L'anti-crénelage est conservé ;
  *   3. plus loin du fond, les pixels restent intacts.
  */
-async function removeUniformBackground(input) {
+async function removeUniformBackground(input, { interiors = false } = {}) {
   const { data, info } = await input
     .clone()
     .removeAlpha()
@@ -71,9 +81,12 @@ async function removeUniformBackground(input) {
       Math.abs(data[p * 3 + 2] - bg[2]),
     ) <= TOLERANCE;
 
-  // 1. Fond relié au bord (remplissage par pile).
+  // 1. Fond relié au bord (remplissage par pile) ; ou tout le fond, y compris dans les formes.
   const outside = new Uint8Array(total);
   const stack = [];
+  if (interiors) {
+    for (let p = 0; p < total; p++) if (isBackground(p)) outside[p] = 1;
+  }
   const push = (p) => {
     if (!outside[p] && isBackground(p)) {
       outside[p] = 1;
@@ -152,14 +165,18 @@ async function removeUniformBackground(input) {
 }
 
 await mkdir(OUT, { recursive: true });
-const files = (await readdir(SOURCE)).filter((file) => /\.(png|jpe?g)$/i.test(file));
+// Sans argument : toutes les photos. Avec des noms (`npm run assets:photos -- hero carte-france`) : celles-là seulement.
+const only = process.argv.slice(2);
+const files = (await readdir(SOURCE)).filter(
+  (file) => /\.(png|jpe?g)$/i.test(file) && (only.length === 0 || only.includes(path.parse(file).name)),
+);
 
 for (const file of files) {
   const name = path.parse(file).name;
   const source = sharp(path.join(SOURCE, file));
   const { width = 0 } = await source.metadata();
   const original = TRANSPARENT_BACKGROUND.has(name)
-    ? await removeUniformBackground(source)
+    ? await removeUniformBackground(source, { interiors: CLEAR_INTERIORS.has(name) })
     : source;
   const widths = (WIDTHS[name] ?? DEFAULT_WIDTHS).filter((w) => w <= width);
   const quality = QUALITY[name] ?? DEFAULT_QUALITY;

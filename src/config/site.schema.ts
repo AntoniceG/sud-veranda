@@ -100,10 +100,6 @@ export const siteConfigSchema = z.object({
   }),
   certifications: z.object({
     decennale: z.object({ enabled: z.boolean() }),
-    /** Badge « Fabriqué en France » : logo du territoire fourni par le client, sinon silhouette de l'Hexagone. */
-    madeInFrance: z.object({
-      logo: z.object({ src: z.string().startsWith("/"), alt: z.string().min(2) }).nullable(),
-    }),
   }),
   legal: z.object({
     legalForm: orTodo(z.string().min(2)),

@@ -52,8 +52,6 @@ export const siteConfig = defineSiteConfig(
     },
     certifications: {
       decennale: { enabled: true },
-      // Logo du territoire français fourni par le client : { src: "/img/…", alt: "…" }.
-      madeInFrance: { logo: null },
     },
     legal: {
       legalForm: todo("forme juridique"),

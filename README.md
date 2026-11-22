@@ -32,8 +32,8 @@ npm run dev
   gratuite proche de la « Tiempos Headline » de ce site (police payante, non reprise). Pas d'italique.
 - Luxe, aéré, léger : filets fins, très peu d'ombres, sections ivoire et pierre en alternance, aucun
   grand bloc sombre en fin de page (appel final et pied de page sont clairs).
-- Tricolore : « Fabrication française » dans le fil des engagements (silhouette de l'Hexagone en attendant le logo
-  du client, `certifications.madeInFrance.logo`), petit drapeau sur les cartes des ateliers, et fine ligne
+- Tricolore : « Fabrication française » dans le fil des engagements (le visuel du client, repris tel quel :
+  `design-v2/photos-source/engagements-fil.png`), petit drapeau sur les cartes des ateliers, et fine ligne
   bleu-blanc-rouge (un tiers de la largeur, centrée) au pied de chaque photo du carrousel.
 - Finitions : photo en arche qui glisse doucement au défilement (parallaxe), médaillons aux trois arcs du
   soleil entre les sections, photos du carrousel agrandies en plein écran (`<dialog>` natif, flèches du clavier).

@@ -22,7 +22,7 @@ describe("contenus", () => {
   });
 
   it("a fabriqué les avant-plans flous du hero", () => {
-    for (const slug of ["hero-voile-haut-gauche", "hero-voile-bas-droite"]) {
+    for (const slug of ["hero-flou-haut-gauche", "hero-flou-bas-droite", "hero-flou-bas-gauche"]) {
       for (const format of ["avif", "webp"]) {
         expect(existsSync(`public/img/photos/${slug}.${format}`)).toBe(true);
       }

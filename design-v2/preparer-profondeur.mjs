@@ -1,8 +1,9 @@
 /**
- * Fabrique les deux voiles de « profondeur de champ » du hero à partir de la photo
+ * Fabrique les voiles de « profondeur de champ » du hero à partir de la photo
  * (design-v2/photos-source/hero.png) :
- *   - hero-voile-haut-gauche : le feuillage de l'olivier, légèrement flou, côté coin supérieur gauche ;
- *   - hero-voile-bas-droite  : la lavande, légèrement floue, côté coin inférieur droit.
+ *   - hero-flou-haut-gauche : le feuillage de l'olivier, bien flou, côté coin supérieur gauche ;
+ *   - hero-flou-bas-droite  : la lavande, bien floue, côté coin inférieur droit ;
+ *   - hero-flou-bas-gauche  : le sol du premier plan, flou, côté coin inférieur gauche.
  *
  * Chaque voile fait la taille exacte de la photo (1672 x 941) : c'est la photo elle-même, floutée sur
  * place, visible seulement près de son coin (voile radial elliptique) et JAMAIS sur la véranda (un
@@ -13,7 +14,8 @@
  * Si la photo change, recalculer VERANDA (repères en % : voir `node design-v2/grille-reperage.mjs`).
  *
  * Le navigateur garde les images /img/ une semaine : si le contenu change, CHANGER les noms de fichier
- * (ici : hero-avant-… puis hero-voile-…) et ceux de `FOREGROUNDS` dans hero-photo.tsx.
+ * (déjà fait : hero-avant-… puis hero-voile-… puis hero-flou-…) et ceux de `FOREGROUNDS` dans
+ * hero-photo.tsx.
  *
  * Usage : npm run assets:profondeur   (arrêter `npm run dev` avant, sous Windows)
  */
@@ -43,8 +45,8 @@ const VERANDA = [
 ].map(([x, y]) => [x * k, y * k]);
 
 /** Marge ajoutée autour de la véranda (le flou ne doit pas la frôler) et douceur du bord, en pixels. */
-const GUARD = 22;
-const FEATHER = 9;
+const GUARD = 30;
+const FEATHER = 13;
 
 /**
  * `ellipse` : rayons horizontal et vertical du voile (en pixels), centré sur le coin d'ancrage.
@@ -52,20 +54,28 @@ const FEATHER = 9;
  */
 const PLANES = [
   {
-    name: "hero-voile-haut-gauche",
+    name: "hero-flou-haut-gauche",
     corner: [0, 0],
-    ellipse: [980, 640],
-    blur: 6.5,
-    dim: 0.94,
+    ellipse: [1180, 780],
+    blur: 12,
+    dim: 0.93,
     saturation: 1.08,
   },
   {
-    name: "hero-voile-bas-droite",
+    name: "hero-flou-bas-droite",
     corner: [W, H],
-    ellipse: [820, 440],
-    blur: 6.5,
-    dim: 0.96,
+    ellipse: [1000, 560],
+    blur: 12,
+    dim: 0.95,
     saturation: 1.1,
+  },
+  {
+    name: "hero-flou-bas-gauche",
+    corner: [0, H],
+    ellipse: [760, 340],
+    blur: 11,
+    dim: 0.95,
+    saturation: 1.06,
   },
 ];
 
