@@ -22,7 +22,7 @@ const OUT = path.join(root, "public/img/photos");
 const WIDTHS = {
   hero: [828, 1200, 1672],
   "carte-france": [700, 1050, 1402],
-  "engagements-ligne": [1000, 2000],
+  "engagements-ligne": [2000],
 };
 
 // La carte contient du texte et des contours fins : on la compresse beaucoup moins que les photos.
@@ -48,6 +48,14 @@ const CLEAR_INTERIORS = new Set(["engagements-ligne"]);
  *     partir des pixels voisins.
  * Repères relevés sur le dessin d'origine (2000 x 230) : disque ajusté sur le contour du soleil.
  */
+/**
+ * Le fil des engagements est coupé en quatre morceaux (un par pictogramme) pour pouvoir écarter les
+ * pictogrammes sur les grands écrans. Aux trois coupes, relevées là où le fil est seul, droit et d'épaisseur
+ * régulière, une colonne d'un pixel est exportée (2 px de large, identique) : étirée à l'horizontale, elle
+ * prolonge le fil sans raccord visible (engagements-liaison-1, -2, -3). Colonnes en pixels de l'original.
+ */
+const LIAISONS = { "engagements-ligne": [611, 942, 1320] };
+
 const SUN_SEPARATION = {
   "engagements-ligne": {
     sun: { cx: 430, cy: 100, r: 77.8, half: 80 }, // `half` : demi-côté de l'image du soleil
@@ -400,6 +408,17 @@ for (const file of files) {
         .webp({ quality: 94, alphaQuality: 100, effort: 6 })
         .toFile(path.join(OUT, `${separation.output}.webp`));
       console.log(`${separation.output} : ${side} x ${side} px`);
+    }
+    for (const [index, x] of (LIAISONS[name] ?? []).entries()) {
+      const column = Buffer.alloc(2 * keyed.height * 4);
+      for (let y = 0; y < keyed.height; y++) {
+        const from = (y * keyed.width + x) * 4;
+        keyed.rgba.copy(column, y * 8, from, from + 4);
+        keyed.rgba.copy(column, y * 8 + 4, from, from + 4);
+      }
+      await sharp(column, { raw: { width: 2, height: keyed.height, channels: 4 } })
+        .webp({ lossless: true })
+        .toFile(path.join(OUT, `engagements-liaison-${index + 1}.webp`));
     }
     original = toSharp(keyed);
   }

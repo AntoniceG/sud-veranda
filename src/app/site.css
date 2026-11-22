@@ -622,10 +622,6 @@
    Engagements : le fil du client, repris tel quel
    ============================================================ */
 
-.sv-wire__row {
-  display: none;
-}
-
 .sv-wire__labels {
   margin-inline: auto;
   max-width: 78rem;
@@ -641,6 +637,12 @@
   .sv-wire__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+/* Réservés au grand écran. */
+.sv-wire__link,
+.sv-wire__piece {
+  display: none;
 }
 
 /* Écran étroit : une fenêtre de l'image par engagement (la fenêtre garde le format 500 x 230). */
@@ -681,7 +683,7 @@
   text-wrap: balance;
 }
 
-/* ---------- Le soleil du « 10 » : il sort du zéro ---------- */
+/* ---------- Le soleil du « 10 » : un simple rond jaune, qui sort du zéro ---------- */
 
 .sv-soleil {
   position: absolute;
@@ -689,100 +691,16 @@
   pointer-events: none;
 }
 
-.sv-soleil__aura,
-.sv-soleil__rays,
-.sv-soleil__halo,
-.sv-soleil__disc {
-  position: absolute;
-  inset: 0;
-  display: block;
-}
-
-.sv-soleil__disc img {
+.sv-soleil img {
   display: block;
   width: 100%;
   height: 100%;
 }
 
-/* Halo doré qui déborde du disque. */
-.sv-soleil__halo {
-  inset: -34%;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle closest-side,
-    rgb(244 196 80 / 0.5),
-    rgb(244 196 80 / 0.16) 55%,
-    rgb(244 196 80 / 0)
-  );
-}
-
-/* Rayons fins, de part et d'autre du bord du disque, qui s'effacent vers l'extérieur. */
-.sv-soleil__rays {
-  inset: -42%;
-  border-radius: 50%;
-  background: repeating-conic-gradient(
-    from 0deg,
-    rgb(228 179 66 / 0.62) 0deg 1.3deg,
-    transparent 1.3deg 15deg
-  );
-  -webkit-mask-image: radial-gradient(
-    circle closest-side,
-    transparent 56%,
-    #000 63%,
-    #000 68%,
-    transparent 96%
-  );
-  mask-image: radial-gradient(
-    circle closest-side,
-    transparent 56%,
-    #000 63%,
-    #000 68%,
-    transparent 96%
-  );
-}
-
-@keyframes sun-spin {
-  to {
-    transform: rotate(1turn);
-  }
-}
-
-@keyframes sun-breathe {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.04);
-  }
-}
-
-@keyframes sun-glow {
-  0%,
-  100% {
-    opacity: 0.55;
-    transform: scale(0.93);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.07);
-  }
-}
-
-@keyframes sun-shimmer {
-  0%,
-  100% {
-    opacity: 0.45;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
 /*
- * Le soleil sort du zéro : au départ il est petit et centré sur l'anneau du « 0 » (le décalage est la
- * distance entre le centre de l'anneau et celui du soleil, en % du côté du soleil), donc entièrement
- * caché derrière lui ; il glisse ensuite vers sa place en grandissant et apparaît en passant sous le trait.
+ * Au départ le soleil est petit et centré sur l'anneau du « 0 » (le décalage est la distance entre le
+ * centre de l'anneau et celui du soleil, en % du côté du soleil) : il est entièrement caché derrière lui.
+ * Il glisse ensuite vers sa place en grandissant, et apparaît en passant sous le trait du zéro.
  */
 @keyframes soleil-sortie {
   from {
@@ -793,125 +711,89 @@
   }
 }
 
-/* Rayons et halo n'arrivent qu'une fois le disque sorti. */
-@keyframes soleil-aura {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
 @media (min-width: 1024px) {
-  .sv-wire__row {
-    display: flex;
-    align-items: stretch;
-    justify-content: center;
-    overflow-x: clip;
-  }
-
-  .sv-wire__figure {
-    position: relative;
-    flex: 0 0 min(calc(100% - 3rem), 65rem);
-  }
-
-  .sv-wire__figure img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  /* Un trait fin prolonge chaque pointe du fil jusqu'au bord de la page (à la hauteur des pointes). */
-  .sv-wire__lead {
-    flex: 1 1 0;
-    min-width: 0;
-    background-repeat: no-repeat;
-    background-size: 100% 1px;
-    background-position: 0 80%;
-  }
-
-  .sv-wire__lead--left {
-    margin-right: -0.6rem;
-    transform-origin: 100% 50%;
-    background-image: linear-gradient(90deg, rgb(133 61 29 / 0), rgb(133 61 29 / 0.85));
-  }
-
-  .sv-wire__lead--right {
-    margin-left: -0.6rem;
-    transform-origin: 0 50%;
-    background-image: linear-gradient(90deg, rgb(133 61 29 / 0.85), rgb(133 61 29 / 0));
-  }
-
-  /* Libellés centrés sous chaque pictogramme, aux positions exactes du visuel. */
   .sv-wire__labels {
-    width: min(calc(100% - 3rem), 65rem);
+    width: calc(100% - 3rem);
     max-width: none;
     padding-inline: 0;
+    /* Les unités cqw ci-dessous suivent la largeur du fil. */
     container-type: inline-size;
   }
 
+  /*
+   * --s : taille d'un pixel de l'image d'origine à l'écran. Les pictogrammes gardent leur taille (0,52 px
+   * par pixel, soit 65 rem de fil) tant que la page est assez large, puis rétrécissent en gardant au moins
+   * 2 rem entre eux ; le reste de la largeur est comblé par des tronçons de fil étirés.
+   */
   .sv-wire__list {
-    position: relative;
-    display: block;
-    height: 5.8cqw;
-    margin-top: 0.2cqw;
-  }
-
-  .sv-wire__list li {
-    position: absolute;
-    top: 0;
-    left: var(--x);
-    width: 19cqw;
-    transform: translateX(-50%);
+    --s: min(0.52px, calc((100cqw - 6rem) / 2000));
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    margin-bottom: 3.6rem;
   }
 
   .sv-wire__crop {
     display: none;
   }
 
+  .sv-wire__item {
+    position: relative;
+    z-index: 1;
+    flex: none;
+    width: calc(var(--span) * var(--s));
+    height: calc(230 * var(--s));
+  }
+
+  .sv-wire__piece {
+    position: absolute;
+    inset: 0;
+    display: block;
+    background-repeat: no-repeat;
+    background-size: calc(2000 * var(--s)) 100%;
+    background-position: calc(var(--from) * var(--s) * -1) 0;
+    background-image: url("/img/photos/engagements-ligne-2000.webp");
+    background-image: image-set(
+      url("/img/photos/engagements-ligne-2000.avif") type("image/avif"),
+      url("/img/photos/engagements-ligne-2000.webp") type("image/webp")
+    );
+  }
+
+  /* Tronçon de fil étiré entre deux pictogrammes (il recouvre d'un pixel les morceaux voisins). */
+  .sv-wire__link {
+    display: block;
+    flex: 1 1 0;
+    min-width: 0;
+    height: calc(230 * var(--s));
+    margin-inline: -1px;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+  }
+
+  /* Libellé centré sous son pictogramme. */
   .sv-wire__label {
-    max-width: none;
-    margin: 0;
-    font-size: clamp(1.1rem, 1.9cqw, 1.4rem);
+    position: absolute;
+    top: 100%;
+    left: var(--at);
+    translate: -50% 0;
+    width: max-content;
+    max-width: 13rem;
+    margin: 0.3rem 0 0;
+    font-size: clamp(1.1rem, 1.5vw, 1.4rem);
   }
 }
 
 /* Au défilement, le fil se dévoile de gauche à droite, puis les libellés apparaissent. */
 @keyframes wire-wipe {
   from {
-    clip-path: inset(-50% 100% -50% 0);
+    clip-path: inset(-100% 100% -150% 0);
   }
   to {
-    clip-path: inset(-50% 0 -50% 0);
-  }
-}
-
-@keyframes wire-lead {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
+    clip-path: inset(-100% 0 -150% 0);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Le soleil vit en continu : rayons, halo et disque, chacun à son rythme. */
-  .sv-soleil__rays {
-    animation:
-      sun-spin 150s linear infinite,
-      sun-shimmer 6.5s ease-in-out infinite;
-  }
-
-  .sv-soleil__halo {
-    animation: sun-glow 6.5s ease-in-out infinite;
-  }
-
-  .sv-soleil__disc {
-    animation: sun-breathe 6.5s ease-in-out infinite;
-  }
-
   @supports (animation-timeline: view()) {
     /* Écran étroit : chaque extrait se dévoile quand il arrive vers le milieu de l'écran. */
     .sv-wire__crop {
@@ -927,12 +809,6 @@
       animation-range: cover 24% cover 50%;
     }
 
-    .sv-wire__crop .sv-soleil__aura {
-      animation: soleil-aura linear both;
-      animation-timeline: --crop;
-      animation-range: cover 42% cover 56%;
-    }
-
     .sv-wire__label {
       animation: reveal-up linear both;
       animation-timeline: view();
@@ -944,42 +820,24 @@
         view-timeline: --wire block;
       }
 
-      /* Le trait de gauche arrive, le fil se dessine, celui de droite repart. */
-      .sv-wire__lead--left {
-        animation: wire-lead linear both;
-        animation-timeline: --wire;
-        animation-range: cover 12% cover 24%;
-      }
-
-      .sv-wire__figure {
+      /* Le fil se dessine d'un bord de la page à l'autre. */
+      .sv-wire__list {
         animation: wire-wipe linear both;
         animation-timeline: --wire;
-        animation-range: cover 24% cover 58%;
-      }
-
-      .sv-wire__lead--right {
-        animation: wire-lead linear both;
-        animation-timeline: --wire;
-        animation-range: cover 56% cover 68%;
+        animation-range: cover 24% cover 60%;
       }
 
       /* Le soleil sort du zéro une fois le « 10 » dévoilé par le fil. */
-      .sv-wire__figure .sv-soleil {
+      .sv-wire__piece .sv-soleil {
         animation: soleil-sortie linear both;
         animation-timeline: --wire;
-        animation-range: cover 33% cover 56%;
-      }
-
-      .sv-wire__figure .sv-soleil__aura {
-        animation: soleil-aura linear both;
-        animation-timeline: --wire;
-        animation-range: cover 48% cover 62%;
+        animation-range: cover 33% cover 58%;
       }
 
       /* Chaque libellé apparaît quand le fil atteint son pictogramme. */
       .sv-wire__label {
         animation-timeline: --wire;
-        animation-range: cover calc(24% + 0.34 * var(--x)) cover calc(38% + 0.34 * var(--x));
+        animation-range: cover calc(24% + 0.36 * var(--x)) cover calc(38% + 0.36 * var(--x));
       }
     }
   }
@@ -1156,11 +1014,12 @@
 }
 
 .sv-chip[aria-pressed="true"] {
-  /* Le choix actif est entouré d'un trait terracotta (1 px de bordure + 1 px d'anneau, sans décalage). */
+  /* Plein, entouré d'un trait terracotta posé à quelques pixels (outline : aucun décalage de mise en page). */
   border-color: var(--terracotta);
-  background: transparent;
-  color: var(--terracotta);
-  box-shadow: 0 0 0 1px var(--terracotta);
+  background: var(--terracotta);
+  color: var(--ivory);
+  outline: 1.5px solid var(--terracotta);
+  outline-offset: 3px;
 }
 
 /* Photo agrandie (<dialog> natif). */
