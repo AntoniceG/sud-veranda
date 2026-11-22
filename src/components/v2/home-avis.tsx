@@ -58,25 +58,28 @@ export function HomeAvis() {
           <span className="text-sm text-olive">{GOOGLE_RATING.count} avis clients</span>
         </div>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-3 lg:gap-8">
-          {AVIS.map((avis, index) => (
-            <figure
-              key={avis.theme}
-              className="sv-card reveal flex flex-col p-8 md:p-9"
-              style={{ "--i": index, "--card-bg": "var(--ivory)" } as React.CSSProperties}
-            >
-              <Quote size={26} strokeWidth={1.3} className="text-sun" aria-hidden />
-              <blockquote className="mt-5 flex-1">
-                <p className="font-display text-[1.3rem] leading-snug font-medium text-olive">
-                  {avis.theme}
-                </p>
-                <p className="mt-3 leading-[1.75] text-olive-soft">{avis.text}</p>
-              </blockquote>
-              <figcaption className="mt-7 border-t border-line pt-4 text-[0.78rem] text-olive-soft">
-                Avis d&apos;exemple · {avis.project}
-              </figcaption>
-            </figure>
-          ))}
+        {/* Carrousel à défilement tactile (avec accroche) en dessous de 1024 px, trois colonnes au-delà. */}
+        <div className="reveal mt-14">
+          <div className="sv-avis" role="region" aria-label="Avis clients">
+            {AVIS.map((avis) => (
+              <figure
+                key={avis.theme}
+                className="sv-card flex flex-col p-7 md:p-9"
+                style={{ "--card-bg": "var(--ivory)" } as React.CSSProperties}
+              >
+                <Quote size={26} strokeWidth={1.3} className="text-sun" aria-hidden />
+                <blockquote className="mt-5 flex-1">
+                  <p className="font-display text-[1.3rem] leading-snug font-medium text-olive">
+                    {avis.theme}
+                  </p>
+                  <p className="mt-3 leading-[1.75] text-olive-soft">{avis.text}</p>
+                </blockquote>
+                <figcaption className="mt-7 border-t border-line pt-4 text-[0.78rem] text-olive-soft">
+                  Avis d&apos;exemple · {avis.project}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
         <p className="mt-8 text-center text-[0.8rem] text-olive-soft">
           Note et avis d&apos;exemple : à remplacer par la vraie note et des témoignages repris avec

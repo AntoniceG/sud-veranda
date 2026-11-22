@@ -25,8 +25,8 @@ function Tile({ item, onOpen, duplicate = false }: TileProps) {
       <PhotoImage
         slug={item.slug}
         alt=""
-        widths={[480, 960]}
-        sizes="(min-width: 768px) 26rem, 17rem"
+        widths={[480, 960, 1280]}
+        sizes="(min-width: 768px) 34rem, 20rem"
         objectPosition={item.objectPosition}
       />
       <span className="sv-tile__zoom" aria-hidden>
@@ -85,7 +85,7 @@ export function RoomGallery({ items }: RoomGalleryProps) {
       <div
         role="group"
         aria-label="Choisir une pièce"
-        className="container-page flex flex-wrap justify-center gap-2.5"
+        className="container-page flex flex-wrap justify-center gap-3"
       >
         <button
           type="button"

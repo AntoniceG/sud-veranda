@@ -167,13 +167,13 @@
     .reveal {
       animation: reveal-up linear both;
       animation-timeline: view();
-      animation-range: entry calc(var(--i, 0) * 5%) entry calc(60% + var(--i, 0) * 5%);
+      animation-range: entry calc(18% + var(--i, 0) * 5%) entry calc(82% + var(--i, 0) * 5%);
     }
 
     .reveal-fade {
       animation: reveal-fade linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 70%;
+      animation-range: entry 18% entry 85%;
     }
   }
 }
