@@ -3,10 +3,11 @@
  *   - hero-avant-haut-gauche : le feuillage de l'olivier, agrandi et flou, collé au coin supérieur gauche ;
  *   - hero-avant-bas-droite  : la lavande, agrandie et floue, collée au coin inférieur droit.
  *
- * Posés devant la photo nette et déplacés plus vite qu'elle au défilement, ils donnent une vraie
- * profondeur de champ (comme une branche floue devant l'objectif). Chaque image est découpée par un
- * voile radial : opaque dans le coin, transparente vers le centre. Pas de segmentation de la photo,
- * donc aucun doublon ni contour à retoucher.
+ * Posés dans le cadre de la photo (ils bougent avec elle, jamais indépendamment), ils donnent une
+ * profondeur de champ discrète : une branche légèrement floue devant l'objectif. Flou volontairement
+ * modéré : les formes des feuilles restent lisibles. Chaque image est découpée par un voile radial :
+ * opaque dans le coin, transparente vers le centre. Pas de segmentation de la photo, donc aucun
+ * contour à retoucher.
  *
  * Usage : npm run assets:profondeur   (arrêter `npm run dev` avant, sous Windows)
  */
@@ -31,17 +32,17 @@ const PLANES = [
     name: "hero-avant-haut-gauche",
     crop: { left: 0, top: 0, width: 560, height: 448 },
     anchor: { x: 0, y: 0 },
-    blur: 15,
-    dim: 0.78,
-    saturation: 1.12,
+    blur: 6,
+    dim: 0.92,
+    saturation: 1.1,
   },
   {
     name: "hero-avant-bas-droite",
     crop: { left: 1032, top: 700, width: 640, height: 241 },
     anchor: { x: 1, y: 1 },
-    blur: 13,
-    dim: 0.86,
-    saturation: 1.15,
+    blur: 5,
+    dim: 0.94,
+    saturation: 1.12,
   },
 ];
 

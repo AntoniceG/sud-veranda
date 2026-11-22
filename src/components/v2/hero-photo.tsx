@@ -122,6 +122,25 @@ function zoneStyle(zone: SwayZone): CSSProperties {
   } as CSSProperties;
 }
 
+/**
+ * Avant-plans légèrement flous (fabriqués par `npm run assets:profondeur`) : le feuillage de
+ * l'olivier en haut à gauche, la lavande en bas à droite. Ils sont DANS le cadre de la photo : ils
+ * la suivent au défilement et dans son zoom lent, et se balancent comme les zones nettes voisines
+ * (mêmes amplitude et rythme que `olivier-feuillage` et `lavande`). Pas de profondeur par décalage
+ * indépendant : un flou qui glisse seul sur l'image se détache d'elle et ne paraît plus lui appartenir.
+ */
+const FOREGROUNDS = [
+  { slug: "hero-avant-haut-gauche", className: "sv-front--tl", amp: 0.55, dur: 7.4, delay: -1.2 },
+  {
+    slug: "hero-avant-bas-droite",
+    className: "sv-front--br",
+    amp: 0.9,
+    dur: 4.3,
+    delay: -2.9,
+    skew: true,
+  },
+] as const;
+
 /** Photo plein cadre du hero, avec les arbres, la lavande et les fleurs qui bougent doucement. */
 export function HeroPhoto() {
   const { photo } = siteConfig.hero;
@@ -146,40 +165,31 @@ export function HeroPhoto() {
               style={zoneStyle(zone)}
             />
           ))}
+          {FOREGROUNDS.map((front) => (
+            <picture
+              key={front.slug}
+              className={`sv-front ${front.className}`}
+              data-skew={"skew" in front ? "" : undefined}
+              style={
+                {
+                  "--amp": `${front.amp}deg`,
+                  "--dur": `${front.dur}s`,
+                  "--delay": `${front.delay}s`,
+                } as CSSProperties
+              }
+            >
+              <source type="image/avif" srcSet={`/img/photos/${front.slug}.avif`} />
+              <source type="image/webp" srcSet={`/img/photos/${front.slug}.webp`} />
+              <img
+                src={`/img/photos/${front.slug}.webp`}
+                alt=""
+                width={1000}
+                height={800}
+                decoding="async"
+              />
+            </picture>
+          ))}
         </div>
-      </div>
-    </div>
-  );
-}
-
-/**
- * Avant-plans flous du hero : le feuillage de l'olivier en haut à gauche et la lavande en bas à
- * droite, agrandis et flous (fabriqués par `npm run assets:profondeur`). Ils se déplacent plus vite
- * que la photo au défilement, comme une branche floue devant l'objectif : c'est la profondeur.
- * À placer au-dessus du voile et sous le texte.
- */
-export function HeroFront() {
-  return (
-    <div className="sv-hero__front" aria-hidden>
-      <div className="sv-depth sv-depth--front">
-        {(
-          [
-            ["hero-avant-haut-gauche", "sv-front sv-front--tl"],
-            ["hero-avant-bas-droite", "sv-front sv-front--br"],
-          ] as const
-        ).map(([slug, className]) => (
-          <picture key={slug} className={className}>
-            <source type="image/avif" srcSet={`/img/photos/${slug}.avif`} />
-            <source type="image/webp" srcSet={`/img/photos/${slug}.webp`} />
-            <img
-              src={`/img/photos/${slug}.webp`}
-              alt=""
-              width={1000}
-              height={800}
-              decoding="async"
-            />
-          </picture>
-        ))}
       </div>
     </div>
   );

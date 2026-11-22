@@ -21,8 +21,8 @@ npm run dev
 - `npm run audit:seo` : audit du HTML prérendu (après un build).
 - `npm run assets:logo` : régénère les calques du logo, les icônes et l'image de partage depuis
   `design-v2/logo-source/` (arrêter `npm run dev` avant, sous Windows).
-- `npm run assets:profondeur` : fabrique les deux avant-plans flous du hero (feuillage et lavande) à partir
-  de la photo du hero. À relancer si la photo du hero change.
+- `npm run assets:profondeur` : fabrique les deux avant-plans légèrement flous du hero (feuillage et lavande) à
+  partir de la photo du hero. À relancer si la photo du hero change.
 - `npm run assets:photos` : fabrique les versions web (AVIF et WebP, plusieurs largeurs) de toutes les
   photos de `design-v2/photos-source/` vers `public/img/photos/`. Les originaux ne sont pas versionnés.
 
@@ -47,11 +47,11 @@ reste de la photo restent fixes. Les zones sont décrites dans `src/components/v
 (coordonnées en % de la photo). Pour une autre photo, générer la grille de repérage
 (`node design-v2/grille-reperage.mjs`) et recalculer ces zones.
 
-**Profondeur** : trois plans qui ne vont pas à la même vitesse quand on quitte le hero (timeline de
-défilement CSS, aucune bibliothèque). La photo recule (elle glisse de 5 % vers le bas), le texte garde la
-vitesse de la page, et deux avant-plans flous (le feuillage de l'olivier en haut à gauche, la lavande en bas à
-droite, tirés de la photo elle-même) filent vers le haut, comme une branche floue devant l'objectif. Aucun
-doublon : ils sont agrandis et floutés, jamais superposés à l'identique. Coupés avec « réduire les animations ».
+**Profondeur** : quand on quitte le hero, la photo recule légèrement (elle glisse de 5 % vers le bas,
+timeline de défilement CSS) pendant que le texte garde la vitesse de la page. Deux avant-plans légèrement
+flous, tirés de la photo elle-même (le feuillage de l'olivier en haut à gauche, la lavande en bas à droite),
+donnent une profondeur de champ discrète. Ils sont DANS le cadre de la photo : ils la suivent exactement au
+défilement et se balancent comme les zones nettes voisines. Coupé avec « réduire les animations ».
 
 Pour un écran 4K, fournir une photo plus grande que 1672 px : l'actuelle est légèrement
 agrandie au-delà de 1700 px de large.

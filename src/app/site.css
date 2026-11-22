@@ -339,8 +339,9 @@
   }
 }
 
-.sv-photo picture,
-.sv-photo picture img {
+/* Seule l'image de base remplit le cadre : les avant-plans (.sv-front) ont leur propre taille. */
+.sv-photo > picture:first-child,
+.sv-photo > picture:first-child img {
   position: absolute;
   inset: 0;
   display: block;
@@ -416,29 +417,22 @@
 }
 
 /*
- * Profondeur : trois plans qui ne bougent pas à la même vitesse quand on quitte le hero. La photo
- * recule (elle glisse de 5 % vers le bas), le texte garde la vitesse de la page, et les avant-plans
- * flous (feuillage et lavande) filent vers le haut. Même principe pour l'œil que la profondeur de
- * champ d'un objectif. La timeline est celle du défilement de la page : `view()` ne marcherait pas
- * ici, car `.sv-hero__media` (overflow: hidden) deviendrait lui-même le conteneur de défilement.
+ * Profondeur : la photo recule légèrement (elle glisse de 5 % vers le bas) quand on quitte le hero,
+ * pendant que le texte garde la vitesse de la page. Les avant-plans légèrement flous (feuillage et
+ * lavande) sont dans le cadre de la photo : ils la suivent exactement. La timeline est celle du
+ * défilement de la page : `view()` ne marcherait pas ici, car `.sv-hero__media` (overflow: hidden)
+ * deviendrait lui-même le conteneur de défilement.
  */
 .sv-depth {
   position: absolute;
   inset: 0;
 }
 
-.sv-hero__front {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-  container-type: size;
-}
-
 .sv-front {
   position: absolute;
   display: block;
+  pointer-events: none;
+  will-change: transform;
 }
 
 .sv-front img {
@@ -450,15 +444,16 @@
 .sv-front--tl {
   top: 0;
   left: 0;
-  width: 40cqw;
-  transform-origin: 0 0;
+  width: 38%;
+  /* Même point d'articulation que le feuillage net voisin : le tronc ne bouge pas. */
+  transform-origin: 9% 67%;
 }
 
 .sv-front--br {
   right: 0;
   bottom: 0;
-  width: 42cqw;
-  transform-origin: 100% 100%;
+  width: 36%;
+  transform-origin: 50% 100%;
 }
 
 @keyframes depth-back {
@@ -470,33 +465,14 @@
   }
 }
 
-@keyframes depth-front {
-  from {
-    translate: 0 0;
-  }
-  to {
-    translate: 0 -18%;
-  }
-}
-
-/* Les avant-plans respirent très lentement, comme du feuillage dans une brise légère. */
-@keyframes front-breathe {
-  0%,
-  100% {
-    transform: scale(1) rotate(0deg);
-  }
-  50% {
-    transform: scale(1.035) rotate(0.6deg);
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .sv-front--tl {
-    animation: front-breathe 13s ease-in-out infinite;
+  .sv-front {
+    animation: sway-rotate var(--dur, 6s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
   }
 
-  .sv-front--br {
-    animation: front-breathe 11s ease-in-out -4s infinite reverse;
+  .sv-front[data-skew] {
+    animation-name: sway-skew;
   }
 
   @supports (animation-timeline: scroll()) {
@@ -505,31 +481,6 @@
       animation-timeline: scroll(root block);
       animation-range: 0px 100svh;
     }
-
-    .sv-depth--front {
-      animation: depth-front linear both;
-      animation-timeline: scroll(root block);
-      animation-range: 0px 100svh;
-    }
-  }
-}
-
-@media (max-width: 899px) {
-  /* Mobile : les avant-plans suivent la hauteur de la photo, en plus grand pour rester lisibles. */
-  .sv-hero__front {
-    bottom: auto;
-    height: 66svh;
-    /* Se fond dans le bas comme la photo : pas de bord net là où le cadre s'arrête. */
-    -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
-    mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
-  }
-
-  .sv-front--tl {
-    width: 78cqw;
-  }
-
-  .sv-front--br {
-    width: 66cqw;
   }
 }
 
