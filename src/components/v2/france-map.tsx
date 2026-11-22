@@ -37,8 +37,8 @@ export function FranceMap() {
       <PhotoImage
         slug={slug}
         alt={alt}
-        widths={[700, 1402]}
-        sizes="(min-width: 640px) 30rem, 90vw"
+        widths={[700, 1050, 1402]}
+        sizes="(min-width: 1280px) 34rem, (min-width: 768px) 34rem, 90vw"
         width={width}
         height={height}
         className="h-auto w-full"

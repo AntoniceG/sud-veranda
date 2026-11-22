@@ -16,7 +16,7 @@ export const siteConfig = defineSiteConfig(
       legalName: todo("raison sociale"),
       tagline: "L'art de vivre, la lumière en plus.",
       description:
-        "Vérandas et extensions de maison sur mesure en Provence. Étude à domicile, démarches administratives et pose par un seul interlocuteur. Devis gratuit.",
+        "Vérandas et extensions de maison sur mesure en Provence. Étude à domicile, démarches administratives et pose par un seul interlocuteur. Étude gratuite.",
       colors: {
         ivory: "#F8F3E9",
         stone: "#E8DFD0",
@@ -138,7 +138,7 @@ export const siteConfig = defineSiteConfig(
         { label: "Votre projet", href: "/#methode" },
         { label: "Questions", href: "/#faq" },
       ],
-      quoteLabel: "Devis gratuit",
+      quoteLabel: "Étude gratuite",
       quoteHref: "/devis",
       callLabel: "Appeler",
     },

@@ -528,12 +528,14 @@
     0 46px 62px -34px color-mix(in oklab, var(--olive) 36%, transparent);
 }
 
-/* Médaillon de l'icône : bombé, avec un reflet en haut et une ombre portée dessous. */
+/* Médaillon : bombé, avec un reflet en haut et une ombre portée dessous. Un chiffre, pas un pictogramme. */
 .sv-badge__coin {
-  display: grid;
-  height: 3.5rem;
-  width: 3.5rem;
-  place-items: center;
+  display: flex;
+  height: 4rem;
+  width: 4rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   border-radius: 50%;
   color: var(--terracotta);
   background: radial-gradient(
@@ -547,6 +549,48 @@
     inset 0 -4px 7px color-mix(in oklab, var(--terracotta) 16%, transparent),
     0 0 0 1px color-mix(in oklab, var(--sun) 62%, transparent),
     0 8px 14px -6px color-mix(in oklab, var(--olive) 38%, transparent);
+}
+
+.sv-badge__num {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.sv-badge__unit {
+  margin-top: 0.15rem;
+  font-size: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+/* Badge d'atelier : texte à gauche, relié à la carte par un pointillé doré. */
+.sv-side {
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 1.7rem 1.6rem 1.6rem;
+  text-align: left;
+}
+
+@media (min-width: 1280px) {
+  .sv-side::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 3rem;
+    border-top: 1px dashed color-mix(in oklab, var(--terracotta) 55%, transparent);
+  }
+
+  .sv-side[data-side="left"]::after {
+    left: 100%;
+  }
+
+  .sv-side[data-side="right"]::after {
+    right: 100%;
+  }
 }
 
 /* ============================================================
@@ -899,6 +943,11 @@
   margin-bottom: 1.75rem;
 }
 
+/*
+ * Les photos et les textes suivent exactement la même courbe. Les étapes sont espacées de 62svh : quand
+ * l'étape i sort (progression 60 % à 76 %), l'étape i+1 entre (22 % à 38 %). La première est nette dès
+ * l'arrivée dans la section, la dernière reste nette jusqu'au bout.
+ */
 @keyframes journey-first {
   0%,
   60% {
@@ -912,10 +961,10 @@
 
 @keyframes journey-mid {
   0%,
-  24% {
+  22% {
     opacity: 0;
   }
-  40%,
+  38%,
   60% {
     opacity: 1;
   }
@@ -927,27 +976,49 @@
 
 @keyframes journey-last {
   0%,
-  24% {
+  22% {
     opacity: 0;
   }
-  40%,
+  38%,
   100% {
     opacity: 1;
   }
 }
 
-@keyframes journey-focus {
+@keyframes journey-focus-first {
   0%,
-  28% {
-    opacity: 0.32;
-  }
-  44%,
-  56% {
+  60% {
     opacity: 1;
   }
-  72%,
+  76%,
   100% {
-    opacity: 0.32;
+    opacity: 0.3;
+  }
+}
+
+@keyframes journey-focus {
+  0%,
+  22% {
+    opacity: 0.3;
+  }
+  38%,
+  60% {
+    opacity: 1;
+  }
+  76%,
+  100% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes journey-focus-last {
+  0%,
+  22% {
+    opacity: 0.3;
+  }
+  38%,
+  100% {
+    opacity: 1;
   }
 }
 
@@ -993,6 +1064,8 @@
 
     .sv-journey__steps {
       gap: 0;
+      /* Laisse la dernière étape arriver au centre de l'écran avant que la photo ne se libère. */
+      padding-bottom: 26svh;
     }
 
     .sv-journey__step {
@@ -1011,6 +1084,7 @@
 
     .sv-journey__step:nth-child(1) {
       view-timeline: --st1 block;
+      animation-name: journey-focus-first;
     }
     .sv-journey__step:nth-child(2) {
       view-timeline: --st2 block;
@@ -1020,6 +1094,7 @@
     }
     .sv-journey__step:nth-child(4) {
       view-timeline: --st4 block;
+      animation-name: journey-focus-last;
     }
 
     .sv-journey__photo:nth-child(1) {

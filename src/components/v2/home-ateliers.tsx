@@ -2,15 +2,46 @@ import { FranceMap } from "@/components/v2/france-map";
 import { FrFlag } from "@/components/v2/fr-flag";
 import { SectionOrnament } from "@/components/v2/section-ornament";
 import { siteConfig } from "@/config/site.config";
+import type { SupplierConfig } from "@/config/site.schema";
+import { cn } from "@/lib/utils";
 
 const { suppliers } = siteConfig;
 
+/** Badge d'un atelier partenaire : en relief comme les badges de confiance, relié à la carte par un pointillé doré. */
+function AtelierBadge({
+  partner,
+  side,
+  index,
+}: {
+  partner: SupplierConfig;
+  side: "left" | "right";
+  index: number;
+}) {
+  return (
+    <article
+      className={cn("sv-badge sv-side reveal", side === "left" ? "order-2 xl:order-1" : "order-3")}
+      data-side={side}
+      style={{ "--i": index } as React.CSSProperties}
+    >
+      <p className="flex items-center gap-2.5 text-[0.68rem] font-semibold tracking-[0.22em] text-terracotta uppercase">
+        <FrFlag className="h-[0.8rem] w-[1.2rem] rounded-[2px]" />
+        {partner.region}
+      </p>
+      <h3 className="font-display text-[1.55rem] leading-tight font-medium text-olive">
+        {partner.name}
+      </h3>
+      <p className="text-[0.92rem] leading-[1.7] text-olive-soft">{partner.description}</p>
+    </article>
+  );
+}
+
 /**
- * « Nos ateliers » : section resserrée. Titre centré, carte de France en relief fournie par le
- * client (étiquettes comprises), puis les deux ateliers partenaires en dessous, chacun avec un
- * petit drapeau tricolore à côté de sa région.
+ * « Fabrication française » : titre centré, la carte en relief fournie par le client au milieu,
+ * le badge d'Alu Glass à gauche et celui de Vérandas Leymarie à droite (sous la carte sur mobile).
  */
 export function HomeAteliers() {
+  const [left, right] = suppliers.partners;
+
   return (
     <section
       id="ateliers"
@@ -31,29 +62,12 @@ export function HomeAteliers() {
           </p>
         </div>
 
-        <div className="reveal-fade mx-auto mt-8 max-w-[32rem] md:mt-10">
-          <FranceMap />
-        </div>
-
-        <div className="mx-auto mt-8 grid max-w-3xl gap-5 md:grid-cols-2 md:gap-6">
-          {suppliers.partners.map((partner, index) => (
-            <article
-              key={partner.name}
-              className="sv-card reveal p-6 md:p-7"
-              style={{ "--i": index, "--card-bg": "var(--ivory)" } as React.CSSProperties}
-            >
-              <p className="flex items-center gap-2.5 text-[0.68rem] font-semibold tracking-[0.22em] text-terracotta uppercase">
-                <FrFlag className="h-[0.8rem] w-[1.2rem] rounded-[2px]" />
-                {partner.region}
-              </p>
-              <h3 className="mt-3 font-display text-[1.5rem] leading-tight font-medium text-olive">
-                {partner.name}
-              </h3>
-              <p className="mt-2 text-[0.95rem] leading-[1.7] text-olive-soft">
-                {partner.description}
-              </p>
-            </article>
-          ))}
+        <div className="mt-10 grid items-center gap-6 md:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_minmax(0,34rem)_minmax(0,1fr)] xl:gap-12">
+          {left ? <AtelierBadge partner={left} side="left" index={0} /> : null}
+          <div className="reveal-fade order-1 mx-auto w-full max-w-[34rem] md:col-span-2 xl:order-2 xl:col-span-1 xl:max-w-[34rem]">
+            <FranceMap />
+          </div>
+          {right ? <AtelierBadge partner={right} side="right" index={1} /> : null}
         </div>
       </div>
     </section>

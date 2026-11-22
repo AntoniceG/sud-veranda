@@ -395,8 +395,8 @@ export function QuoteForm({
 
       {isLast ? (
         <p className="mt-5 text-sm text-olive-soft">
-          {callbackDelay ? `Nous vous rappelons ${callbackDelay}. ` : ""}Sans engagement, devis
-          gratuit.
+          {callbackDelay ? `Nous vous rappelons ${callbackDelay}. ` : ""}Étude gratuite et sans
+          engagement.
         </p>
       ) : null}
     </form>

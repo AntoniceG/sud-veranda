@@ -19,7 +19,11 @@ const OUT = path.join(root, "public/img/photos");
 
 // Le hero est servi jusqu'à pleine largeur ; les autres photos s'affichent en tuiles (480, 960) et en
 // plein écran dans la visionneuse (1280). La carte a ses propres largeurs.
-const WIDTHS = { hero: [828, 1200, 1672], "carte-france": [700, 1402] };
+const WIDTHS = { hero: [828, 1200, 1672], "carte-france": [700, 1050, 1402] };
+
+// La carte contient du texte et des contours fins : on la compresse beaucoup moins que les photos.
+const QUALITY = { "carte-france": { avif: 82, webp: 96 } };
+const DEFAULT_QUALITY = { avif: 58, webp: 80 };
 const DEFAULT_WIDTHS = [480, 960, 1280];
 
 // Images dont le fond uni devient transparent (la carte se pose sur n'importe quelle section).
@@ -158,16 +162,19 @@ for (const file of files) {
     ? await removeUniformBackground(source)
     : source;
   const widths = (WIDTHS[name] ?? DEFAULT_WIDTHS).filter((w) => w <= width);
+  const quality = QUALITY[name] ?? DEFAULT_QUALITY;
 
   for (const w of widths) {
-    const resized = original.clone().resize({ width: w });
+    // Les versions réduites de la carte sont légèrement accentuées : texte et contours restent nets.
+    let resized = original.clone().resize({ width: w });
+    if (name in QUALITY && w < width) resized = resized.sharpen({ sigma: 0.8, m1: 0.6, m2: 1.6 });
     await resized
       .clone()
-      .avif({ quality: 58, effort: 5 })
+      .avif({ quality: quality.avif, effort: 6 })
       .toFile(path.join(OUT, `${name}-${w}.avif`));
     await resized
       .clone()
-      .webp({ quality: 80, effort: 5 })
+      .webp({ quality: quality.webp, effort: 6 })
       .toFile(path.join(OUT, `${name}-${w}.webp`));
   }
   console.log(`${name} : ${widths.join(", ")} px`);

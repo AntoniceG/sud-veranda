@@ -1,25 +1,27 @@
 /**
- * Note affichée sur la fiche Google Maps de l'entreprise (relevée le 22 novembre 2026). À mettre à
- * jour avant le lancement : ces chiffres bougent. Google précise que les avis ne sont pas vérifiés.
+ * Note affichée dans la section avis de la MAQUETTE : valeur d'exemple (4,7), qui n'est pas la
+ * note réelle de l'entreprise. La fiche Google existante a changé de mains : ses chiffres ne
+ * décrivent plus l'entreprise actuelle. Cette note, comme les avis ci-dessous, disparaît du site
+ * publié dès que `demo` passe à `false` : elle ne doit jamais être mise en ligne telle quelle.
+ * Pour le site client : remplacer par la vraie note (ou le widget Google) et de vrais témoignages.
  */
 export const GOOGLE_RATING = {
-  score: 4.2,
+  score: 4.7,
   count: 77,
-  url: "https://www.google.com/maps/place/Sud+V%C3%A9randa/@43.4172169,5.3666249,17z",
+  demo: true,
 } as const;
 
 export interface AvisResume {
   /** Idée forte de l'avis, en titre. */
   theme: string;
-  /** Résumé rédigé à partir d'un avis publié sur Google (pas une citation) : sans nom ni marque. */
+  /** Avis d'exemple rédigé pour la maquette : sans nom ni marque. */
   text: string;
   project: string;
 }
 
 /**
- * Résumés de bons avis publiés sur la fiche Google de l'entreprise, reformulés (jamais cités mot
- * pour mot) et sans nom de client. Pour le site client : remplacer par de vrais témoignages, repris
- * avec l'accord de leurs auteurs, ou par le widget Google. Masqués sur le site publié dès que `demo`
+ * Avis d'EXEMPLE pour la maquette (reformulés, sans nom de client). À remplacer par de vrais
+ * témoignages, repris avec l'accord de leurs auteurs. Masqués sur le site publié dès que `demo`
  * passe à `false`.
  */
 export const AVIS: readonly AvisResume[] = [

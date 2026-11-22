@@ -54,7 +54,7 @@ agrandie au-delà de 1700 px de large.
 | ----------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------ |
 | Photo du hero           | Photo d'ambiance fournie                           | Remplacer `design-v2/photos-source/hero.png`, relancer `npm run assets:photos` |
 | « Pièce par pièce » (carrousel) | 10 photos d'ambiance (`demo: true`), filtrables par pièce | Ajouter les vraies photos de chantier dans `src/lib/v2/realisations.ts`   |
-| Avis                    | Note Google réelle (4,2, 77 avis) + 3 résumés d'avis | Actualiser `GOOGLE_RATING` ; remplacer les résumés par des témoignages repris avec accord |
+| Avis                    | Note d'exemple 4,7 et 3 avis d'exemple (démo uniquement) | Vraie note (ou widget Google) et témoignages repris avec accord |
 | Carte des ateliers      | Carte en relief fournie (`carte-france.png`), fond retiré | Remplacer le fichier source, relancer `npm run assets:photos`         |
 | Coordonnées             | Téléphone et adresse de la fiche Google ; e-mail d'exemple | Confirmer, renseigner l'e-mail dans `site.config.ts`              |
 | Logo                    | Détouré depuis les PNG du client, arcs rotatifs    | Remplacer par du vrai vectoriel (SVG) dès qu'il existe                         |

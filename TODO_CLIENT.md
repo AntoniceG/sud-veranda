@@ -22,9 +22,8 @@ Le build de production (`SITE_ENV=production`) échoue tant qu'une valeur `todo(
 - [ ] Photo du hero en plus haute définition (2560 px de large) si possible
 - [ ] Image de la carte de France en relief, si elle remplace la version vectorielle (`suppliers.mapImage`)
 - [ ] Logo en vrai vectoriel (SVG)
-- [ ] Témoignages clients réels, repris avec l'accord de leurs auteurs (ou widget Google), à la place des
-      résumés d'avis de `src/lib/v2/avis.ts` ; actualiser la note Google (`GOOGLE_RATING`)
-- [ ] Logo du territoire français pour le badge « Fabriqué en France » (`certifications.madeInFrance.logo`)
+- [ ] Vraie note et vrais témoignages, repris avec l'accord de leurs auteurs (ou widget Google) : la note
+      4,7 et les 3 avis de `src/lib/v2/avis.ts` sont des exemples de maquette, masqués une fois `demo: false`
 
 À brancher avant le lancement :
 

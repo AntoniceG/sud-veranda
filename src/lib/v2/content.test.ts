@@ -34,8 +34,9 @@ describe("contenus", () => {
     }
   });
 
-  it("affiche la vraie note Google, jamais arrondie à la hausse", () => {
-    expect(GOOGLE_RATING.score).toBeLessThanOrEqual(4.2);
+  it("garde la note d'exemple de la maquette réservée au mode démo", () => {
+    expect(GOOGLE_RATING.demo).toBe(true);
+    expect(GOOGLE_RATING.score).toBeLessThanOrEqual(5);
     expect(GOOGLE_RATING.count).toBeGreaterThan(0);
   });
 

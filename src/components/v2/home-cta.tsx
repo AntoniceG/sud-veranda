@@ -50,7 +50,7 @@ export function HomeCta() {
 
       <div className="relative container-page">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow eyebrow-centered">Devis gratuit</p>
+          <p className="eyebrow eyebrow-centered">Étude gratuite</p>
           <h2
             id="cta-title"
             className="reveal mt-6 section-title text-[clamp(2.2rem,4.8vw,3.8rem)]"

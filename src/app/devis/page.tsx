@@ -10,8 +10,8 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 const { brand, contact, promise } = siteConfig;
 
 export const metadata: Metadata = pageMetadata({
-  title: "Devis gratuit",
-  description: `Décrivez votre projet de véranda ou d'extension en ${siteConfig.area.region} : ${brand.name} vous rappelle et vous remet un devis détaillé et gratuit.`,
+  title: "Étude gratuite",
+  description: `Décrivez votre projet de véranda ou d'extension en ${siteConfig.area.region} : ${brand.name} vous rappelle pour une étude gratuite, puis vous remet un devis détaillé.`,
   path: "/devis",
 });
 
@@ -26,7 +26,7 @@ export default function QuotePage() {
       text: "Pour échanger de vive voix sur votre maison et vos envies.",
     },
     {
-      title: "Étude à domicile et devis gratuit",
+      title: "Étude à domicile gratuite",
       text: "Nous venons chez vous, puis nous vous remettons un devis détaillé.",
     },
   ];
@@ -36,13 +36,13 @@ export default function QuotePage() {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Accueil", path: "/" },
-          { name: "Devis gratuit", path: "/devis" },
+          { name: "Étude gratuite", path: "/devis" },
         ])}
       />
       <section className="bg-stone pt-32 pb-14 md:pt-44 md:pb-20">
         <div className="container-page">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="eyebrow">Devis gratuit</p>
+            <p className="eyebrow">Étude gratuite</p>
             <h1 className="mt-5 section-title text-[clamp(2.4rem,6vw,4.6rem)]">
               Parlons de votre <em>projet</em>
             </h1>

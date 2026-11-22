@@ -97,7 +97,7 @@ export function renderConfirmationEmail(brand: EmailBrand, data: LeadEmailData):
     brand,
     `${callback} pour parler de votre projet de ${data.projectLabel.toLowerCase()}.`,
     `<h1 style="margin:0 0 16px;font-family:Georgia,'Times New Roman',serif;font-size:26px;line-height:1.25;color:${COLORS.terracotta};font-weight:normal;">Merci ${escapeHtml(firstName)}, votre demande est bien reçue.</h1>
-<p style="margin:0 0 16px;font-size:15px;line-height:1.6;">${escapeHtml(callback)} pour échanger de vive voix sur votre projet, puis préparer un devis détaillé et gratuit.</p>
+<p style="margin:0 0 16px;font-size:15px;line-height:1.6;">${escapeHtml(callback)} pour échanger de vive voix sur votre projet, puis organiser votre étude gratuite et préparer votre devis.</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${COLORS.stone};border-radius:4px;margin:20px 0;">
 <tr><td style="padding:16px 20px;font-size:14px;line-height:1.7;">
 <strong>Votre référence :</strong> ${escapeHtml(data.ref)}<br />
@@ -110,7 +110,7 @@ ${phoneLine}`,
 
   const text = [
     `Merci ${firstName}, votre demande est bien reçue.`,
-    `${callback} pour échanger sur votre projet, puis préparer un devis détaillé et gratuit.`,
+    `${callback} pour échanger sur votre projet, puis organiser votre étude gratuite et préparer votre devis.`,
     "",
     `Référence : ${data.ref}`,
     `Projet : ${data.projectLabel}`,
@@ -121,7 +121,7 @@ ${phoneLine}`,
   ].join("\n");
 
   return {
-    subject: `${brand.name} — votre demande de devis (${data.ref})`,
+    subject: `${brand.name} — votre demande d'étude (${data.ref})`,
     html,
     text,
     inlineImages: inlineLogo(),
