@@ -76,10 +76,7 @@ export default function QuotePage() {
             <ol className="mt-6 space-y-6">
               {nextSteps.map((item, index) => (
                 <li key={item.title} className="flex gap-4">
-                  <span
-                    aria-hidden
-                    className="w-10 shrink-0 font-display text-3xl text-terracotta italic"
-                  >
+                  <span aria-hidden className="w-10 shrink-0 font-display text-3xl text-terracotta">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <div>

@@ -111,8 +111,16 @@ export const siteConfigSchema = z.object({
     callbackDelay: orTodo(z.string().min(2)),
   }),
   hero: z.object({
-    /** Photo du hero (chemin sous /public). `null` : scène illustrée en attendant la vraie photo. */
-    photo: z.object({ src: z.string().startsWith("/"), alt: z.string().min(5) }).nullable(),
+    /**
+     * Photo du hero : nom de base des fichiers fabriqués par `npm run assets:photos`
+     * (public/img/photos/<slug>-<largeur>.avif|webp, au format 1672 x 941), texte alternatif, et
+     * point de la photo gardé au centre sur mobile (0 = gauche, 1 = droite).
+     */
+    photo: z.object({
+      slug: z.string().regex(/^[a-z0-9-]+$/),
+      alt: z.string().min(5),
+      focusX: z.number().min(0).max(1),
+    }),
   }),
   services: z.array(serviceSchema).min(1),
   suppliers: z.object({

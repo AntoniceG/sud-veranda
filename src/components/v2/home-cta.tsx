@@ -7,23 +7,23 @@ import { cn } from "@/lib/utils";
 
 const { contact, nav, promise } = siteConfig;
 
-/** Appel à l'action final : un grand soleil aux arcs lents, le devis et le téléphone. */
+/** Appel à l'action final : clair et aéré, avec de grands arcs dorés très discrets derrière le texte. */
 export function HomeCta() {
   const phoneDisplay = realValue(contact.phone.display);
   const phoneE164 = realValue(contact.phone.e164);
   const callbackDelay = realValue(promise.callbackDelay);
 
   return (
-    <section className="sv-cta sv-grain py-24 md:py-32" aria-labelledby="cta-title">
+    <section className="sv-cta bg-ivory py-28 md:py-40" aria-labelledby="cta-title">
       <svg className="sv-cta__sun" viewBox="0 0 800 800" aria-hidden>
         <g fill="none" stroke="#E4B342" strokeLinecap="round">
           <circle
             cx="400"
             cy="400"
             r="150"
-            strokeWidth="3"
+            strokeWidth="1.6"
             strokeDasharray="620 322"
-            strokeOpacity=".9"
+            strokeOpacity=".4"
           />
         </g>
         <g fill="none" stroke="#E4B342" strokeLinecap="round">
@@ -31,9 +31,9 @@ export function HomeCta() {
             cx="400"
             cy="400"
             r="215"
-            strokeWidth="2.5"
+            strokeWidth="1.4"
             strokeDasharray="860 490"
-            strokeOpacity=".65"
+            strokeOpacity=".28"
           />
         </g>
         <g fill="none" stroke="#E4B342" strokeLinecap="round">
@@ -41,27 +41,24 @@ export function HomeCta() {
             cx="400"
             cy="400"
             r="280"
-            strokeWidth="2"
+            strokeWidth="1.2"
             strokeDasharray="1100 660"
-            strokeOpacity=".4"
+            strokeOpacity=".18"
           />
         </g>
       </svg>
 
       <div className="relative container-page">
-        <div className="max-w-2xl">
-          <p className="inline-flex items-center gap-3 text-xs font-semibold tracking-[0.26em] text-sun uppercase">
-            <span className="h-px w-8 bg-sun" aria-hidden />
-            Devis gratuit
-          </p>
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="eyebrow eyebrow-centered">Devis gratuit</p>
           <h2
             id="cta-title"
-            className="reveal mt-6 font-display text-[clamp(2.2rem,5vw,4.2rem)] leading-[1.05] tracking-[-0.012em] text-ivory"
+            className="reveal mt-6 section-title text-[clamp(2.2rem,4.8vw,3.8rem)]"
           >
-            Et si votre pièce préférée <em className="text-sun">était encore à dessiner ?</em>
+            Et si votre pièce préférée <em>était encore à dessiner ?</em>
           </h2>
           <p
-            className="reveal mt-6 max-w-xl text-lg leading-relaxed text-ivory/80"
+            className="reveal mx-auto mt-7 max-w-xl text-[1.05rem] leading-[1.8] text-olive/80"
             style={{ "--i": 1 } as React.CSSProperties}
           >
             Parlez-nous de votre maison et de vos envies.{" "}
@@ -69,7 +66,7 @@ export function HomeCta() {
             pour fixer l&apos;étude à domicile, gratuite et sans engagement.
           </p>
           <div
-            className="reveal mt-9 flex flex-col gap-3 sm:flex-row"
+            className="reveal mt-10 flex flex-col justify-center gap-3 sm:flex-row"
             style={{ "--i": 2 } as React.CSSProperties}
           >
             <Link
@@ -81,7 +78,7 @@ export function HomeCta() {
             {phoneDisplay && phoneE164 ? (
               <a
                 href={`tel:${phoneE164}`}
-                className={cn(buttonVariants({ variant: "ghost", size: "lg" }))}
+                className={cn(buttonVariants({ variant: "secondary", size: "lg" }))}
               >
                 <Phone aria-hidden /> {phoneDisplay}
               </a>

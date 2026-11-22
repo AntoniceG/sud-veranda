@@ -12,24 +12,24 @@ export function HomeAvis() {
   const hasExamples = items.some((avis) => avis.fictif);
 
   return (
-    <section className="bg-ivory py-24 md:py-32" aria-labelledby="avis-title">
+    <section className="bg-stone py-24 md:py-36" aria-labelledby="avis-title">
       <div className="container-page">
-        <div className="reveal max-w-3xl">
-          <p className="eyebrow">Ils nous ont fait confiance</p>
+        <div className="reveal mx-auto max-w-3xl text-center">
+          <p className="eyebrow eyebrow-centered">Ils nous ont fait confiance</p>
           <h2 id="avis-title" className="mt-5 section-title">
             La lumière, <em>c&apos;est ce qu&apos;ils racontent.</em>
           </h2>
         </div>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-3">
+        <div className="mt-16 grid gap-6 lg:grid-cols-3 lg:gap-8">
           {items.map((avis, index) => (
             <figure
               key={avis.author}
-              className="sv-card reveal flex flex-col p-8"
-              style={{ "--i": index, "--card-bg": "var(--stone)" } as React.CSSProperties}
+              className="sv-card reveal flex flex-col p-8 md:p-9"
+              style={{ "--i": index, "--card-bg": "var(--ivory)" } as React.CSSProperties}
             >
-              <Quote size={30} strokeWidth={1.4} className="text-sun" aria-hidden />
-              <blockquote className="mt-5 flex-1 font-display text-xl leading-relaxed text-olive">
+              <Quote size={28} strokeWidth={1.3} className="text-sun" aria-hidden />
+              <blockquote className="mt-5 flex-1 font-display text-[1.25rem] leading-[1.6] text-olive">
                 {avis.text}
               </blockquote>
               <figcaption className="mt-7 border-t border-line pt-5 text-sm">
@@ -44,7 +44,7 @@ export function HomeAvis() {
         </div>
 
         {hasExamples ? (
-          <p className="mt-6 text-sm text-olive-soft">
+          <p className="mt-8 text-center text-[0.8rem] text-olive-soft">
             Avis d&apos;exemple : à remplacer par les témoignages de vos clients.
           </p>
         ) : null}

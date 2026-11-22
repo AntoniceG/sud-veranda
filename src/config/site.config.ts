@@ -65,9 +65,12 @@ export const siteConfig = defineSiteConfig(
     },
     promise: { callbackDelay: "sous 24 h ouvrées" },
     hero: {
-      // Dès que la photo d'une extension sur villa provençale est livrée : la déposer dans
-      // public/img/ et renseigner { src: "/img/hero-villa.jpg", alt: "…" } ici.
-      photo: null,
+      // Photo d'une extension vitrée sur bastide provençale (design-v2/photos-source/hero.png).
+      photo: {
+        slug: "hero",
+        alt: "Extension vitrée d'une bastide provençale, entre oliviers, cyprès et lavande, éclairée par le soleil",
+        focusX: 0.62,
+      },
     },
     services: [
       {

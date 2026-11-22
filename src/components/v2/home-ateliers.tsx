@@ -1,74 +1,61 @@
-import { Gem } from "lucide-react";
 import { FranceMap } from "@/components/v2/france-map";
+import { FrFlag } from "@/components/v2/fr-flag";
 import { siteConfig } from "@/config/site.config";
 
 const { suppliers } = siteConfig;
 
-/** « Nos ateliers » : les fabricants partenaires et la carte de France en relief. */
+/**
+ * « Nos ateliers » : titre centré, carte de France en relief centrée, puis la localisation des
+ * ateliers partenaires en dessous (un drapeau tricolore à côté de chaque région).
+ */
 export function HomeAteliers() {
   return (
     <section
       id="ateliers"
-      className="overflow-hidden bg-ivory py-24 md:py-32"
+      className="overflow-hidden bg-stone py-24 md:py-36"
       aria-labelledby="ateliers-title"
     >
-      <div className="container-page grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
-        <div className="lg:col-span-6">
-          <p className="reveal eyebrow">Nos ateliers partenaires</p>
-          <h2
-            id="ateliers-title"
-            className="reveal mt-5 section-title"
-            style={{ "--i": 1 } as React.CSSProperties}
-          >
+      <div className="container-page">
+        <div className="reveal mx-auto max-w-3xl text-center">
+          <p className="eyebrow eyebrow-centered">Nos ateliers partenaires</p>
+          <h2 id="ateliers-title" className="mt-5 section-title">
             Deux ateliers français, <em>un seul niveau d&apos;exigence.</em>
           </h2>
-          <p
-            className="reveal mt-7 max-w-xl text-lg leading-relaxed text-olive/85"
-            style={{ "--i": 2 } as React.CSSProperties}
-          >
+          <p className="mx-auto mt-7 max-w-xl text-[1.05rem] leading-[1.8] text-olive/80">
             Nous ne fabriquons pas : nous choisissons. Pour chaque projet, Sud Véranda s&apos;appuie
             sur l&apos;atelier dont le savoir-faire correspond le mieux à votre architecture.
           </p>
-
-          <div className="mt-10 grid gap-5 sm:grid-cols-2">
-            {suppliers.partners.map((partner, index) => (
-              <article
-                key={partner.name}
-                className="sv-card reveal p-6 md:p-7"
-                style={{ "--i": index + 2, "--card-bg": "var(--stone)" } as React.CSSProperties}
-              >
-                <p className="text-[0.7rem] font-semibold tracking-[0.22em] text-terracotta uppercase">
-                  Atelier {String(index + 1).padStart(2, "0")} · {partner.region}
-                </p>
-                <h3 className="mt-3 font-display text-[1.65rem] leading-tight text-olive">
-                  {partner.name}
-                </h3>
-                <p className="mt-3 text-[0.95rem] leading-relaxed text-olive-soft">
-                  {partner.description}
-                </p>
-              </article>
-            ))}
-          </div>
-
-          <div
-            className="reveal mt-8 flex items-start gap-4 rounded-[0.375rem] border border-line p-5"
-            style={{ "--i": 4 } as React.CSSProperties}
-          >
-            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-stone text-terracotta">
-              <Gem size={20} strokeWidth={1.6} aria-hidden />
-            </span>
-            <p className="font-display text-xl leading-snug text-olive">
-              Le détail fait la différence :{" "}
-              <em className="text-terracotta">
-                rails encastrés, profilés fins, vitrages grande hauteur.
-              </em>
-            </p>
-          </div>
         </div>
 
-        <div className="reveal-fade lg:col-span-6">
+        <div className="reveal-fade mx-auto mt-10 max-w-[34rem] md:mt-14">
           <FranceMap />
         </div>
+
+        <div className="mx-auto mt-12 grid max-w-4xl gap-6 md:grid-cols-2 md:gap-8">
+          {suppliers.partners.map((partner, index) => (
+            <article
+              key={partner.name}
+              className="sv-card reveal p-8 md:p-9"
+              style={{ "--i": index, "--card-bg": "var(--ivory)" } as React.CSSProperties}
+            >
+              <p className="flex items-center gap-2.5 text-[0.7rem] font-semibold tracking-[0.22em] text-terracotta uppercase">
+                <FrFlag className="h-[0.8rem] w-[1.2rem] rounded-[2px]" />
+                Atelier {String(index + 1).padStart(2, "0")} · {partner.region}
+              </p>
+              <h3 className="mt-4 font-display text-[1.7rem] leading-tight font-medium text-olive">
+                {partner.name}
+              </h3>
+              <p className="mt-3 leading-[1.75] text-olive-soft">{partner.description}</p>
+            </article>
+          ))}
+        </div>
+
+        <p className="reveal mx-auto mt-12 max-w-2xl text-center font-display text-[1.35rem] leading-snug text-olive">
+          Le détail fait la différence :{" "}
+          <span className="text-terracotta">
+            rails encastrés, profilés fins, vitrages grande hauteur.
+          </span>
+        </p>
       </div>
     </section>
   );

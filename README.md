@@ -21,21 +21,44 @@ npm run dev
 - `npm run audit:seo` : audit du HTML prérendu (après un build).
 - `npm run assets:logo` : régénère les calques du logo, les icônes et l'image de partage depuis
   `design-v2/logo-source/` (arrêter `npm run dev` avant, sous Windows).
+- `npm run assets:photos` : fabrique les versions web (AVIF et WebP, plusieurs largeurs) de toutes les
+  photos de `design-v2/photos-source/` vers `public/img/photos/`. Les originaux ne sont pas versionnés.
+
+## Typographie et direction artistique
+
+- **Inter** pour le texte (comme vie-veranda.com) et **Newsreader** pour les titres, une serif
+  gratuite proche de la « Tiempos Headline » de ce site (police payante, non reprise). Pas d'italique.
+- Luxe, aéré, léger : filets fins, très peu d'ombres, sections ivoire et pierre en alternance, aucun
+  grand bloc sombre en fin de page (appel final et pied de page sont clairs).
+- Drapeau tricolore : 4e badge « Fabriqué en France », cartes des ateliers, et fine ligne bleu-blanc-rouge
+  au pied de chaque photo du carrousel.
+
+## Le hero : une photo, des arbres qui bougent
+
+La photo (`design-v2/photos-source/hero.png`, 1672 x 941) est servie en AVIF/WebP. Sept zones
+(feuillage de l'olivier, rosier, deux cyprès, olivier de droite, olivier en pot, lavande) sont
+découpées par un masque doux et légèrement inclinées depuis leur pied, en CSS pur : le tronc et le
+reste de la photo restent fixes. Les zones sont décrites dans `src/components/v2/hero-photo.tsx`
+(coordonnées en % de la photo). Pour une autre photo, générer la grille de repérage
+(`node design-v2/grille-reperage.mjs`) et recalculer ces zones.
+
+Pour un écran 4K, fournir une photo plus grande que 1672 px : l'actuelle est légèrement
+agrandie au-delà de 1700 px de large.
 
 ## Ce qui est une maquette, et comment le remplacer
 
-| Élément                | Aujourd'hui                                  | Pour le site client                                                              |
-| ---------------------- | -------------------------------------------- | -------------------------------------------------------------------------------- |
-| Photo du hero          | Scène illustrée (`hero-scene.tsx`)           | Déposer la photo dans `public/img/`, renseigner `hero.photo` dans `site.config.ts` |
-| Bandeau de réalisations | 8 illustrations d'exemple                   | Ajouter `photo` à chaque entrée de `src/lib/v2/realisations.ts`                  |
-| Avis                   | 3 avis fictifs, marqués « d'exemple »        | Remplacer dans `src/lib/v2/avis.ts` par de vrais avis                            |
-| Carte des ateliers     | Carte vectorielle en relief                  | Déposer l'image du client, renseigner `suppliers.mapImage`                       |
-| Coordonnées            | Numéro et e-mail d'exemple                   | Remplacer dans `site.config.ts`                                                  |
-| Logo                   | Détouré depuis les PNG du client             | Remplacer par du vrai vectoriel (SVG) dès qu'il existe                           |
-| Formulaire `/devis`    | **Mode démo** : validé puis journalisé       | Renseigner les variables d'environnement (voir ci-dessous)                       |
+| Élément                 | Aujourd'hui                                        | Pour le site client                                                            |
+| ----------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Photo du hero           | Photo d'ambiance fournie                           | Remplacer `design-v2/photos-source/hero.png`, relancer `npm run assets:photos` |
+| Carrousel de réalisations | 10 photos d'ambiance (`demo: true`)              | Ajouter les vraies photos de chantier dans `src/lib/v2/realisations.ts`        |
+| Avis                    | 3 avis fictifs, marqués « d'exemple »              | Remplacer dans `src/lib/v2/avis.ts` par de vrais avis                          |
+| Carte des ateliers      | Carte vectorielle en relief                        | Déposer l'image du client, renseigner `suppliers.mapImage`                     |
+| Coordonnées             | Numéro et e-mail d'exemple                         | Remplacer dans `site.config.ts`                                                |
+| Logo                    | Détouré depuis les PNG du client, arcs rotatifs    | Remplacer par du vrai vectoriel (SVG) dès qu'il existe                         |
+| Formulaire `/devis`     | **Mode démo** : validé puis journalisé             | Renseigner les variables d'environnement (voir ci-dessous)                     |
 
 `demo: true` dans `site.config.ts` affiche les contenus d'exemple. Passé à `false`, ils sont masqués
-sur le site réellement publié (jamais de faux avis ni de fausses photos en ligne).
+sur le site réellement publié (jamais de faux avis ni de photos d'ambiance présentées comme des chantiers).
 
 ## Pipeline de leads (`/devis`)
 
@@ -80,5 +103,5 @@ variable manquante est une erreur explicite, jamais un lead perdu en silence.
   Prévoir le plan Pro avant le lancement.
 - **Vercel** : le plan Hobby interdit l'usage commercial ; il faut le plan Pro pour un site client.
 - **Images** : si une image est remplacée sous le même nom, changer le nom du fichier (le cache du
-  navigateur et celui de Next gardent l'ancienne).
+  navigateur garde l'ancienne).
 - **Logo** : les fichiers fournis sont des PNG, pas du vectoriel. Demander du vrai vectoriel.

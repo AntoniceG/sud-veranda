@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Playfair_Display } from "next/font/google";
+import { Inter, Newsreader } from "next/font/google";
 import type { ReactNode } from "react";
 import { AttributionCapture } from "@/components/quote/attribution-capture";
 import { env } from "@/config/env";
@@ -9,17 +9,19 @@ import { SHARE_IMAGE } from "@/lib/seo";
 import "./globals.css";
 import "./site.css";
 
-// `next/font` héberge lui-même les polices : aucune requête vers Google au moment de la visite.
-const display = Playfair_Display({
+// Polices du site : Inter pour le texte (comme vie-veranda.com) et Newsreader pour les titres, une
+// serif gratuite proche de la « Tiempos Headline » de ce site (police payante, non reprise).
+// `next/font` les héberge lui-même : aucune requête vers Google au moment de la visite.
+const display = Newsreader({
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-playfair",
+  axes: ["opsz"],
+  variable: "--font-newsreader",
   display: "swap",
 });
 
-const text = DM_Sans({
+const text = Inter({
   subsets: ["latin"],
-  variable: "--font-dm-sans",
+  variable: "--font-inter",
   display: "swap",
 });
 

@@ -1,107 +1,69 @@
-import { Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import { Logo } from "@/components/v2/logo";
 import { siteConfig } from "@/config/site.config";
 import { realValue } from "@/config/site.schema";
 
-const { brand, contact, area, nav, services } = siteConfig;
+const { brand, contact, area, nav } = siteConfig;
 
+/**
+ * Pied de page très fin, sur fond ivoire : un filet doré, le logo, quelques liens et le contact,
+ * puis une seule ligne de mentions. Volontairement léger (aucun bloc sombre en fin de page).
+ */
 export function V2Footer() {
   const phoneDisplay = realValue(contact.phone.display);
   const phoneE164 = realValue(contact.phone.e164);
   const email = realValue(contact.email);
-  const street = realValue(contact.address?.street);
-  const postalCode = realValue(contact.address?.postalCode);
   const year = new Date().getFullYear();
 
   return (
-    <footer className="sv-grain relative isolate overflow-hidden bg-olive pt-16 pb-28 text-ivory md:pb-10">
-      <div className="container-page">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <Logo variant="sombre" size="sm" animated className="w-44" />
-            <p className="mt-6 max-w-xs text-sm leading-relaxed text-ivory/70">
-              Vérandas et extensions de maison sur mesure en {area.region}. Un seul interlocuteur,
-              de l&apos;étude à la pose.
-            </p>
-          </div>
+    <footer className="relative bg-ivory pb-24 md:pb-0">
+      <div aria-hidden className="h-px bg-gradient-to-r from-transparent via-sun to-transparent" />
+      <div className="container-page py-10 md:py-12">
+        <div className="flex flex-col items-center gap-8 md:flex-row md:justify-between">
+          <Link href="/" aria-label={`${brand.name} — accueil`} className="block w-28 shrink-0">
+            <Logo variant="clair" size="sm" animated />
+          </Link>
 
-          <nav aria-label="Pied de page" className="lg:col-span-3">
-            <p className="text-xs font-semibold tracking-[0.24em] text-sun uppercase">
-              Savoir-faire
-            </p>
-            <ul className="mt-5 space-y-3 text-sm text-ivory/80">
-              {services.map((service) => (
-                <li key={service.slug}>
-                  <Link href="/#expertises" className="hover:text-sun">
-                    {service.title}
+          <nav aria-label="Pied de page">
+            <ul className="flex flex-wrap justify-center gap-x-7 gap-y-2 text-[0.82rem] text-olive-soft">
+              {nav.links.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="transition-colors hover:text-terracotta">
+                    {link.label}
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link href="/#ateliers" className="hover:text-sun">
-                  Nos ateliers partenaires
-                </Link>
-              </li>
-              <li>
-                <Link href="/#faq" className="hover:text-sun">
-                  Questions fréquentes
-                </Link>
-              </li>
             </ul>
           </nav>
 
-          <div className="lg:col-span-3">
-            <p className="text-xs font-semibold tracking-[0.24em] text-sun uppercase">Zone</p>
-            <p className="mt-5 text-sm leading-relaxed text-ivory/80">
-              {area.department} et {area.region} : {area.priorityCities.slice(0, 5).join(", ")} et
-              communes voisines.
-            </p>
-          </div>
-
-          <div className="lg:col-span-2">
-            <p className="text-xs font-semibold tracking-[0.24em] text-sun uppercase">Contact</p>
-            <ul className="mt-5 space-y-3 text-sm text-ivory/80">
-              {phoneDisplay && phoneE164 ? (
-                <li className="flex gap-2.5">
-                  <Phone size={16} className="mt-0.5 shrink-0 text-sun" aria-hidden />
-                  <a href={`tel:${phoneE164}`} className="hover:text-sun">
-                    {phoneDisplay}
-                  </a>
-                </li>
-              ) : null}
-              {email ? (
-                <li className="flex gap-2.5">
-                  <Mail size={16} className="mt-0.5 shrink-0 text-sun" aria-hidden />
-                  <a href={`mailto:${email}`} className="break-all hover:text-sun">
-                    {email}
-                  </a>
-                </li>
-              ) : null}
-              <li className="flex gap-2.5">
-                <MapPin size={16} className="mt-0.5 shrink-0 text-sun" aria-hidden />
-                <span>
-                  {[street, [postalCode, contact.address?.city].filter(Boolean).join(" ")]
-                    .filter(Boolean)
-                    .join(", ") || area.baseCity}
-                </span>
+          <ul className="flex flex-col items-center gap-1 text-[0.82rem] text-olive-soft md:items-end">
+            {phoneDisplay && phoneE164 ? (
+              <li>
+                <a
+                  href={`tel:${phoneE164}`}
+                  className="font-semibold text-olive hover:text-terracotta"
+                >
+                  {phoneDisplay}
+                </a>
               </li>
-            </ul>
-          </div>
+            ) : null}
+            {email ? (
+              <li>
+                <a href={`mailto:${email}`} className="hover:text-terracotta">
+                  {email}
+                </a>
+              </li>
+            ) : null}
+          </ul>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-ivory/12 pt-6 text-xs text-ivory/55 md:flex-row md:items-center md:justify-between">
+        <div className="mt-9 flex flex-col items-center gap-2 border-t border-line pt-6 text-[0.75rem] text-olive-soft md:flex-row md:justify-between">
           <p>
-            © {year} {brand.name}. Tous droits réservés.
+            © {year} {brand.name} · {area.department}, {area.region}
           </p>
-          <div className="flex gap-6">
-            <Link href="/mentions-legales" className="hover:text-sun">
-              Mentions légales
-            </Link>
-            <Link href={nav.quoteHref} className="hover:text-sun">
-              {nav.quoteLabel}
-            </Link>
-          </div>
+          <Link href="/mentions-legales" className="transition-colors hover:text-terracotta">
+            Mentions légales
+          </Link>
         </div>
       </div>
     </footer>

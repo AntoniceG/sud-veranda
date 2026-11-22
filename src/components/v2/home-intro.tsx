@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
-import { RealisationArt } from "@/components/v2/realisation-art";
+import { PhotoImage } from "@/components/v2/photo-image";
 import { siteConfig } from "@/config/site.config";
 import { cn } from "@/lib/utils";
 
@@ -14,11 +14,11 @@ const POINTS = [
   "Une équipe unique, du premier rendez-vous à la pose",
 ];
 
-/** Présentation de l'entreprise : un propos éditorial, quatre engagements, une arche sur la lumière. */
+/** Présentation de l'entreprise : un propos éditorial, quatre engagements, une photo dans une arche. */
 export function HomeIntro() {
   return (
-    <section className="overflow-hidden bg-ivory py-24 md:py-32" aria-labelledby="intro-title">
-      <div className="container-page grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+    <section className="overflow-hidden bg-stone py-24 md:py-36" aria-labelledby="intro-title">
+      <div className="container-page grid items-center gap-16 lg:grid-cols-12 lg:gap-20">
         <div className="lg:col-span-7">
           <p className="reveal eyebrow">Notre métier</p>
           <h2
@@ -29,7 +29,7 @@ export function HomeIntro() {
             Une véranda ne s&apos;achète pas, <em>elle se dessine.</em>
           </h2>
           <p
-            className="reveal mt-7 max-w-2xl text-lg leading-relaxed text-olive/85"
+            className="reveal mt-8 max-w-2xl text-[1.05rem] leading-[1.8] text-olive/80"
             style={{ "--i": 2 } as React.CSSProperties}
           >
             Sud Véranda conçoit et installe vérandas et extensions de maison en {area.region}.
@@ -38,14 +38,14 @@ export function HomeIntro() {
             premier plan.
           </p>
 
-          <ul className="mt-9 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+          <ul className="mt-10 max-w-2xl divide-y divide-line border-y border-line">
             {POINTS.map((point, index) => (
               <li
                 key={point}
-                className="reveal flex gap-3 text-[0.97rem] leading-snug text-olive"
+                className="reveal flex gap-4 py-4 text-[0.97rem] leading-snug text-olive"
                 style={{ "--i": index + 2 } as React.CSSProperties}
               >
-                <span aria-hidden className="mt-[0.45rem] size-2 shrink-0 rotate-45 bg-sun" />
+                <span aria-hidden className="mt-[0.5rem] size-1.5 shrink-0 rotate-45 bg-sun" />
                 {point}
               </li>
             ))}
@@ -62,10 +62,14 @@ export function HomeIntro() {
         </div>
 
         <div className="reveal-fade lg:col-span-5">
-          <div className="sv-halo mx-auto max-w-md">
-            <div className="sv-arch aspect-[4/5] bg-stone">
-              <RealisationArt kind="veranda-alu" tone="or" id="intro" />
-            </div>
+          <div className="sv-arch mx-auto aspect-[4/5] max-w-md bg-ivory">
+            <PhotoImage
+              slug="veranda-lumiere"
+              alt="Angle vitré d'une véranda bronze sur façade en pierre, séjour baigné de lumière"
+              widths={[480, 960]}
+              sizes="(min-width: 1024px) 28rem, 90vw"
+              objectPosition="40% 50%"
+            />
           </div>
         </div>
       </div>

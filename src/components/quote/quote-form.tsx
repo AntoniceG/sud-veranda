@@ -2,7 +2,7 @@
 
 import { ArrowLeft, ArrowRight, Check, Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useMemo, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { useMemo, useRef, useState, type FormEvent } from "react";
 import { submitQuote } from "@/app/devis/actions";
 import { ChoiceGroup, TextareaField, TextField, FieldShell } from "@/components/quote/fields";
 import { TurnstileWidget } from "@/components/quote/turnstile-widget";
@@ -21,12 +21,6 @@ import {
   toFieldErrors,
   type CallSlot,
 } from "@/lib/leads/schema";
-import {
-  clearQuoteDraft,
-  parseQuoteDraft,
-  readQuoteDraftRaw,
-  type QuoteDraft,
-} from "@/lib/quote-draft";
 
 interface QuoteFormProps {
   projectTypes: ReadonlyArray<{ value: string; label: string }>;
@@ -80,38 +74,26 @@ const ERROR_MESSAGES = {
   server: "Un problème est survenu de notre côté. Réessayez dans un instant ou appelez-nous.",
 } as const;
 
-const subscribeNothing = () => () => {};
-
 /**
  * Formulaire de devis en quatre étapes. Chaque étape est validée dans le navigateur avec les
  * mêmes schémas Zod que le serveur (lib/leads/schema.ts) ; la soumission finale passe par une
  * action serveur (anti-robot, anti-doublon, enregistrement, e-mails).
- *
- * Le brouillon du mini-formulaire du hero (type de projet + code postal) est lu dans la session du
- * navigateur : côté serveur il n'existe pas, donc le formulaire interne est remonté une fois après
- * l'hydratation avec les valeurs reprises (pas de décalage d'hydratation).
  */
-export function QuoteForm(props: QuoteFormProps) {
-  const rawDraft = useSyncExternalStore(subscribeNothing, readQuoteDraftRaw, () => null);
-  return <QuoteFormInner key={rawDraft ?? "none"} {...props} draft={parseQuoteDraft(rawDraft)} />;
-}
-
-function QuoteFormInner({
+export function QuoteForm({
   projectTypes,
   turnstileSiteKey,
   successHref,
   callbackDelay,
   phoneDisplay,
   consentNotice,
-  draft,
-}: QuoteFormProps & { draft: QuoteDraft | null }) {
+}: QuoteFormProps) {
   const router = useRouter();
   const schemas = useMemo(
     () => createLeadSchemas(projectTypes.map((p) => p.value)),
     [projectTypes],
   );
   const [step, setStep] = useState(0);
-  const [values, setValues] = useState<FormValues>(() => ({ ...INITIAL, ...draft }));
+  const [values, setValues] = useState<FormValues>(INITIAL);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [token, setToken] = useState("");
   const [pending, setPending] = useState(false);
@@ -167,7 +149,6 @@ function QuoteFormInner({
         referrer: attribution?.referrer ?? undefined,
       });
       if (result.ok) {
-        clearQuoteDraft();
         router.push(successHref);
         return;
       }

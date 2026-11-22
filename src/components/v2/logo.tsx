@@ -19,7 +19,7 @@ interface LogoProps {
 const DIMENSIONS = { sm: { width: 360, height: 222 }, lg: { width: 900, height: 555 } } as const;
 
 /**
- * Logo en calques empilés (texte + trois arcs du soleil), fabriqués par
+ * Logo en calques empilés (trois arcs du soleil + texte), fabriqués par
  * design-v2/preparer-le-logo.mjs à partir des fichiers du client. Les calques sont séparés pour
  * pouvoir animer le soleil sans toucher au nom.
  */
@@ -41,14 +41,7 @@ export function Logo({
       data-animated={animated ? "" : undefined}
       aria-hidden={decorative ? true : undefined}
     >
-      <Image
-        src={`${base}-texte${suffix}.webp`}
-        alt={decorative ? "" : `${siteConfig.brand.name} — ${siteConfig.brand.tagline}`}
-        width={width}
-        height={height}
-        priority={priority}
-        unoptimized
-      />
+      {/* Les arcs d'abord : en tournant, ils passent derrière les lettres. */}
       {[1, 2, 3].map((arc) => (
         <Image
           key={arc}
@@ -63,6 +56,14 @@ export function Logo({
           style={{ "--arc": arc - 1 } as CSSProperties}
         />
       ))}
+      <Image
+        src={`${base}-texte${suffix}.webp`}
+        alt={decorative ? "" : `${siteConfig.brand.name} — ${siteConfig.brand.tagline}`}
+        width={width}
+        height={height}
+        priority={priority}
+        unoptimized
+      />
     </span>
   );
 }

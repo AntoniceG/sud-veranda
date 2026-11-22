@@ -41,7 +41,7 @@ export function V2PageShell({
           {phoneE164 ? (
             <a
               href={`tel:${phoneE164}`}
-              className={cn(buttonVariants({ variant: "ghost", size: "md" }))}
+              className={cn(buttonVariants({ variant: "secondary", size: "md" }))}
             >
               <Phone aria-hidden /> {nav.callLabel}
             </a>

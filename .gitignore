@@ -19,3 +19,7 @@ npm-debug.log*
 
 # outils locaux
 .claude/
+
+# Photos d'origine (plusieurs dizaines de Mo) : on ne versionne que leurs versions web dans public/img/photos
+design-v2/photos-source/
+design-v2/grille-*.jpg

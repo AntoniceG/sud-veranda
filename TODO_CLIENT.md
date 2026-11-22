@@ -18,8 +18,9 @@ Le build de production (`SITE_ENV=production`) échoue tant qu'une valeur `todo(
 
 À livrer :
 
-- [ ] Photo de la villa provençale avec extension/véranda pour le hero (`hero.photo`)
-- [ ] Photos de réalisations réelles pour le bandeau (`src/lib/v2/realisations.ts`)
+- [ ] Photos de réalisations réelles pour le carrousel (`src/lib/v2/realisations.ts`) : les 10 photos
+      actuelles sont des photos d'ambiance (`demo: true`)
+- [ ] Photo du hero en plus haute définition (2560 px de large) si possible
 - [ ] Image de la carte de France en relief, si elle remplace la version vectorielle (`suppliers.mapImage`)
 - [ ] Logo en vrai vectoriel (SVG)
 - [ ] Avis clients réels, avec leur accord (`src/lib/v2/avis.ts`)
