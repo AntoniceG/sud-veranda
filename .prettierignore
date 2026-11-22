@@ -1,0 +1,7 @@
+.next
+node_modules
+coverage
+docs
+package-lock.json
+*.md
+design-v2/logo-source

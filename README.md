@@ -1,0 +1,84 @@
+# Sud Véranda — landing page (maquette)
+
+Site vitrine de génération de leads pour une entreprise de vérandas et d'extensions de maison en
+Provence. Conçu comme **template réutilisable** : toute l'identité (marque, couleurs, coordonnées,
+zone, savoir-faire, ateliers) vit dans un seul fichier, `src/config/site.config.ts`, validé par un
+schéma Zod.
+
+**Stack** : Next.js 16 (App Router, Server Actions), React 19, TypeScript strict, Tailwind CSS v4,
+Zod 4, Supabase, Resend, Cloudflare Turnstile, n8n (facultatif), Vitest, ESLint, Prettier. Hébergé
+sur Vercel. Animations en CSS natif uniquement (timelines de vue et de défilement, keyframes).
+
+## Démarrer
+
+```bash
+npm install
+cp .env.example .env.local   # facultatif en maquette : le formulaire passe en mode démo
+npm run dev
+```
+
+- `npm run check` : lint, typecheck, tests, build.
+- `npm run audit:seo` : audit du HTML prérendu (après un build).
+- `npm run assets:logo` : régénère les calques du logo, les icônes et l'image de partage depuis
+  `design-v2/logo-source/` (arrêter `npm run dev` avant, sous Windows).
+
+## Ce qui est une maquette, et comment le remplacer
+
+| Élément                | Aujourd'hui                                  | Pour le site client                                                              |
+| ---------------------- | -------------------------------------------- | -------------------------------------------------------------------------------- |
+| Photo du hero          | Scène illustrée (`hero-scene.tsx`)           | Déposer la photo dans `public/img/`, renseigner `hero.photo` dans `site.config.ts` |
+| Bandeau de réalisations | 8 illustrations d'exemple                   | Ajouter `photo` à chaque entrée de `src/lib/v2/realisations.ts`                  |
+| Avis                   | 3 avis fictifs, marqués « d'exemple »        | Remplacer dans `src/lib/v2/avis.ts` par de vrais avis                            |
+| Carte des ateliers     | Carte vectorielle en relief                  | Déposer l'image du client, renseigner `suppliers.mapImage`                       |
+| Coordonnées            | Numéro et e-mail d'exemple                   | Remplacer dans `site.config.ts`                                                  |
+| Logo                   | Détouré depuis les PNG du client             | Remplacer par du vrai vectoriel (SVG) dès qu'il existe                           |
+| Formulaire `/devis`    | **Mode démo** : validé puis journalisé       | Renseigner les variables d'environnement (voir ci-dessous)                       |
+
+`demo: true` dans `site.config.ts` affiche les contenus d'exemple. Passé à `false`, ils sont masqués
+sur le site réellement publié (jamais de faux avis ni de fausses photos en ligne).
+
+## Pipeline de leads (`/devis`)
+
+1. Formulaire en 4 étapes, validé dans le navigateur avec les **mêmes schémas Zod** que le serveur.
+2. Action serveur : validation, champ piège (honeypot), Cloudflare Turnstile, anti-doublon
+   (même e-mail et même projet en 10 minutes).
+3. Enregistrement dans Supabase (`supabase/migrations/`, RLS fermée, clé `service_role` côté serveur
+   uniquement), **avant** tout envoi : un échec d'e-mail ou de n8n ne fait jamais perdre un lead.
+4. Après la réponse au visiteur : e-mail de confirmation au prospect, notification à l'équipe
+   (Resend, logo joint en ligne), webhook n8n signé HMAC (`docs/N8N_WEBHOOK.md`).
+
+Sans les variables Supabase, Turnstile et Resend, et hors `SITE_ENV=production`, le formulaire
+fonctionne en **mode démo** (la demande est validée puis seulement journalisée). En production, une
+variable manquante est une erreur explicite, jamais un lead perdu en silence.
+
+## Variables d'environnement
+
+`NEXT_PUBLIC_SITE_URL`, `SITE_ENV`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`,
+`SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`,
+`RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `LEADS_NOTIFICATION_EMAIL`, `N8N_WEBHOOK_URL`,
+`N8N_WEBHOOK_SECRET` (les deux dernières sont facultatives). Voir `.env.example`.
+
+## Garde-fous
+
+- `SITE_ENV=production` autorise l'indexation et **fait échouer le build** s'il reste une valeur
+  `todo("…")` dans `site.config.ts` (liste dans `TODO_CLIENT.md`).
+- Hors production : `noindex` partout et `robots.txt` interdit tout (maquette, aperçus, dev).
+- `env.isPublicDeployment` (`SITE_ENV=production` ou `VERCEL_ENV=production`) masque les contenus
+  fictifs dès que `demo` vaut `false`.
+- En-têtes de sécurité dans `next.config.ts` (HSTS, nosniff, X-Frame-Options, Referrer-Policy,
+  Permissions-Policy). La CSP viendra avant le lancement chez le client.
+- Aucun cookie publicitaire ni outil de mesure : seulement `sessionStorage` (provenance de la
+  visite, brouillon du devis).
+
+## Pièges connus
+
+- **Next 16** : `data-scroll-behavior="smooth"` sur `<html>` est obligatoire avec `scroll-padding-top`
+  (sinon la nouvelle page glisse vers le bas).
+- **Turnstile** : la vraie clé ne marche que sur les domaines enregistrés chez Cloudflare. Pour le
+  local et les aperçus Vercel, utiliser les clés d'essai officielles (voir `.env.example`).
+- **Supabase** : le plan gratuit met le projet en pause après environ une semaine d'inactivité.
+  Prévoir le plan Pro avant le lancement.
+- **Vercel** : le plan Hobby interdit l'usage commercial ; il faut le plan Pro pour un site client.
+- **Images** : si une image est remplacée sous le même nom, changer le nom du fichier (le cache du
+  navigateur et celui de Next gardent l'ancienne).
+- **Logo** : les fichiers fournis sont des PNG, pas du vectoriel. Demander du vrai vectoriel.

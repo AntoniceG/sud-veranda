@@ -1,0 +1,44 @@
+{
+  "name": "Sud Véranda — réception des leads",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "sud-veranda-lead",
+        "responseMode": "onReceived",
+        "options": { "rawBody": true }
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000001",
+      "name": "Webhook lead",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "sud-veranda-lead"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Vérifie la signature HMAC (voir docs/N8N_WEBHOOK.md). Secret : variable d'environnement N8N_WEBHOOK_SECRET.\nconst crypto = require('crypto');\nconst item = $input.first();\nconst headers = item.json.headers || {};\nconst timestamp = headers['x-sv-timestamp'];\nconst signature = headers['x-sv-signature'];\nconst secret = $env.N8N_WEBHOOK_SECRET;\nif (!timestamp || !signature || !secret) throw new Error('Signature absente');\nif (Math.abs(Date.now() / 1000 - Number(timestamp)) > 300) throw new Error('Horodatage expiré');\nconst raw = item.binary?.data ? Buffer.from(item.binary.data.data, 'base64').toString('utf8') : JSON.stringify(item.json.body);\nconst expected = 'sha256=' + crypto.createHmac('sha256', secret).update(timestamp + '.' + raw).digest('hex');\nconst a = Buffer.from(expected);\nconst b = Buffer.from(signature);\nif (a.length !== b.length || !crypto.timingSafeEqual(a, b)) throw new Error('Signature invalide');\nreturn [{ json: item.json.body }];"
+      },
+      "id": "a1b2c3d4-0002-4000-8000-000000000002",
+      "name": "Vérifier la signature",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [260, 0]
+    },
+    {
+      "parameters": {},
+      "id": "a1b2c3d4-0003-4000-8000-000000000003",
+      "name": "Suite (CRM, message, tableur…)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [520, 0]
+    }
+  ],
+  "connections": {
+    "Webhook lead": { "main": [[{ "node": "Vérifier la signature", "type": "main", "index": 0 }]] },
+    "Vérifier la signature": {
+      "main": [[{ "node": "Suite (CRM, message, tableur…)", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

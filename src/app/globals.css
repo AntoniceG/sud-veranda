@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+/*
+ * Les couleurs de marque (--ivory, --stone, --olive, --terracotta, --sun) sont injectées sur
+ * <html> depuis src/config/site.config.ts (voir lib/brand.ts). Ce fichier ne contient que des
+ * alias Tailwind. Les styles propres au site (hero, logo animé, carte, marquee…) sont dans site.css.
+ *
+ * Répartition cible : ivoire 55 % · pierre 23 % · olive 12 % · terracotta 9 % · soleil 1 %.
+ * Le jaune solaire ne porte jamais de texte sur fond clair (contraste insuffisant) : halo, filets, détails.
+ */
+@theme inline {
+  /* Polices chargées dans app/layout.tsx : Playfair Display (titres), DM Sans (texte). */
+  --font-display: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --color-ivory: var(--ivory);
+  --color-stone: var(--stone);
+  --color-olive: var(--olive);
+  --color-terracotta: var(--terracotta);
+  --color-sun: var(--sun);
+  --color-terracotta-deep: color-mix(in oklab, var(--terracotta) 80%, black);
+  --color-olive-soft: color-mix(in oklab, var(--olive) 74%, var(--ivory));
+  --color-line: color-mix(in oklab, var(--olive) 14%, transparent);
+
+  --radius-card: 0.375rem;
+  --radius-arch: 999px 999px 0.5rem 0.5rem;
+
+  --shadow-relief:
+    0 1px 0 color-mix(in oklab, white 70%, transparent) inset,
+    0 18px 40px -22px color-mix(in oklab, var(--olive) 55%, transparent),
+    0 2px 6px -2px color-mix(in oklab, var(--olive) 18%, transparent);
+  --shadow-cta: 0 14px 30px -14px color-mix(in oklab, var(--terracotta) 75%, transparent);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    /* Filet de sécurité : un halo ou une ombre qui déborderait ne crée jamais de défilement horizontal. */
+    overflow-x: clip;
+    background-color: var(--ivory);
+    color: var(--olive);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    font-weight: 500;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--terracotta);
+    outline-offset: 3px;
+    border-radius: 0.25rem;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--sun) 55%, white);
+    color: var(--olive);
+  }
+}
+
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 78rem;
+  padding-inline: 1.25rem;
+
+  @media (min-width: 768px) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Surtitre des sections : petites capitales espacées, filet doré devant. */
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+
+  &::before {
+    content: "";
+    width: 2rem;
+    height: 1px;
+    background: var(--sun);
+  }
+}
+
+/* Grand titre de section : terracotta, avec un mot en italique (balise <em>). */
+@utility section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.6vw, 3.7rem);
+  line-height: 1.06;
+  letter-spacing: -0.012em;
+  color: var(--terracotta);
+
+  & em {
+    font-style: italic;
+    color: var(--olive);
+  }
+}
+
+/* ---------- Animations (CSS natif, aucune bibliothèque) ---------- */
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /*
+   * Apparition au scroll pilotée par la timeline de vue (sans JS). Sans support du navigateur,
+   * ou avec « réduire les animations », le contenu est simplement visible d'emblée.
+   * `--i` décale les éléments d'une même grille.
+   */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 5%) entry calc(60% + var(--i, 0) * 5%);
+    }
+
+    .reveal-fade {
+      animation: reveal-fade linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
