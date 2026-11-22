@@ -21,8 +21,8 @@ npm run dev
 - `npm run audit:seo` : audit du HTML prérendu (après un build).
 - `npm run assets:logo` : régénère les calques du logo, les icônes et l'image de partage depuis
   `design-v2/logo-source/` (arrêter `npm run dev` avant, sous Windows).
-- `npm run assets:profondeur` : fabrique les deux avant-plans légèrement flous du hero (feuillage et lavande) à
-  partir de la photo du hero. À relancer si la photo du hero change.
+- `npm run assets:profondeur` : fabrique les deux voiles de flou du hero (feuillage et lavande) à partir de la photo
+  du hero. À relancer si la photo change, en changeant aussi les noms de fichier (cache d'une semaine).
 - `npm run assets:photos` : fabrique les versions web (AVIF et WebP, plusieurs largeurs) de toutes les
   photos de `design-v2/photos-source/` vers `public/img/photos/`. Les originaux ne sont pas versionnés.
 
@@ -32,8 +32,8 @@ npm run dev
   gratuite proche de la « Tiempos Headline » de ce site (police payante, non reprise). Pas d'italique.
 - Luxe, aéré, léger : filets fins, très peu d'ombres, sections ivoire et pierre en alternance, aucun
   grand bloc sombre en fin de page (appel final et pied de page sont clairs).
-- Tricolore : 4e badge « Fabriqué en France » (logo du territoire : silhouette de l'Hexagone en attendant le
-  logo du client, `certifications.madeInFrance.logo`), petit drapeau sur les cartes des ateliers, et fine ligne
+- Tricolore : « Fabrication française » dans le fil des engagements (silhouette de l'Hexagone en attendant le logo
+  du client, `certifications.madeInFrance.logo`), petit drapeau sur les cartes des ateliers, et fine ligne
   bleu-blanc-rouge (un tiers de la largeur, centrée) au pied de chaque photo du carrousel.
 - Finitions : photo en arche qui glisse doucement au défilement (parallaxe), médaillons aux trois arcs du
   soleil entre les sections, photos du carrousel agrandies en plein écran (`<dialog>` natif, flèches du clavier).
@@ -48,11 +48,10 @@ reste de la photo restent fixes. Les zones sont décrites dans `src/components/v
 (`node design-v2/grille-reperage.mjs`) et recalculer ces zones.
 
 **Profondeur** : quand on quitte le hero, la photo recule légèrement (elle glisse de 5 % vers le bas,
-timeline de défilement CSS) pendant que le texte garde la vitesse de la page. Deux avant-plans légèrement
-flous, tirés de la photo elle-même (le feuillage de l'olivier en haut à gauche, la lavande en bas à droite),
-donnent une profondeur de champ discrète. Ils sont DANS le cadre de la photo : ils la suivent exactement au
-défilement et se balancent comme les zones nettes voisines. Coupé avec « réduire les animations ».
-
+timeline de défilement CSS) pendant que le texte garde la vitesse de la page. Deux voiles de profondeur de champ, tirés de la photo elle-même (la photo floutée sur place près du
+feuillage de l'olivier en haut à gauche et de la lavande en bas à droite, jamais sur la véranda, que protège
+un polygone), donnent un flou discret. Ils font la taille de la photo et sont DANS son cadre : ils la suivent
+exactement au défilement et se balancent comme les zones nettes voisines. Coupé avec « réduire les animations ».
 Pour un écran 4K, fournir une photo plus grande que 1672 px : l'actuelle est légèrement
 agrandie au-delà de 1700 px de large.
 

@@ -123,16 +123,17 @@ function zoneStyle(zone: SwayZone): CSSProperties {
 }
 
 /**
- * Avant-plans légèrement flous (fabriqués par `npm run assets:profondeur`) : le feuillage de
- * l'olivier en haut à gauche, la lavande en bas à droite. Ils sont DANS le cadre de la photo : ils
+ * Voiles de profondeur de champ (fabriqués par `npm run assets:profondeur`) : la photo elle-même,
+ * floutée sur place près du feuillage de l'olivier (haut à gauche) et de la lavande (bas à droite),
+ * et jamais sur la véranda. Ils font la taille de la photo et sont DANS son cadre : ils
  * la suivent au défilement et dans son zoom lent, et se balancent comme les zones nettes voisines
  * (mêmes amplitude et rythme que `olivier-feuillage` et `lavande`). Pas de profondeur par décalage
  * indépendant : un flou qui glisse seul sur l'image se détache d'elle et ne paraît plus lui appartenir.
  */
 const FOREGROUNDS = [
-  { slug: "hero-avant-haut-gauche", className: "sv-front--tl", amp: 0.55, dur: 7.4, delay: -1.2 },
+  { slug: "hero-voile-haut-gauche", className: "sv-front--tl", amp: 0.55, dur: 7.4, delay: -1.2 },
   {
-    slug: "hero-avant-bas-droite",
+    slug: "hero-voile-bas-droite",
     className: "sv-front--br",
     amp: 0.9,
     dur: 4.3,
@@ -183,8 +184,8 @@ export function HeroPhoto() {
               <img
                 src={`/img/photos/${front.slug}.webp`}
                 alt=""
-                width={1000}
-                height={800}
+                width={1672}
+                height={941}
                 decoding="async"
               />
             </picture>

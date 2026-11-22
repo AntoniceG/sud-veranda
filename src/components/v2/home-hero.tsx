@@ -22,7 +22,7 @@ export function HomeHero() {
       <HeroPhoto />
       <div className="sv-hero__veil" aria-hidden />
 
-      <div className="relative z-10 container-page pt-[58svh] pb-28 md:pt-32 md:pb-44">
+      <div className="relative z-10 container-page pt-[58svh] pb-28 md:pt-32 md:pb-28">
         <div className="max-w-xl">
           <p
             className="sv-fade-in inline-flex items-center gap-3 text-[0.72rem] font-semibold tracking-[0.26em] text-sun uppercase"

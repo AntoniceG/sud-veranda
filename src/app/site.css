@@ -428,8 +428,10 @@
   inset: 0;
 }
 
+/* Voile de la taille de la photo : il se superpose pixel pour pixel (flou sur place, jamais sur la véranda). */
 .sv-front {
   position: absolute;
+  inset: 0;
   display: block;
   pointer-events: none;
   will-change: transform;
@@ -438,22 +440,16 @@
 .sv-front img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
 }
 
 .sv-front--tl {
-  top: 0;
-  left: 0;
-  width: 38%;
   /* Même point d'articulation que le feuillage net voisin : le tronc ne bouge pas. */
-  transform-origin: 9% 67%;
+  transform-origin: 3.5% 36%;
 }
 
 .sv-front--br {
-  right: 0;
-  bottom: 0;
-  width: 36%;
-  transform-origin: 50% 100%;
+  transform-origin: 80% 100%;
 }
 
 @keyframes depth-back {
@@ -548,12 +544,6 @@
    Badges de confiance : quatre pastilles séparées, en relief
    ============================================================ */
 
-.sv-badges {
-  position: relative;
-  z-index: 5;
-  margin-top: -3.5rem;
-}
-
 .sv-badge {
   position: relative;
   display: flex;
@@ -598,45 +588,6 @@
     0 46px 62px -34px color-mix(in oklab, var(--olive) 36%, transparent);
 }
 
-/* Médaillon : bombé, avec un reflet en haut et une ombre portée dessous. Un chiffre, pas un pictogramme. */
-.sv-badge__coin {
-  display: flex;
-  height: 4rem;
-  width: 4rem;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  color: var(--terracotta);
-  background: radial-gradient(
-    circle at 32% 24%,
-    #fff 0%,
-    color-mix(in oklab, var(--sun) 22%, var(--ivory)) 52%,
-    color-mix(in oklab, var(--sun) 48%, var(--ivory)) 100%
-  );
-  box-shadow:
-    inset 0 2px 3px rgb(255 255 255 / 0.95),
-    inset 0 -4px 7px color-mix(in oklab, var(--terracotta) 16%, transparent),
-    0 0 0 1px color-mix(in oklab, var(--sun) 62%, transparent),
-    0 8px 14px -6px color-mix(in oklab, var(--olive) 38%, transparent);
-}
-
-.sv-badge__num {
-  font-family: var(--font-display);
-  font-size: 1.7rem;
-  font-weight: 500;
-  line-height: 1;
-}
-
-.sv-badge__unit {
-  margin-top: 0.15rem;
-  font-size: 0.5rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  opacity: 0.85;
-}
-
 /* Badge d'atelier : texte à gauche, relié à la carte par un pointillé doré. */
 .sv-side {
   align-items: flex-start;
@@ -660,6 +611,115 @@
 
   .sv-side[data-side="right"]::after {
     right: 100%;
+  }
+}
+
+/* ============================================================
+   Engagements : un fil qui se plie en pictogrammes
+   ============================================================ */
+
+.sv-wire__row {
+  /* Les deux extrémités du fil s'effacent. */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  view-timeline: --wire block;
+}
+
+.sv-wire__cell {
+  text-align: center;
+}
+
+.sv-wire__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  /* Le fil est posé sur la page : une ombre courte dessous, comme un fil de cuivre. */
+  filter: drop-shadow(0 3px 2px color-mix(in oklab, var(--olive) 22%, transparent));
+}
+
+.sv-wire__edge {
+  stroke: #7a2e15;
+  stroke-width: 6.4;
+}
+
+.sv-wire__core {
+  stroke: #c0623b;
+  stroke-width: 3.4;
+}
+
+.sv-wire__light {
+  stroke: #f2b999;
+  stroke-width: 1;
+  opacity: 0.55;
+  transform: translate(-1px, -1px);
+}
+
+.sv-wire__tick {
+  stroke: #a94725;
+  stroke-width: 1.4;
+  opacity: 0.8;
+}
+
+.sv-wire__label {
+  margin: 0.15rem auto 0;
+  max-width: 12rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--olive);
+  text-wrap: balance;
+}
+
+/* Au défilement, le fil se dessine d'un pictogramme à l'autre. */
+@keyframes wire-draw {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  2% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes wire-fade {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .sv-wire [data-draw] {
+      stroke-dasharray: 1;
+      animation: wire-draw linear both;
+      animation-timeline: --wire;
+      animation-range: entry calc(var(--i, 0) * 11%) entry calc(52% + var(--i, 0) * 11%);
+    }
+
+    .sv-wire [data-fade] {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: wire-fade linear both;
+      animation-timeline: --wire;
+      animation-range: entry calc(var(--i, 0) * 11% + 25%) entry calc(60% + var(--i, 0) * 11%);
+    }
+
+    .sv-wire__label {
+      animation: reveal-up linear both;
+      animation-timeline: --wire;
+      animation-range: entry calc(var(--i, 0) * 11% + 20%) entry calc(60% + var(--i, 0) * 11%);
+    }
   }
 }
 
@@ -1014,16 +1074,18 @@
 }
 
 /*
- * Les photos et les textes suivent exactement la même courbe. Les étapes sont espacées de 62svh : quand
- * l'étape i sort (progression 60 % à 76 %), l'étape i+1 entre (22 % à 38 %). La première est nette dès
- * l'arrivée dans la section, la dernière reste nette jusqu'au bout.
+ * Les étapes sont espacées de 62svh : quand l'étape i sort, l'étape i+1 entre. Le texte change en
+ * premier (progression 22 % à 38 % pour l'entrée, 60 % à 76 % pour la sortie) ; la PHOTO suit un
+ * peu plus tard (30 % à 46 % pour l'entrée, 68 % à 84 % pour la sortie), de sorte que l'œil lit
+ * d'abord l'étape puis voit l'image changer. La première étape est nette dès l'arrivée dans la
+ * section, la dernière reste nette jusqu'au bout.
  */
 @keyframes journey-first {
   0%,
-  60% {
+  68% {
     opacity: 1;
   }
-  76%,
+  84%,
   100% {
     opacity: 0;
   }
@@ -1031,14 +1093,14 @@
 
 @keyframes journey-mid {
   0%,
-  22% {
+  30% {
     opacity: 0;
   }
-  38%,
-  60% {
+  46%,
+  68% {
     opacity: 1;
   }
-  76%,
+  84%,
   100% {
     opacity: 0;
   }
@@ -1046,10 +1108,10 @@
 
 @keyframes journey-last {
   0%,
-  22% {
+  30% {
     opacity: 0;
   }
-  38%,
+  46%,
   100% {
     opacity: 1;
   }
