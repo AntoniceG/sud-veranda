@@ -24,8 +24,8 @@ export function HomeExpertises() {
               className="sv-card reveal flex flex-col p-8 md:p-10"
               style={{ "--i": index } as React.CSSProperties}
             >
-              <span className="grid size-16 place-items-center rounded-full border border-line text-terracotta">
-                <ServiceIcon name={service.iconKey} className="size-9" />
+              <span className="sv-medallion">
+                <ServiceIcon name={service.iconKey} className="sv-medallion__icon" />
               </span>
               <h3 className="mt-8 font-display text-[1.7rem] leading-tight font-medium text-olive">
                 {service.title}

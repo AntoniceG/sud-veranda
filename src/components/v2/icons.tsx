@@ -1,9 +1,11 @@
-import type { SVGProps } from "react";
+import { useId, type SVGProps } from "react";
 import type { IconKey } from "@/config/site.schema";
 
 /**
- * Pictogrammes au trait des savoir-faire, dessinés pour le site (cohérents avec le logo : filets
- * fins, un soleil). Mappés explicitement depuis `iconKey` de site.config.ts.
+ * Pictogrammes des savoir-faire, dessinés pour le site (cohérents avec le logo et la signature des
+ * engagements) : un trait terracotta net pour la structure, des filets fins pour les vitrages, et le
+ * soleil — le même rond doré — derrière la construction. Mappés explicitement depuis `iconKey` de
+ * site.config.ts. La classe `sv-icon__sun` permet de faire glisser le soleil au survol (voir site.css).
  */
 function Svg(props: SVGProps<SVGSVGElement>) {
   return (
@@ -11,7 +13,7 @@ function Svg(props: SVGProps<SVGSVGElement>) {
       viewBox="0 0 48 48"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.5"
+      strokeWidth="1.6"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden
@@ -20,16 +22,39 @@ function Svg(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+/** Le rond doré, dégradé du clair au doré (comme le soleil du « 10 ans »), posé derrière le dessin. */
+function Sun({ cx, cy, r }: { cx: number; cy: number; r: number }) {
+  const id = `sun-${useId().replace(/:/g, "")}`;
+  return (
+    <g className="sv-icon__sun" stroke="none">
+      <defs>
+        <radialGradient id={id} cx="35%" cy="30%" r="80%">
+          <stop offset="0" stopColor="#F8E4AE" />
+          <stop offset="1" stopColor="#E4B342" />
+        </radialGradient>
+      </defs>
+      <circle cx={cx} cy={cy} r={r} fill={`url(#${id})`} />
+    </g>
+  );
+}
+
+/** Trait fin : vitrages, montants secondaires. */
+function Thin(props: SVGProps<SVGPathElement>) {
+  return <path strokeWidth="1" opacity=".6" {...props} />;
+}
+
 function VerandaIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <Svg {...props}>
-      <path d="M5 40h38" />
-      <path d="M9 40V22l15-11 15 11v18" />
-      <path d="M9 22h30" />
-      <path d="M16 22v18M24 22v18M32 22v18" />
-      <path d="M24 11v11" />
-      <circle cx="38" cy="9" r="3" />
-      <path d="M38 3.5v1M43.5 9h-1M42 5l-.7.7M34 5l.7.7" />
+      <Sun cx={35} cy={12.5} r={7} />
+      {/* Toit à deux pans, murs et soubassement. */}
+      <path d="M5.5 22.5 24 9l18.5 13.5" />
+      <path d="M9.5 22.5V40M38.5 22.5V40M4.5 40h39" />
+      <path d="M9.5 22.5h29" />
+      {/* Vitrages : montants, traverse, chevrons du toit. */}
+      <Thin d="M16.5 22.5V40M24 9v31M31.5 22.5V40" />
+      <Thin d="M9.5 30.5h29" />
+      <Thin d="M24 9 15 22.5M24 9l9 13.5" />
     </Svg>
   );
 }
@@ -37,12 +62,14 @@ function VerandaIcon(props: SVGProps<SVGSVGElement>) {
 function ExtensionIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <Svg {...props}>
-      <path d="M5 40h38" />
-      <path d="M7 40V20l11-8 11 8v20" />
-      <path d="M29 40V27h13v13" />
-      <path d="M27 27h17" />
-      <path d="M33.5 27v13M38 27v13" />
-      <path d="M13 40V30h6v10" />
+      <Sun cx={36} cy={15} r={7} />
+      {/* La maison, et son extension vitrée à toit plat. */}
+      <path d="M4.5 40h39" />
+      <path d="M7 40V22.5L18 14l11 8.5V40" />
+      <path d="M26.5 28.5h18M29.5 28.5V40M42 28.5V40" />
+      <path d="M12.5 40V31.5h6V40" />
+      <Thin d="M33.7 28.5V40M37.8 28.5V40" />
+      <Thin d="M21.5 27.5h4.5v5h-4.5z" />
     </Svg>
   );
 }
@@ -50,13 +77,15 @@ function ExtensionIcon(props: SVGProps<SVGSVGElement>) {
 function PergolaIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <Svg {...props}>
-      <path d="M5 41h38" />
-      <path d="M9 41V16M39 41V16" />
-      <path d="M6 16h36" />
-      <path d="M9 16l6-6h24l-6 6" />
-      <path d="M13 12.5l5 3.5M20 11l5 5M27 11l5 5M34 11l-5 5" opacity=".7" />
-      <path d="M17 41v-7M31 41v-7M15 34h18" />
-      <path d="M21 34v-4M27 34v-4" opacity=".7" />
+      <Sun cx={35} cy={11} r={6.5} />
+      {/* Poteaux, poutres et lames orientables. */}
+      <path d="M4.5 41h39" />
+      <path d="M9 41V19M39 41V19" />
+      <path d="M6 19h36M7 14.5h34" />
+      <Thin d="M12 14.5V19M17 14.5V19M22 14.5V19M27 14.5V19M32 14.5V19M37 14.5V19" />
+      {/* Un salon d'été dessous. */}
+      <path d="M17 41v-7M31 41v-7M14.5 34h19" />
+      <Thin d="M21 34v-3.5M27 34v-3.5" />
     </Svg>
   );
 }

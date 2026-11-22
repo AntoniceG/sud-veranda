@@ -175,5 +175,16 @@
       animation-timeline: view();
       animation-range: entry 18% entry 85%;
     }
+
+    /* Mobile : les apparitions ne démarrent qu'à 25 % de l'entrée de l'élément dans l'écran. */
+    @media (max-width: 767px) {
+      .reveal {
+        animation-range: entry calc(25% + var(--i, 0) * 5%) entry calc(89% + var(--i, 0) * 5%);
+      }
+
+      .reveal-fade {
+        animation-range: entry 25% entry 90%;
+      }
+    }
   }
 }

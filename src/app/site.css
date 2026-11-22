@@ -917,6 +917,23 @@
   }
 }
 
+@media (max-width: 767px) {
+  /* Mobile : le carrousel se fait glisser au doigt et avance seul (script) ; plus d'animation CSS. */
+  .sv-marquee {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .sv-marquee::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sv-marquee .sv-marquee__set {
+    animation: none;
+  }
+}
+
 .sv-tile {
   position: relative;
   display: block;
@@ -1056,12 +1073,18 @@
   }
 }
 
-/* Rangée fixe quand une pièce est choisie. */
+/* Rangée fixe quand une pièce est choisie (grand écran ; sur mobile, le même carrousel continu). */
 .sv-tiles {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 1.5rem;
+}
+
+@media (max-width: 767px) {
+  .sv-tiles {
+    display: none;
+  }
 }
 
 /* Choix de la pièce (filtre du carrousel). */
@@ -1133,6 +1156,43 @@
   width: min(100%, 78rem);
 }
 
+.sv-lightbox {
+  /* Le glissement horizontal change de photo ; le vertical et le pincement restent au navigateur. */
+  touch-action: pan-y pinch-zoom;
+}
+
+@keyframes lightbox-next {
+  from {
+    opacity: 0;
+    transform: translateX(14%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes lightbox-prev {
+  from {
+    opacity: 0;
+    transform: translateX(-14%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sv-lightbox__figure[data-slide="next"] {
+    animation: lightbox-next 0.38s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .sv-lightbox__figure[data-slide="prev"] {
+    animation: lightbox-prev 0.38s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
 .sv-lightbox__photo {
   overflow: hidden;
   border-radius: 0.25rem;
@@ -1167,6 +1227,13 @@
   color: var(--sun);
 }
 
+/* Mobile : pas de flèches, on change de photo en glissant le doigt. */
+@media (max-width: 767px) {
+  .sv-lightbox__btn--nav {
+    display: none;
+  }
+}
+
 /* ============================================================
    Cartes (savoir-faire, ateliers, avis) : filet fin, très peu d'ombre
    ============================================================ */
@@ -1186,6 +1253,50 @@
   transform: translateY(-3px);
   border-color: color-mix(in oklab, var(--sun) 70%, transparent);
   box-shadow: 0 26px 44px -34px color-mix(in oklab, var(--olive) 45%, transparent);
+}
+
+/* Médaillon d'un pictogramme : disque en relief, filet doré, léger halo. */
+.sv-medallion {
+  display: grid;
+  height: 5.25rem;
+  width: 5.25rem;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--terracotta);
+  background:
+    radial-gradient(circle at 30% 22%, #fff, transparent 60%),
+    radial-gradient(
+      circle at 50% 120%,
+      color-mix(in oklab, var(--sun) 22%, transparent),
+      transparent 62%
+    ),
+    var(--ivory);
+  border: 1px solid color-mix(in oklab, var(--sun) 55%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    inset 0 -8px 16px -10px rgb(169 71 37 / 0.22),
+    0 0 0 6px color-mix(in oklab, var(--sun) 12%, transparent),
+    0 14px 24px -14px rgb(41 45 36 / 0.4);
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.sv-medallion__icon {
+  height: 3.6rem;
+  width: 3.6rem;
+  overflow: visible;
+}
+
+.sv-icon__sun {
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.sv-card:hover .sv-medallion {
+  transform: translateY(-2px);
+}
+
+/* Au survol de la carte, le soleil monte un peu derrière la construction. */
+.sv-card:hover .sv-icon__sun {
+  transform: translate(0.8px, -2px);
 }
 
 /* Arche provençale : cadre de la photo de l'introduction. */
