@@ -21,7 +21,7 @@ export function V2Footer() {
       <div className="container-page py-10 md:py-12">
         <div className="flex flex-col items-center gap-8 md:flex-row md:justify-between">
           <Link href="/" aria-label={`${brand.name} — accueil`} className="block w-28 shrink-0">
-            <Logo variant="clair" size="sm" animated />
+            <Logo variant="clair" size="sm" />
           </Link>
 
           <nav aria-label="Pied de page">

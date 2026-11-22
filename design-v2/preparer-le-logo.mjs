@@ -2,9 +2,11 @@
  * Prépare le logo Sud Véranda à partir des deux PNG fournis par le client (design-v2/logo-source).
  *
  * Les sources sont des images pixellisées sur fond uni, pas du vrai vectoriel : le script
- * « détoure » donc l'encre (le fond devient transparent) et sépare le logo en calques empilables :
+ * « détoure » donc l'encre (le fond devient transparent) et fabrique des calques empilables :
  *   - le texte (nom + signature), recolorié pour fond clair ou fond sombre ;
- *   - les trois arcs du soleil, un calque par arc, pour pouvoir les animer en CSS.
+ *   - le soleil : le rond jaune de la signature des engagements (public/img/photos/engagements-soleil.webp,
+ *     fabriqué par `npm run assets:photos`), posé derrière le texte à la place des trois arcs d'origine.
+ *     Lancer `assets:photos` avant ce script si ce rond change.
  * Il fabrique aussi le logo d'e-mail (base64), les icônes du site et l'image de partage.
  *
  * Usage : npm run assets:logo   (arrêter `npm run dev` avant, sous Windows : verrouillage de fichiers)
@@ -19,21 +21,29 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE = path.join(root, "design-v2/logo-source/logo-clair.png");
 const OUT = path.join(root, "public/img/logo");
 
-// Géométrie mesurée sur la source (1536 x 1024) : centre du soleil et rayons de séparation des arcs.
+// Géométrie mesurée sur la source (1536 x 1024) : centre du soleil d'origine (les arcs sont concentriques).
 const SUN_CENTER = { x: 965, y: 364 };
-const ARC_SPLIT = [186, 227];
 // Cadre commun à tous les calques (ils s'empilent donc pixel pour pixel).
 const CROP = { left: 171, top: 111, width: 1186, height: 731 };
 const TAGLINE_FROM_Y = 760;
 
+// Le rond jaune : même image que le « 10 » de la signature, centré sur le soleil d'origine. Son rayon
+// (dans le cadre ci-dessus) le laisse dépasser au-dessus et à droite des lettres, comme le faisaient les arcs.
+const SUN_DISC = {
+  source: path.join(root, "public/img/photos/engagements-soleil.webp"),
+  radius: 185,
+  // Le disque occupe 155,6 px sur les 160 px de son image.
+  boxRatio: 160 / 155.6,
+};
+
 const COLORS = {
-  clair: { wordmark: "#A94725", tagline: "#292D24", sun: "#E3A21F" },
-  sombre: { wordmark: "#F8F3E9", tagline: "#D9CDB5", sun: "#E4B342" },
+  clair: { wordmark: "#A94725", tagline: "#292D24" },
+  sombre: { wordmark: "#F8F3E9", tagline: "#D9CDB5" },
 };
 
 const hex = (value) => [1, 3, 5].map((i) => parseInt(value.slice(i, i + 2), 16));
 
-/** Lit la source et sépare l'encre en trois masques : texte, signature, arcs (indice 0, 1, 2). */
+/** Lit la source et sépare l'encre en deux masques : texte et signature. L'encre jaune (les arcs d'origine) est écartée. */
 async function extractLayers() {
   const { data, info } = await sharp(SOURCE)
     .removeAlpha()
@@ -43,7 +53,6 @@ async function extractLayers() {
   const bg = [data[0], data[1], data[2]];
   const wordmark = new Uint8Array(width * height);
   const tagline = new Uint8Array(width * height);
-  const arcs = [0, 1, 2].map(() => new Uint8Array(width * height));
 
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
@@ -54,18 +63,30 @@ async function extractLayers() {
       if (alpha < 0.02) continue;
       const a = Math.round(alpha * 255);
       const inkGreen = (data[i + 1] - (1 - alpha) * bg[1]) / alpha;
-      if (inkGreen > 110) {
-        const radius = Math.hypot(x - SUN_CENTER.x, y - SUN_CENTER.y);
-        const ring = radius < ARC_SPLIT[0] ? 0 : radius < ARC_SPLIT[1] ? 1 : 2;
-        arcs[ring][p] = a;
-      } else if (y >= TAGLINE_FROM_Y) {
-        tagline[p] = a;
-      } else {
-        wordmark[p] = a;
-      }
+      if (inkGreen > 110) continue; // arcs jaunes d'origine : remplacés par le rond
+      if (y >= TAGLINE_FROM_Y) tagline[p] = a;
+      else wordmark[p] = a;
     }
   }
-  return { width, height, wordmark, tagline, arcs };
+  return { width, height, wordmark, tagline };
+}
+
+/** Calque du soleil : le rond jaune, centré sur le soleil d'origine, dans le cadre commun (fond transparent). */
+async function sunLayer() {
+  const side = Math.round(SUN_DISC.radius * 2 * SUN_DISC.boxRatio);
+  const disc = await sharp(SUN_DISC.source)
+    .ensureAlpha()
+    .resize({ width: side, height: side })
+    .toBuffer();
+  const left = Math.round(SUN_CENTER.x - CROP.left - side / 2);
+  const top = Math.round(SUN_CENTER.y - CROP.top - side / 2);
+  const layer = await sharp({
+    create: { width: CROP.width, height: CROP.height, channels: 4, background: "#00000000" },
+  })
+    .composite([{ input: disc, left, top }])
+    .png()
+    .toBuffer();
+  return { layer, box: { left, top, width: side, height: side } };
 }
 
 /** Fabrique une image RGBA (une couleur par masque) recadrée, avec fond transparent. */
@@ -98,11 +119,15 @@ async function save(image, file, widths) {
 
 async function main() {
   await mkdir(OUT, { recursive: true });
-  const { width, height, wordmark, tagline, arcs } = await extractLayers();
+  const { width, height, wordmark, tagline } = await extractLayers();
   const sizes = [
     ["", 900],
     ["-sm", 360],
   ];
+
+  // Le soleil est le même pour les deux variantes (fond clair ou sombre) : un seul calque.
+  const { layer: sunPng, box: sunBox } = await sunLayer();
+  await save(sharp(sunPng), "soleil", sizes);
 
   const buffers = {};
   for (const [name, palette] of Object.entries(COLORS)) {
@@ -112,17 +137,28 @@ async function main() {
     ]);
     await save(text, `${name}-texte`, sizes);
     buffers[`${name}-texte`] = await text.png().toBuffer();
-
-    for (let ring = 0; ring < 3; ring++) {
-      const arc = paint(width, height, [{ mask: arcs[ring], color: palette.sun }]);
-      await save(arc, `${name}-soleil-${ring + 1}`, sizes);
-      buffers[`${name}-soleil-${ring + 1}`] = await arc.png().toBuffer();
-    }
   }
 
   // Logo complet (fond sombre) : sert aux e-mails (PNG, base64) et à l'image de partage.
-  const darkLogoFull = await sharp(buffers["sombre-texte"])
-    .composite([1, 2, 3].map((n) => ({ input: buffers[`sombre-soleil-${n}`], left: 0, top: 0 })))
+  // Le soleil est dessous : les lettres passent devant lui.
+  // Une ombre douce (couleur du fond) sépare les lettres ivoire du disque jaune pâle.
+  const shadow = await sharp(
+    await paint(width, height, [
+      { mask: wordmark, color: "#292D24" },
+      { mask: tagline, color: "#292D24" },
+    ])
+      .png()
+      .toBuffer(),
+  )
+    .blur(7)
+    .linear([1, 1, 1, 0.6], [0, 0, 0, 0])
+    .png()
+    .toBuffer();
+  const darkLogoFull = await sharp(sunPng)
+    .composite([
+      { input: shadow, left: 0, top: 0 },
+      { input: buffers["sombre-texte"], left: 0, top: 0 },
+    ])
     .png()
     .toBuffer();
   const darkLogo = (w) =>
@@ -141,17 +177,9 @@ async function main() {
     .jpeg({ quality: 88, mozjpeg: true })
     .toFile(path.join(root, "public/partage.jpg"));
 
-  // Icônes : les trois arcs du soleil sur fond olive.
-  const sunBox = { left: 717 - CROP.left - 10, top: 0, width: 492 + 20, height: 447 + 24 };
-  const sunOnly = await sharp(buffers["sombre-soleil-1"])
-    .composite([
-      { input: buffers["sombre-soleil-2"], left: 0, top: 0 },
-      { input: buffers["sombre-soleil-3"], left: 0, top: 0 },
-    ])
-    .png()
-    .toBuffer();
+  // Icônes : le soleil (rond jaune) sur fond olive.
   const icon = async (size, file, radius = 0) => {
-    const mark = await sharp(sunOnly)
+    const mark = await sharp(sunPng)
       .extract(sunBox)
       .resize({ width: Math.round(size * 0.66), height: Math.round(size * 0.66), fit: "inside" })
       .toBuffer();

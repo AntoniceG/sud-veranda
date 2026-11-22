@@ -43,7 +43,7 @@
 }
 
 /* ============================================================
-   Logo : les trois arcs du soleil tournent le long de leur axe circulaire
+   Logo : deux calques de même cadre (le soleil, puis le texte)
    ============================================================ */
 
 .sv-logo {
@@ -63,23 +63,9 @@
   -webkit-user-drag: none;
 }
 
-/* Le centre du soleil dans le cadre du logo (965, 364 sur la source recadrée). */
-.sv-sun {
-  transform-origin: 66.9% 34.6%;
-}
-
-@keyframes sun-orbit {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* Chaque arc tourne à son rythme, dans le même sens ; ils passent derrière les lettres. */
-@media (prefers-reduced-motion: no-preference) {
-  .sv-logo[data-animated] .sv-sun {
-    animation: sun-orbit linear infinite;
-    animation-duration: calc(34s + var(--arc, 0) * 14s);
-  }
+/* Lettres ivoire (variante sombre) : une ombre douce les détache du disque jaune pâle. */
+.sv-logo[data-variant="sombre"] img:last-child {
+  filter: drop-shadow(0 1px 5px rgb(41 45 36 / 0.6));
 }
 
 /* ============================================================
@@ -807,19 +793,19 @@
       view-timeline: --crop block;
       animation: wire-wipe linear both;
       animation-timeline: --crop;
-      animation-range: cover 10% cover 40%;
+      animation-range: cover 6% cover 34%;
     }
 
     .sv-wire__crop .sv-soleil {
       animation: soleil-sortie linear both;
       animation-timeline: --crop;
-      animation-range: cover 24% cover 50%;
+      animation-range: cover 18% cover 42%;
     }
 
     .sv-wire__label {
       animation: reveal-up linear both;
       animation-timeline: view();
-      animation-range: cover 16% cover 42%;
+      animation-range: cover 10% cover 34%;
     }
 
     @media (min-width: 1024px) {
@@ -831,20 +817,20 @@
       .sv-wire__list {
         animation: wire-wipe linear both;
         animation-timeline: --wire;
-        animation-range: cover 24% cover 60%;
+        animation-range: cover 17% cover 50%;
       }
 
       /* Le soleil sort du zéro une fois le « 10 » dévoilé par le fil. */
       .sv-wire__piece .sv-soleil {
         animation: soleil-sortie linear both;
         animation-timeline: --wire;
-        animation-range: cover 33% cover 58%;
+        animation-range: cover 26% cover 48%;
       }
 
       /* Chaque libellé apparaît quand le fil atteint son pictogramme. */
       .sv-wire__label {
         animation-timeline: --wire;
-        animation-range: cover calc(24% + 0.36 * var(--x)) cover calc(38% + 0.36 * var(--x));
+        animation-range: cover calc(17% + 0.33 * var(--x)) cover calc(30% + 0.33 * var(--x));
       }
     }
   }

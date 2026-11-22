@@ -23,8 +23,8 @@ export function V2Header({ overlay = false }: { overlay?: boolean }) {
       <div className="sv-header__bg" />
       <div className="sv-header__inner container-page">
         <Link href="/" className="sv-header__brand" aria-label={`${brand.name} — accueil`}>
-          <Logo variant="clair" animated priority />
-          {overlay ? <Logo variant="sombre" animated priority decorative /> : null}
+          <Logo variant="clair" priority />
+          {overlay ? <Logo variant="sombre" priority decorative /> : null}
         </Link>
 
         <nav
