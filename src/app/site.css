@@ -749,6 +749,13 @@
     position: absolute;
     inset: 0;
     display: block;
+  }
+
+  /* Le fil est un calque à part, posé APRÈS le soleil : le soleil reste derrière lui (un fond de
+     conteneur serait dessiné sous ses enfants, donc sous le soleil). */
+  .sv-wire__piece-img {
+    position: absolute;
+    inset: 0;
     background-repeat: no-repeat;
     background-size: calc(2000 * var(--s)) 100%;
     background-position: calc(var(--from) * var(--s) * -1) 0;
@@ -1018,7 +1025,7 @@
   border-color: var(--terracotta);
   background: var(--terracotta);
   color: var(--ivory);
-  outline: 1.5px solid var(--terracotta);
+  outline: 2.5px solid var(--terracotta);
   outline-offset: 3px;
 }
 

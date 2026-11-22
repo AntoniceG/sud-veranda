@@ -98,6 +98,7 @@ export function HomeAssurances() {
                   </span>
                   <span className="sv-wire__piece" aria-hidden>
                     {index === 0 ? <Sun frame={item.to - item.from} offset={item.from} /> : null}
+                    <span className="sv-wire__piece-img" />
                   </span>
                   <p className="sv-wire__label">{item.label}</p>
                 </li>
