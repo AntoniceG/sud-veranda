@@ -2,7 +2,7 @@ import { Phone } from "lucide-react";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { buttonVariants } from "@/components/ui/button";
-import { HeroPhoto } from "@/components/v2/hero-photo";
+import { HeroFront, HeroPhoto } from "@/components/v2/hero-photo";
 import { siteConfig } from "@/config/site.config";
 import { realValue } from "@/config/site.schema";
 import { cn } from "@/lib/utils";
@@ -21,6 +21,7 @@ export function HomeHero() {
     <section className="sv-hero sv-grain" aria-labelledby="hero-title">
       <HeroPhoto />
       <div className="sv-hero__veil" aria-hidden />
+      <HeroFront />
 
       <div className="relative z-10 container-page pt-[58svh] pb-28 md:pt-32 md:pb-44">
         <div className="max-w-xl">

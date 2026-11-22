@@ -128,22 +128,57 @@ export function HeroPhoto() {
 
   return (
     <div className="sv-hero__media">
-      <div className="sv-photo" style={{ "--fx": photo.focusX } as CSSProperties}>
-        <PhotoImage
-          slug={photo.slug}
-          alt={photo.alt}
-          widths={[828, 1200, 1672]}
-          sizes="(min-width: 900px) max(100vw, 178svh), 110svh"
-          priority
-        />
-        {ZONES.map((zone) => (
-          <i
-            key={zone.id}
-            className="sv-sway"
-            aria-hidden
-            data-skew={zone.skew ? "" : undefined}
-            style={zoneStyle(zone)}
+      <div className="sv-depth sv-depth--back">
+        <div className="sv-photo" style={{ "--fx": photo.focusX } as CSSProperties}>
+          <PhotoImage
+            slug={photo.slug}
+            alt={photo.alt}
+            widths={[828, 1200, 1672]}
+            sizes="(min-width: 900px) max(100vw, 178svh), 110svh"
+            priority
           />
+          {ZONES.map((zone) => (
+            <i
+              key={zone.id}
+              className="sv-sway"
+              aria-hidden
+              data-skew={zone.skew ? "" : undefined}
+              style={zoneStyle(zone)}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Avant-plans flous du hero : le feuillage de l'olivier en haut à gauche et la lavande en bas à
+ * droite, agrandis et flous (fabriqués par `npm run assets:profondeur`). Ils se déplacent plus vite
+ * que la photo au défilement, comme une branche floue devant l'objectif : c'est la profondeur.
+ * À placer au-dessus du voile et sous le texte.
+ */
+export function HeroFront() {
+  return (
+    <div className="sv-hero__front" aria-hidden>
+      <div className="sv-depth sv-depth--front">
+        {(
+          [
+            ["hero-avant-haut-gauche", "sv-front sv-front--tl"],
+            ["hero-avant-bas-droite", "sv-front sv-front--br"],
+          ] as const
+        ).map(([slug, className]) => (
+          <picture key={slug} className={className}>
+            <source type="image/avif" srcSet={`/img/photos/${slug}.avif`} />
+            <source type="image/webp" srcSet={`/img/photos/${slug}.webp`} />
+            <img
+              src={`/img/photos/${slug}.webp`}
+              alt=""
+              width={1000}
+              height={800}
+              decoding="async"
+            />
+          </picture>
         ))}
       </div>
     </div>

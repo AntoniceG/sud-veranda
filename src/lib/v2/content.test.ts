@@ -21,6 +21,14 @@ describe("contenus", () => {
     }
   });
 
+  it("a fabriqué les avant-plans flous du hero", () => {
+    for (const slug of ["hero-avant-haut-gauche", "hero-avant-bas-droite"]) {
+      for (const format of ["avif", "webp"]) {
+        expect(existsSync(`public/img/photos/${slug}.${format}`)).toBe(true);
+      }
+    }
+  });
+
   it("référence uniquement des photos préparées", () => {
     for (const step of METHODE) {
       expect(existsSync(`public/img/photos/${step.photo.slug}-960.webp`)).toBe(true);
