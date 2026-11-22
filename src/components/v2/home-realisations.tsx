@@ -1,31 +1,12 @@
-import { PhotoImage } from "@/components/v2/photo-image";
+import { RoomGallery } from "@/components/v2/room-gallery";
 import { showPlaceholders } from "@/lib/v2/placeholders";
-import { REALISATIONS, type Realisation } from "@/lib/v2/realisations";
-
-function Tile({ item }: { item: Realisation }) {
-  return (
-    <figure className="sv-tile">
-      <PhotoImage
-        slug={item.slug}
-        alt={item.alt}
-        widths={[480, 960]}
-        sizes="(min-width: 768px) 26rem, 17rem"
-        objectPosition={item.objectPosition}
-      />
-      <figcaption>
-        <p className="text-[0.68rem] font-semibold tracking-[0.2em] text-sun uppercase">
-          {item.label}
-        </p>
-        <p className="mt-1 font-display text-[1.2rem] leading-tight font-medium">{item.title}</p>
-      </figcaption>
-    </figure>
-  );
-}
+import { REALISATIONS } from "@/lib/v2/realisations";
 
 /**
- * Carrousel de photos qui défile en continu (CSS pur, pause au survol), avec une fine ligne bleu,
- * blanc, rouge au pied de chaque photo. Les photos d'ambiance (`demo`) disparaissent du site
- * publié dès que `demo` passe à `false`.
+ * « Pièce par pièce » : les réalisations présentées par usage de la pièce (salon, cuisine et salle
+ * à manger, salon d'été) dans un carrousel filtrable, avec une fine ligne bleu, blanc, rouge au
+ * pied de chaque photo. Les photos d'ambiance (`demo`) disparaissent du site publié dès que
+ * `demo` passe à `false`.
  */
 export function HomeRealisations() {
   const items = REALISATIONS.filter((item) => !item.demo || showPlaceholders);
@@ -40,27 +21,19 @@ export function HomeRealisations() {
     >
       <div className="container-page">
         <div className="reveal mx-auto max-w-2xl text-center">
-          <p className="eyebrow eyebrow-centered">Réalisations</p>
+          <p className="eyebrow eyebrow-centered">Pièce par pièce</p>
           <h2 id="realisations-title" className="mt-5 section-title">
-            Des pièces de vie qui <em>captent la lumière.</em>
+            Quelle pièce allez-vous <em>créer ?</em>
           </h2>
+          <p className="mx-auto mt-6 max-w-lg text-[1.02rem] leading-[1.8] text-olive/80">
+            Salon, table de famille, cuisine ouverte ou salon d&apos;été : chaque véranda commence
+            par l&apos;usage que vous en ferez.
+          </p>
         </div>
       </div>
 
-      <div className="sv-marquee mt-14" role="region" aria-label="Photos de réalisations">
-        <div className="sv-marquee__track">
-          <div className="sv-marquee__set">
-            {items.map((item) => (
-              <Tile key={item.slug} item={item} />
-            ))}
-          </div>
-          {/* Second jeu identique : boucle sans couture, ignoré des lecteurs d'écran. */}
-          <div className="sv-marquee__set" aria-hidden>
-            {items.map((item) => (
-              <Tile key={`${item.slug}-bis`} item={{ ...item, alt: "" }} />
-            ))}
-          </div>
-        </div>
+      <div className="mt-10">
+        <RoomGallery items={items} />
       </div>
 
       {hasAmbiance ? (

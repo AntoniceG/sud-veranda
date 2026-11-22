@@ -47,13 +47,16 @@ function ExtensionIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-function VerriereIcon(props: SVGProps<SVGSVGElement>) {
+function PergolaIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <Svg {...props}>
-      <rect x="8" y="8" width="32" height="32" rx="1.5" />
-      <path d="M24 8v32M8 24h32M16 8v32M32 8v32" />
-      <path d="M8 16h32M8 32h32" opacity=".45" />
-      <path d="M12 12l5 5M12 18l3 3" opacity=".7" />
+      <path d="M5 41h38" />
+      <path d="M9 41V16M39 41V16" />
+      <path d="M6 16h36" />
+      <path d="M9 16l6-6h24l-6 6" />
+      <path d="M13 12.5l5 3.5M20 11l5 5M27 11l5 5M34 11l-5 5" opacity=".7" />
+      <path d="M17 41v-7M31 41v-7M15 34h18" />
+      <path d="M21 34v-4M27 34v-4" opacity=".7" />
     </Svg>
   );
 }
@@ -61,7 +64,7 @@ function VerriereIcon(props: SVGProps<SVGSVGElement>) {
 const ICONS: Record<IconKey, (props: SVGProps<SVGSVGElement>) => React.JSX.Element> = {
   veranda: VerandaIcon,
   extension: ExtensionIcon,
-  verriere: VerriereIcon,
+  pergola: PergolaIcon,
 };
 
 export function ServiceIcon({ name, ...props }: { name: IconKey } & SVGProps<SVGSVGElement>) {

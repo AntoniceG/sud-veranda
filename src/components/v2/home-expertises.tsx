@@ -5,7 +5,7 @@ import { siteConfig } from "@/config/site.config";
 
 const { services, nav } = siteConfig;
 
-/** Savoir-faire : trois colonnes (vérandas, extensions, verrières), pilotées par site.config.ts. */
+/** Savoir-faire : trois colonnes (vérandas, extensions, pergolas), pilotées par site.config.ts. */
 export function HomeExpertises() {
   return (
     <section id="expertises" className="bg-ivory py-24 md:py-36" aria-labelledby="expertises-title">

@@ -4,12 +4,11 @@ Le build de production (`SITE_ENV=production`) échoue tant qu'une valeur `todo(
 `src/config/site.config.ts`. Aujourd'hui, ce sont :
 
 - [ ] Raison sociale (`brand.legalName`)
-- [ ] Adresse du siège : rue et code postal (`contact.address`)
 - [ ] Forme juridique, SIRET, directeur de la publication (`legal`)
 
 À confirmer (valeurs d'exemple dans la maquette) :
 
-- [ ] Téléphone et e-mail de contact (`contact`)
+- [ ] E-mail de contact (`contact.email`, valeur d'exemple) ; confirmer le téléphone et l'adresse repris de la fiche Google
 - [ ] Délai de rappel promis : « sous 24 h ouvrées » (`promise.callbackDelay`)
 - [ ] Garantie décennale : assureur et attestation (`certifications.decennale`, `legal.insurer`)
 - [ ] Zone d'intervention et communes prioritaires (`area`)
@@ -23,7 +22,9 @@ Le build de production (`SITE_ENV=production`) échoue tant qu'une valeur `todo(
 - [ ] Photo du hero en plus haute définition (2560 px de large) si possible
 - [ ] Image de la carte de France en relief, si elle remplace la version vectorielle (`suppliers.mapImage`)
 - [ ] Logo en vrai vectoriel (SVG)
-- [ ] Avis clients réels, avec leur accord (`src/lib/v2/avis.ts`)
+- [ ] Témoignages clients réels, repris avec l'accord de leurs auteurs (ou widget Google), à la place des
+      résumés d'avis de `src/lib/v2/avis.ts` ; actualiser la note Google (`GOOGLE_RATING`)
+- [ ] Logo du territoire français pour le badge « Fabriqué en France » (`certifications.madeInFrance.logo`)
 
 À brancher avant le lancement :
 

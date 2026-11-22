@@ -602,12 +602,18 @@
 
 .sv-tile {
   position: relative;
+  display: block;
   flex-shrink: 0;
   width: clamp(17rem, 30vw, 26rem);
   aspect-ratio: 4 / 3;
   overflow: hidden;
+  padding: 0;
+  border: 0;
   border-radius: 0.25rem;
   background: var(--stone);
+  color: inherit;
+  text-align: left;
+  cursor: zoom-in;
   box-shadow: 0 24px 40px -30px color-mix(in oklab, var(--olive) 55%, transparent);
 }
 
@@ -625,30 +631,161 @@
   transition: transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.sv-tile:hover img {
+.sv-tile:hover img,
+.sv-tile:focus-visible img {
   transform: scale(1.04);
 }
 
-/* Fine ligne bleu, blanc, rouge au pied de chaque photo : fabrication française. */
+/* Fine ligne bleu, blanc, rouge au pied de chaque photo : un tiers de la largeur, centrée. */
 .sv-tile::after {
   content: "";
   position: absolute;
-  inset: auto 0 0 0;
-  height: 3px;
+  bottom: 0;
+  left: 50%;
   z-index: 2;
-  background: linear-gradient(90deg, #0055a4 0 33.34%, #fff 33.34% 66.67%, #ef4135 66.67% 100%);
+  width: 33.34%;
+  height: 3px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #0055a4 0 33.33%, #fff 33.33% 66.66%, #ef4135 66.66% 100%);
 }
 
-.sv-tile figcaption {
+.sv-tile__caption {
   position: absolute;
   inset: auto 0 0 0;
-  padding: 3rem 1.25rem 1.2rem;
+  padding: 3rem 1.25rem 1.3rem;
   color: var(--ivory);
   background: linear-gradient(
     0deg,
-    color-mix(in oklab, var(--olive) 72%, transparent),
+    color-mix(in oklab, var(--olive) 86%, transparent),
     transparent
   );
+  text-shadow: 0 1px 12px color-mix(in oklab, var(--olive) 60%, transparent);
+}
+
+/* Petite loupe qui apparaît au survol : la photo s'agrandit au clic. */
+.sv-tile__zoom {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 2;
+  display: grid;
+  height: 2.2rem;
+  width: 2.2rem;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--ivory) 90%, transparent);
+  color: var(--olive);
+  opacity: 0;
+  transform: scale(0.85);
+  transition:
+    opacity 0.35s,
+    transform 0.35s;
+}
+
+.sv-tile:hover .sv-tile__zoom,
+.sv-tile:focus-visible .sv-tile__zoom {
+  opacity: 1;
+  transform: none;
+}
+
+/* Rangée fixe quand une pièce est choisie. */
+.sv-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+/* Choix de la pièce (filtre du carrousel). */
+.sv-chip {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid color-mix(in oklab, var(--olive) 20%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  padding: 0.6rem 1.15rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--olive);
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    border-color 0.3s,
+    color 0.3s;
+}
+
+.sv-chip:hover {
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+}
+
+.sv-chip[aria-pressed="true"] {
+  border-color: var(--terracotta);
+  background: var(--terracotta);
+  color: var(--ivory);
+}
+
+/* Photo agrandie (<dialog> natif). */
+.sv-lightbox {
+  margin: 0;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 1rem;
+  background: color-mix(in oklab, var(--olive) 94%, transparent);
+  color: var(--ivory);
+  overflow: hidden;
+}
+
+.sv-lightbox[open] {
+  display: grid;
+  place-items: center;
+  animation: reveal-fade 0.3s ease both;
+}
+
+.sv-lightbox::backdrop {
+  background: color-mix(in oklab, var(--olive) 94%, transparent);
+}
+
+.sv-lightbox__figure {
+  margin: 0;
+  width: min(100%, 78rem);
+}
+
+.sv-lightbox__photo {
+  overflow: hidden;
+  border-radius: 0.25rem;
+}
+
+.sv-lightbox__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 78svh;
+  object-fit: contain;
+}
+
+.sv-lightbox__btn {
+  position: absolute;
+  display: grid;
+  height: 2.9rem;
+  width: 2.9rem;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid color-mix(in oklab, var(--ivory) 28%, transparent);
+  background: color-mix(in oklab, var(--olive) 70%, transparent);
+  color: var(--ivory);
+  cursor: pointer;
+  transition:
+    border-color 0.3s,
+    color 0.3s;
+}
+
+.sv-lightbox__btn:hover {
+  border-color: var(--sun);
+  color: var(--sun);
 }
 
 /* ============================================================
@@ -744,98 +881,186 @@
 }
 
 /* ============================================================
-   Méthode : ligne qui se remplit au défilement
+   A à Z : une photo collante qui change à chaque étape
    ============================================================ */
 
-.sv-steps {
-  position: relative;
+.sv-journey__stage {
+  display: none;
 }
 
-.sv-steps__line {
-  position: absolute;
-  background: color-mix(in oklab, var(--olive) 14%, transparent);
+.sv-journey__steps {
+  display: grid;
+  gap: 4.5rem;
 }
 
-.sv-steps__line::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, var(--terracotta), var(--sun));
-  transform-origin: left top;
+.sv-journey__inline {
+  aspect-ratio: 4 / 5;
+  max-width: 22rem;
+  margin-bottom: 1.75rem;
 }
 
-@keyframes line-fill-x {
+@keyframes journey-first {
+  0%,
+  60% {
+    opacity: 1;
+  }
+  76%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes journey-mid {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  40%,
+  60% {
+    opacity: 1;
+  }
+  76%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes journey-last {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  40%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes journey-focus {
+  0%,
+  28% {
+    opacity: 0.32;
+  }
+  44%,
+  56% {
+    opacity: 1;
+  }
+  72%,
+  100% {
+    opacity: 0.32;
+  }
+}
+
+/* Grand écran, navigateur capable de lier une animation à une étape précise. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  @supports (timeline-scope: --a) and (animation-timeline: view()) {
+    .sv-journey__grid {
+      display: grid;
+      grid-template-columns: 5fr 6fr;
+      gap: 5rem;
+      align-items: start;
+      timeline-scope: --st1, --st2, --st3, --st4;
+    }
+
+    .sv-journey__stage {
+      display: block;
+      position: sticky;
+      top: 6.5rem;
+    }
+
+    .sv-journey__frame {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      max-width: 28rem;
+      margin-inline: auto;
+      background: var(--stone);
+    }
+
+    .sv-journey__photo {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      animation: journey-mid linear both;
+    }
+
+    .sv-journey__photo picture,
+    .sv-journey__photo img {
+      display: block;
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .sv-journey__steps {
+      gap: 0;
+    }
+
+    .sv-journey__step {
+      display: flex;
+      min-height: 62svh;
+      flex-direction: column;
+      justify-content: center;
+      animation: journey-focus linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    .sv-journey__inline {
+      display: none;
+    }
+
+    .sv-journey__step:nth-child(1) {
+      view-timeline: --st1 block;
+    }
+    .sv-journey__step:nth-child(2) {
+      view-timeline: --st2 block;
+    }
+    .sv-journey__step:nth-child(3) {
+      view-timeline: --st3 block;
+    }
+    .sv-journey__step:nth-child(4) {
+      view-timeline: --st4 block;
+    }
+
+    .sv-journey__photo:nth-child(1) {
+      animation-name: journey-first;
+      animation-timeline: --st1;
+      animation-range: cover 0% cover 100%;
+    }
+    .sv-journey__photo:nth-child(2) {
+      animation-timeline: --st2;
+      animation-range: cover 0% cover 100%;
+    }
+    .sv-journey__photo:nth-child(3) {
+      animation-timeline: --st3;
+      animation-range: cover 0% cover 100%;
+    }
+    .sv-journey__photo:nth-child(4) {
+      animation-name: journey-last;
+      animation-timeline: --st4;
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+
+/* Parallaxe : la photo glisse doucement dans son cadre pendant le défilement. */
+@keyframes parallax {
   from {
-    transform: scaleX(0);
+    transform: translateY(-5%) scale(1.14);
   }
   to {
-    transform: scaleX(1);
-  }
-}
-
-@keyframes line-fill-y {
-  from {
-    transform: scaleY(0);
-  }
-  to {
-    transform: scaleY(1);
-  }
-}
-
-.sv-steps__line {
-  left: 1.2rem;
-  top: 0.4rem;
-  bottom: 0.4rem;
-  width: 1px;
-}
-
-.sv-steps__line::after {
-  transform: scaleY(1);
-}
-
-@media (min-width: 1024px) {
-  .sv-steps__line {
-    left: 0;
-    right: 0;
-    top: 1.2rem;
-    bottom: auto;
-    width: auto;
-    height: 1px;
-  }
-
-  .sv-steps__line::after {
-    transform: scaleX(1);
+    transform: translateY(5%) scale(1.14);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .sv-steps__line::after {
-      animation: line-fill-y linear both;
+    .sv-parallax img {
+      animation: parallax linear both;
       animation-timeline: view();
-      animation-range: entry 30% cover 55%;
-    }
-
-    @media (min-width: 1024px) {
-      .sv-steps__line::after {
-        animation-name: line-fill-x;
-      }
+      animation-range: cover;
     }
   }
-}
-
-.sv-step__dot {
-  position: relative;
-  display: grid;
-  height: 2.4rem;
-  width: 2.4rem;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--ivory);
-  border: 1px solid color-mix(in oklab, var(--terracotta) 55%, transparent);
-  color: var(--terracotta);
-  font-family: var(--font-display);
-  font-size: 1.05rem;
 }
 
 /* ============================================================

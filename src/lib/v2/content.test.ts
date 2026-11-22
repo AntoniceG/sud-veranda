@@ -1,9 +1,10 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { GOOGLE_RATING } from "./avis";
 import { FAQ } from "./faq";
 import { project, FRANCE_PATH } from "./france";
 import { METHODE } from "./methode";
-import { REALISATIONS } from "./realisations";
+import { REALISATIONS, ROOMS } from "./realisations";
 
 describe("contenus", () => {
   it("n'a pas de doublon de photo de réalisation et chacune a un texte alternatif", () => {
@@ -12,14 +13,30 @@ describe("contenus", () => {
     for (const item of REALISATIONS) expect(item.alt.length).toBeGreaterThan(20);
   });
 
-  it("référence uniquement des photos préparées", () => {
+  it("range chaque photo dans une pièce connue, avec un titre qui ne cite aucun lieu", () => {
+    const rooms = ROOMS.map((room) => room.id);
     for (const item of REALISATIONS) {
-      for (const width of [480, 960]) {
+      expect(rooms).toContain(item.room);
+      expect(item.title).not.toMatch(/Provence|Luberon|jardin|colline|bastide|piscine|bassin/i);
+    }
+  });
+
+  it("référence uniquement des photos préparées", () => {
+    for (const step of METHODE) {
+      expect(existsSync(`public/img/photos/${step.photo.slug}-960.webp`)).toBe(true);
+    }
+    for (const item of REALISATIONS) {
+      for (const width of [480, 960, 1280]) {
         for (const format of ["avif", "webp"]) {
           expect(existsSync(`public/img/photos/${item.slug}-${width}.${format}`)).toBe(true);
         }
       }
     }
+  });
+
+  it("affiche la vraie note Google, jamais arrondie à la hausse", () => {
+    expect(GOOGLE_RATING.score).toBeLessThanOrEqual(4.2);
+    expect(GOOGLE_RATING.count).toBeGreaterThan(0);
   });
 
   it("a des questions et des étapes complètes", () => {

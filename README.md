@@ -30,8 +30,11 @@ npm run dev
   gratuite proche de la « Tiempos Headline » de ce site (police payante, non reprise). Pas d'italique.
 - Luxe, aéré, léger : filets fins, très peu d'ombres, sections ivoire et pierre en alternance, aucun
   grand bloc sombre en fin de page (appel final et pied de page sont clairs).
-- Drapeau tricolore : 4e badge « Fabriqué en France », cartes des ateliers, et fine ligne bleu-blanc-rouge
-  au pied de chaque photo du carrousel.
+- Tricolore : 4e badge « Fabriqué en France » (logo du territoire : silhouette de l'Hexagone en attendant le
+  logo du client, `certifications.madeInFrance.logo`), petit drapeau sur les cartes des ateliers, et fine ligne
+  bleu-blanc-rouge (un tiers de la largeur, centrée) au pied de chaque photo du carrousel.
+- Finitions : photo en arche qui glisse doucement au défilement (parallaxe), médaillons aux trois arcs du
+  soleil entre les sections, photos du carrousel agrandies en plein écran (`<dialog>` natif, flèches du clavier).
 
 ## Le hero : une photo, des arbres qui bougent
 
@@ -50,10 +53,10 @@ agrandie au-delà de 1700 px de large.
 | Élément                 | Aujourd'hui                                        | Pour le site client                                                            |
 | ----------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------ |
 | Photo du hero           | Photo d'ambiance fournie                           | Remplacer `design-v2/photos-source/hero.png`, relancer `npm run assets:photos` |
-| Carrousel de réalisations | 10 photos d'ambiance (`demo: true`)              | Ajouter les vraies photos de chantier dans `src/lib/v2/realisations.ts`        |
-| Avis                    | 3 avis fictifs, marqués « d'exemple »              | Remplacer dans `src/lib/v2/avis.ts` par de vrais avis                          |
-| Carte des ateliers      | Carte vectorielle en relief                        | Déposer l'image du client, renseigner `suppliers.mapImage`                     |
-| Coordonnées             | Numéro et e-mail d'exemple                         | Remplacer dans `site.config.ts`                                                |
+| « Pièce par pièce » (carrousel) | 10 photos d'ambiance (`demo: true`), filtrables par pièce | Ajouter les vraies photos de chantier dans `src/lib/v2/realisations.ts`   |
+| Avis                    | Note Google réelle (4,2, 77 avis) + 3 résumés d'avis | Actualiser `GOOGLE_RATING` ; remplacer les résumés par des témoignages repris avec accord |
+| Carte des ateliers      | Carte en relief fournie (`carte-france.png`), fond retiré | Remplacer le fichier source, relancer `npm run assets:photos`         |
+| Coordonnées             | Téléphone et adresse de la fiche Google ; e-mail d'exemple | Confirmer, renseigner l'e-mail dans `site.config.ts`              |
 | Logo                    | Détouré depuis les PNG du client, arcs rotatifs    | Remplacer par du vrai vectoriel (SVG) dès qu'il existe                         |
 | Formulaire `/devis`     | **Mode démo** : validé puis journalisé             | Renseigner les variables d'environnement (voir ci-dessous)                     |
 

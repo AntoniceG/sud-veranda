@@ -1,9 +1,19 @@
+import { PhotoImage } from "@/components/v2/photo-image";
 import { METHODE } from "@/lib/v2/methode";
 
-/** « Votre projet, de A à Z » : quatre étapes reliées par une ligne qui se remplit au défilement. */
+/**
+ * « Votre projet, de A à Z » : quatre étapes en grands chiffres. Sur grand écran, une photo en arche
+ * reste en place à gauche et se fond d'une étape à l'autre au défilement (timelines de vue CSS
+ * nommées, voir `.sv-journey` dans site.css). Sans cette fonction, ou sur mobile, chaque étape
+ * affiche sa propre photo au-dessus de son texte.
+ */
 export function HomeMethode() {
   return (
-    <section id="methode" className="bg-ivory py-24 md:py-36" aria-labelledby="methode-title">
+    <section
+      id="methode"
+      className="sv-journey bg-ivory py-24 md:py-32"
+      aria-labelledby="methode-title"
+    >
       <div className="container-page">
         <div className="reveal mx-auto max-w-3xl text-center">
           <p className="eyebrow eyebrow-centered">Votre projet, de A à Z</p>
@@ -12,24 +22,48 @@ export function HomeMethode() {
           </h2>
         </div>
 
-        <ol className="sv-steps mt-20 grid gap-12 lg:grid-cols-4 lg:gap-10">
-          <span className="sv-steps__line" aria-hidden />
-          {METHODE.map((step, index) => (
-            <li
-              key={step.title}
-              className="reveal relative pl-14 lg:pt-14 lg:pl-0"
-              style={{ "--i": index } as React.CSSProperties}
-            >
-              <span className="sv-step__dot absolute top-0 left-0 lg:top-0" aria-hidden>
-                {index + 1}
-              </span>
-              <h3 className="font-display text-[1.45rem] leading-tight font-medium text-olive">
-                {step.title}
-              </h3>
-              <p className="mt-3 leading-[1.75] text-olive-soft">{step.text}</p>
-            </li>
-          ))}
-        </ol>
+        <div className="sv-journey__grid mt-16 md:mt-20">
+          {/* Photos collantes (grand écran) : une par étape, empilées, fondues au défilement. */}
+          <div className="sv-journey__stage" aria-hidden>
+            <div className="sv-arch sv-journey__frame">
+              {METHODE.map((step) => (
+                <div key={step.title} className="sv-journey__photo">
+                  <PhotoImage
+                    slug={step.photo.slug}
+                    alt=""
+                    widths={[480, 960]}
+                    sizes="28rem"
+                    objectPosition={step.photo.objectPosition}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <ol className="sv-journey__steps">
+            {METHODE.map((step, index) => (
+              <li key={step.title} className="sv-journey__step">
+                <div className="sv-journey__inline sv-arch">
+                  <PhotoImage
+                    slug={step.photo.slug}
+                    alt={step.photo.alt}
+                    widths={[480, 960]}
+                    sizes="(min-width: 640px) 28rem, 90vw"
+                    objectPosition={step.photo.objectPosition}
+                  />
+                </div>
+                <p className="font-display text-[clamp(3.4rem,6vw,5rem)] leading-none font-normal text-terracotta">
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <span aria-hidden className="mt-4 block h-px w-12 bg-sun" />
+                <h3 className="mt-5 font-display text-[clamp(1.7rem,2.6vw,2.2rem)] leading-tight font-medium text-olive">
+                  {step.title}
+                </h3>
+                <p className="mt-4 max-w-md leading-[1.8] text-olive-soft">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );

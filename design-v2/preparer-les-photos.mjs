@@ -17,17 +17,146 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE = path.join(root, "design-v2/photos-source");
 const OUT = path.join(root, "public/img/photos");
 
-// Le hero est servi jusqu'à pleine largeur ; les autres photos s'affichent en petit (tuiles, arche).
-const WIDTHS = { hero: [828, 1200, 1672] };
-const DEFAULT_WIDTHS = [480, 960];
+// Le hero est servi jusqu'à pleine largeur ; les autres photos s'affichent en tuiles (480, 960) et en
+// plein écran dans la visionneuse (1280). La carte a ses propres largeurs.
+const WIDTHS = { hero: [828, 1200, 1672], "carte-france": [700, 1402] };
+const DEFAULT_WIDTHS = [480, 960, 1280];
+
+// Images dont le fond uni devient transparent (la carte se pose sur n'importe quelle section).
+const TRANSPARENT_BACKGROUND = new Set(["carte-france"]);
+
+/**
+ * Retire le fond uni qui entoure un dessin, sans toucher à l'intérieur (la neige blanche d'une carte
+ * ne devient pas transparente) :
+ *   1. on repère le fond : les pixels proches de la couleur du fond, reliés au bord de l'image ;
+ *   2. sur une bande de quelques pixels autour de ce fond (contours, textes, halos), on applique
+ *      « couleur vers alpha » : l'opacité minimale qui retrouve la couleur du pixel sur le fond,
+ *      d'où la couleur d'origine. L'anti-crénelage est conservé ;
+ *   3. plus loin du fond, les pixels restent intacts.
+ */
+async function removeUniformBackground(input) {
+  const { data, info } = await input
+    .clone()
+    .removeAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const { width, height } = info;
+  const total = width * height;
+
+  // Couleur du fond : moyenne des quatre coins.
+  const bg = [0, 0, 0];
+  const corners = [
+    [0, 0],
+    [width - 12, 0],
+    [0, height - 12],
+    [width - 12, height - 12],
+  ];
+  for (const [cx, cy] of corners) {
+    for (let y = cy; y < cy + 12; y++) {
+      for (let x = cx; x < cx + 12; x++) {
+        for (let c = 0; c < 3; c++) bg[c] += data[(y * width + x) * 3 + c] / (corners.length * 144);
+      }
+    }
+  }
+
+  const TOLERANCE = 9; // bruit de grain du papier
+  const isBackground = (p) =>
+    Math.max(
+      Math.abs(data[p * 3] - bg[0]),
+      Math.abs(data[p * 3 + 1] - bg[1]),
+      Math.abs(data[p * 3 + 2] - bg[2]),
+    ) <= TOLERANCE;
+
+  // 1. Fond relié au bord (remplissage par pile).
+  const outside = new Uint8Array(total);
+  const stack = [];
+  const push = (p) => {
+    if (!outside[p] && isBackground(p)) {
+      outside[p] = 1;
+      stack.push(p);
+    }
+  };
+  for (let x = 0; x < width; x++) {
+    push(x);
+    push((height - 1) * width + x);
+  }
+  for (let y = 0; y < height; y++) {
+    push(y * width);
+    push(y * width + width - 1);
+  }
+  while (stack.length > 0) {
+    const p = stack.pop();
+    const x = p % width;
+    if (x > 0) push(p - 1);
+    if (x < width - 1) push(p + 1);
+    if (p >= width) push(p - width);
+    if (p < total - width) push(p + width);
+  }
+
+  // 2. Bande autour du fond (4 px) : dilatation en deux passes séparables.
+  const BAND = 4;
+  const nearX = new Uint8Array(total);
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      let hit = 0;
+      for (let d = -BAND; d <= BAND && !hit; d++) {
+        const xx = x + d;
+        if (xx >= 0 && xx < width && outside[y * width + xx]) hit = 1;
+      }
+      nearX[y * width + x] = hit;
+    }
+  }
+  const band = new Uint8Array(total);
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      let hit = 0;
+      for (let d = -BAND; d <= BAND && !hit; d++) {
+        const yy = y + d;
+        if (yy >= 0 && yy < height && nearX[yy * width + x]) hit = 1;
+      }
+      band[y * width + x] = hit;
+    }
+  }
+
+  const out = Buffer.alloc(total * 4);
+  for (let p = 0; p < total; p++) {
+    const o = p * 4;
+    if (outside[p]) continue; // transparent
+    if (!band[p]) {
+      out[o] = data[p * 3];
+      out[o + 1] = data[p * 3 + 1];
+      out[o + 2] = data[p * 3 + 2];
+      out[o + 3] = 255;
+      continue;
+    }
+    // 3. Couleur vers alpha.
+    let alpha = 0;
+    for (let c = 0; c < 3; c++) {
+      const v = data[p * 3 + c];
+      const channel = v > bg[c] ? (v - bg[c]) / (255 - bg[c]) : (bg[c] - v) / bg[c];
+      alpha = Math.max(alpha, channel);
+    }
+    alpha = Math.min(1, alpha);
+    if (alpha < 0.02) continue;
+    for (let c = 0; c < 3; c++) {
+      const value = bg[c] + (data[p * 3 + c] - bg[c]) / alpha;
+      out[o + c] = Math.max(0, Math.min(255, Math.round(value)));
+    }
+    out[o + 3] = Math.round(alpha * 255);
+  }
+  return sharp(out, { raw: { width, height, channels: 4 } });
+}
 
 await mkdir(OUT, { recursive: true });
 const files = (await readdir(SOURCE)).filter((file) => /\.(png|jpe?g)$/i.test(file));
 
 for (const file of files) {
   const name = path.parse(file).name;
-  const original = sharp(path.join(SOURCE, file));
-  const { width = 0 } = await original.metadata();
+  const source = sharp(path.join(SOURCE, file));
+  const { width = 0 } = await source.metadata();
+  const original = TRANSPARENT_BACKGROUND.has(name)
+    ? await removeUniformBackground(source)
+    : source;
   const widths = (WIDTHS[name] ?? DEFAULT_WIDTHS).filter((w) => w <= width);
 
   for (const w of widths) {

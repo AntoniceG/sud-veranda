@@ -20,8 +20,17 @@ const todoString = z.string().startsWith(TODO_PREFIX);
 const orTodo = <T extends z.ZodType<string>>(schema: T) => z.union([todoString, schema]);
 
 /** Clés d'icônes autorisées : mappées explicitement dans `components/v2/icons.tsx`. */
-export const ICON_KEYS = ["veranda", "extension", "verriere"] as const;
+export const ICON_KEYS = ["veranda", "extension", "pergola"] as const;
 export type IconKey = (typeof ICON_KEYS)[number];
+
+/** Image préparée par `npm run assets:photos` (public/img/photos/<slug>-<largeur>.avif|webp). */
+const photoSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  alt: z.string().min(5),
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+});
+export type PhotoConfig = z.infer<typeof photoSchema>;
 
 const hexColor = z.string().regex(/^#[0-9a-fA-F]{6}$/, "couleur #RRGGBB attendue");
 
@@ -91,6 +100,10 @@ export const siteConfigSchema = z.object({
   }),
   certifications: z.object({
     decennale: z.object({ enabled: z.boolean() }),
+    /** Badge « Fabriqué en France » : logo du territoire fourni par le client, sinon silhouette de l'Hexagone. */
+    madeInFrance: z.object({
+      logo: z.object({ src: z.string().startsWith("/"), alt: z.string().min(2) }).nullable(),
+    }),
   }),
   legal: z.object({
     legalForm: orTodo(z.string().min(2)),
@@ -112,20 +125,15 @@ export const siteConfigSchema = z.object({
   }),
   hero: z.object({
     /**
-     * Photo du hero : nom de base des fichiers fabriqués par `npm run assets:photos`
-     * (public/img/photos/<slug>-<largeur>.avif|webp, au format 1672 x 941), texte alternatif, et
-     * point de la photo gardé au centre sur mobile (0 = gauche, 1 = droite).
+     * Photo du hero (fichiers fabriqués par `npm run assets:photos`, format 1672 x 941) et point de
+     * la photo gardé au centre sur mobile (0 = gauche, 1 = droite).
      */
-    photo: z.object({
-      slug: z.string().regex(/^[a-z0-9-]+$/),
-      alt: z.string().min(5),
-      focusX: z.number().min(0).max(1),
-    }),
+    photo: photoSchema.extend({ focusX: z.number().min(0).max(1) }),
   }),
   services: z.array(serviceSchema).min(1),
   suppliers: z.object({
     /** Image de carte fournie par le client (chemin sous /public). `null` : carte vectorielle intégrée. */
-    mapImage: z.object({ src: z.string().startsWith("/"), alt: z.string().min(5) }).nullable(),
+    mapImage: photoSchema.nullable(),
     partners: z.array(supplierSchema).min(1),
   }),
   nav: z.object({

@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { PhotoImage } from "@/components/v2/photo-image";
+import { SectionOrnament } from "@/components/v2/section-ornament";
 import { siteConfig } from "@/config/site.config";
 import { cn } from "@/lib/utils";
 
@@ -17,7 +18,8 @@ const POINTS = [
 /** Présentation de l'entreprise : un propos éditorial, quatre engagements, une photo dans une arche. */
 export function HomeIntro() {
   return (
-    <section className="overflow-hidden bg-stone py-24 md:py-36" aria-labelledby="intro-title">
+    <section className="relative bg-stone py-24 md:py-36" aria-labelledby="intro-title">
+      <SectionOrnament />
       <div className="container-page grid items-center gap-16 lg:grid-cols-12 lg:gap-20">
         <div className="lg:col-span-7">
           <p className="reveal eyebrow">Notre métier</p>
@@ -62,7 +64,7 @@ export function HomeIntro() {
         </div>
 
         <div className="reveal-fade lg:col-span-5">
-          <div className="sv-arch mx-auto aspect-[4/5] max-w-md bg-ivory">
+          <div className="sv-arch sv-parallax mx-auto aspect-[4/5] max-w-md bg-ivory">
             <PhotoImage
               slug="veranda-lumiere"
               alt="Angle vitré d'une véranda bronze sur façade en pierre, séjour baigné de lumière"

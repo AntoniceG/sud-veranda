@@ -1,33 +1,41 @@
-export interface Avis {
-  author: string;
-  place: string;
-  project: string;
+/**
+ * Note affichée sur la fiche Google Maps de l'entreprise (relevée le 22 novembre 2026). À mettre à
+ * jour avant le lancement : ces chiffres bougent. Google précise que les avis ne sont pas vérifiés.
+ */
+export const GOOGLE_RATING = {
+  score: 4.2,
+  count: 77,
+  url: "https://www.google.com/maps/place/Sud+V%C3%A9randa/@43.4172169,5.3666249,17z",
+} as const;
+
+export interface AvisResume {
+  /** Idée forte de l'avis, en titre. */
+  theme: string;
+  /** Résumé rédigé à partir d'un avis publié sur Google (pas une citation) : sans nom ni marque. */
   text: string;
-  /** `true` : avis d'exemple pour la maquette. Masqué dès que le site client est publié. */
-  fictif: boolean;
+  project: string;
 }
 
-/** Avis d'EXEMPLE (maquette). À remplacer par de vrais avis clients, avec leur accord. */
-export const AVIS: readonly Avis[] = [
+/**
+ * Résumés de bons avis publiés sur la fiche Google de l'entreprise, reformulés (jamais cités mot
+ * pour mot) et sans nom de client. Pour le site client : remplacer par de vrais témoignages, repris
+ * avec l'accord de leurs auteurs, ou par le widget Google. Masqués sur le site publié dès que `demo`
+ * passe à `false`.
+ */
+export const AVIS: readonly AvisResume[] = [
   {
-    author: "Claire M.",
-    place: "Aix-en-Provence",
-    project: "Véranda aluminium",
-    text: "Un seul interlocuteur du premier rendez-vous à la pose, et les démarches en mairie gérées à notre place. On profite de la véranda dès le printemps.",
-    fictif: true,
+    theme: "Une équipe sérieuse, une communication claire",
+    text: "Une véranda installée juste avant l'arrivée du bébé, avec de vrais professionnels et des explications claires à chaque étape.",
+    project: "Véranda",
   },
   {
-    author: "Julien et Sophie R.",
-    place: "Aubagne",
-    project: "Extension de séjour",
-    text: "Le raccord avec la maison est invisible. Des horaires tenus, un chantier propre, et une pièce qui a changé notre façon de vivre.",
-    fictif: true,
+    theme: "Un suivi du premier croquis à la réception",
+    text: "Le même interlocuteur suit le projet de bout en bout : il se déplace pour faire le point et répond à toutes les questions.",
+    project: "Véranda",
   },
   {
-    author: "Michel D.",
-    place: "Salon-de-Provence",
-    project: "Véranda bois",
-    text: "Conseils honnêtes sur l'orientation et le vitrage : même en plein été, on y est bien. Je recommande sans hésiter.",
-    fictif: true,
+    theme: "Des démarches bien gérées",
+    text: "Une véranda-cuisine appréciée pour la qualité des matériaux, de la conception et du suivi, malgré un démarrage retardé par la proximité d'un bâtiment classé.",
+    project: "Véranda-cuisine",
   },
 ];

@@ -26,13 +26,13 @@ export const siteConfig = defineSiteConfig(
       },
     },
     contact: {
-      // Coordonnées d'exemple (maquette) : à remplacer par celles du client.
-      phone: { display: "04 42 00 00 00", e164: "+33442000000" },
+      // Téléphone et adresse : ceux de la fiche Google de l'entreprise. L'e-mail est un exemple.
+      phone: { display: "04 42 75 51 58", e164: "+33442755158" },
       email: "contact@sud-veranda.example",
       address: {
-        street: todo("adresse du siège"),
-        postalCode: todo("code postal"),
-        city: "Plan-de-Campagne",
+        street: "Le Petit Péage, 554 route de Calas (CD543)",
+        postalCode: "13170",
+        city: "Les Pennes-Mirabeau",
       },
     },
     area: {
@@ -52,6 +52,8 @@ export const siteConfig = defineSiteConfig(
     },
     certifications: {
       decennale: { enabled: true },
+      // Logo du territoire français fourni par le client : { src: "/img/…", alt: "…" }.
+      madeInFrance: { logo: null },
     },
     legal: {
       legalForm: todo("forme juridique"),
@@ -69,6 +71,8 @@ export const siteConfig = defineSiteConfig(
       photo: {
         slug: "hero",
         alt: "Extension vitrée d'une bastide provençale, entre oliviers, cyprès et lavande, éclairée par le soleil",
+        width: 1672,
+        height: 941,
         focusX: 0.62,
       },
     },
@@ -90,17 +94,23 @@ export const siteConfig = defineSiteConfig(
         highlights: ["Toit plat ou deux pentes", "Raccord à l'existant", "Clés en main"],
       },
       {
-        slug: "verrieres",
-        title: "Verrières & menuiseries alu",
-        iconKey: "verriere",
+        slug: "pergolas",
+        title: "Pergolas bioclimatiques",
+        iconKey: "pergola",
         intro:
-          "Verrières d'intérieur, grandes baies coulissantes et menuiseries aluminium aux profilés fins pour laisser entrer le soleil du Sud.",
-        highlights: ["Profilés fins", "Grandes baies", "Verrières d'atelier"],
+          "Des lames orientables qui règlent l'ombre et la ventilation : une terrasse à vivre, protégée du soleil comme de la pluie.",
+        highlights: ["Lames orientables", "Aluminium", "Sur mesure"],
       },
     ],
     suppliers: {
-      // Carte réalisée par le client : la déposer dans public/img/ et renseigner { src, alt } ici.
-      mapImage: null,
+      // Carte en relief fournie par le client (design-v2/photos-source/carte-france.png, fond
+      // retiré par `npm run assets:photos`). `null` : carte vectorielle intégrée.
+      mapImage: {
+        slug: "carte-france",
+        alt: "Carte de France en relief : ateliers Alu Glass en Normandie et Vérandas Leymarie en Haute-Savoie, reliés à Sud Véranda à Plan de Campagne",
+        width: 1402,
+        height: 1122,
+      },
       partners: [
         {
           name: "Alu Glass",
@@ -108,7 +118,7 @@ export const siteConfig = defineSiteConfig(
           lat: 49.1,
           lon: 0.35,
           description:
-            "Fabricant français de vérandas et de menuiseries aluminium. Profilés fins, grandes portées, finitions soignées pour les lignes contemporaines.",
+            "Alu Glass fabrique vérandas et menuiseries en aluminium : des profilés fins pour de grandes surfaces vitrées et des lignes actuelles.",
         },
         {
           name: "Vérandas Leymarie",
@@ -116,7 +126,7 @@ export const siteConfig = defineSiteConfig(
           lat: 46.0,
           lon: 6.4,
           description:
-            "Fabricant de vérandas sur mesure, en aluminium comme en bois. Un savoir-faire alpin, rompu aux climats exigeants.",
+            "Vérandas Leymarie réalise des vérandas sur mesure, en aluminium ou en bois, conçues pour tenir face aux conditions de montagne.",
         },
       ],
     },

@@ -9,6 +9,9 @@ interface PhotoImageProps {
   sizes: string;
   /** Photo au-dessus de la ligne de flottaison : chargée en priorité. */
   priority?: boolean;
+  /** Dimensions de la photo d'origine (par défaut 1672 x 941), pour réserver la place avant le chargement. */
+  width?: number;
+  height?: number;
   /** Point de la photo conservé quand le cadre la recadre, ex. "45% 50%". */
   objectPosition?: string;
   className?: string;
@@ -27,6 +30,8 @@ export function PhotoImage({
   widths,
   sizes,
   priority = false,
+  width = 1672,
+  height = 941,
   objectPosition,
   className,
 }: PhotoImageProps) {
@@ -40,8 +45,8 @@ export function PhotoImage({
       <img
         src={`/img/photos/${slug}-${largest}.webp`}
         alt={alt}
-        width={1672}
-        height={941}
+        width={width}
+        height={height}
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}
         decoding="async"

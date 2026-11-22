@@ -1,6 +1,6 @@
 import { FileCheck2, ShieldCheck, UserRound } from "lucide-react";
 import type { ReactNode } from "react";
-import { FrFlag } from "@/components/v2/fr-flag";
+import { TerritoryMark } from "@/components/v2/territory-mark";
 import { siteConfig } from "@/config/site.config";
 
 interface Badge {
@@ -31,7 +31,7 @@ const BADGES: readonly Badge[] = [
     enabled: true,
   },
   {
-    icon: <FrFlag className="h-[1.05rem] w-[1.6rem] rounded-[2px]" />,
+    icon: <TerritoryMark className="size-7" />,
     title: "Fabriqué en France",
     text: "Des vérandas conçues dans des ateliers français.",
     enabled: true,

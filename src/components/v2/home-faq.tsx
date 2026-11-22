@@ -1,9 +1,11 @@
+import { SectionOrnament } from "@/components/v2/section-ornament";
 import { FAQ } from "@/lib/v2/faq";
 
 /** FAQ en balises <details> natives (accessibles sans JavaScript) ; les données structurées sont posées par la page. */
 export function HomeFaq() {
   return (
-    <section id="faq" className="bg-stone py-24 md:py-36" aria-labelledby="faq-title">
+    <section id="faq" className="relative bg-stone py-24 md:py-36" aria-labelledby="faq-title">
+      <SectionOrnament />
       <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-32">
