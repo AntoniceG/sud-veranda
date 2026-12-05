@@ -49,7 +49,7 @@ export function HomeAvis() {
 
         <div className="reveal mx-auto mt-12 flex w-fit flex-wrap items-center justify-center gap-x-6 gap-y-3 rounded-full border border-line bg-ivory px-8 py-4">
           <span className="flex items-baseline gap-2">
-            <span className="font-display text-[2.4rem] leading-none font-medium text-terracotta">
+            <span className="font-display text-[2.4rem] leading-none font-bold text-terracotta">
               {score}
             </span>
             <span className="text-sm text-olive-soft">/ 5</span>
@@ -69,7 +69,7 @@ export function HomeAvis() {
               >
                 <Quote size={26} strokeWidth={1.3} className="text-sun" aria-hidden />
                 <blockquote className="mt-5 flex-1">
-                  <p className="font-display text-[1.3rem] leading-snug font-medium text-olive">
+                  <p className="font-display text-[1.3rem] leading-snug font-bold text-olive">
                     {avis.theme}
                   </p>
                   <p className="mt-3 leading-[1.75] text-olive-soft">{avis.text}</p>

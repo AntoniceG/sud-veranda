@@ -5,3 +5,4 @@ docs
 package-lock.json
 *.md
 design-v2/logo-source
+src/lib/v2/communes.ts

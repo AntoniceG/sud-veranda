@@ -1,9 +1,9 @@
-import { MapPin } from "lucide-react";
+import { DepartementMaps } from "@/components/v2/departement-maps";
 import { siteConfig } from "@/config/site.config";
 
 const { area } = siteConfig;
 
-/** Zone d'intervention : texte local (SEO) et communes, centrés, sans fioriture. */
+/** Zone d'intervention : texte local (SEO), puis les cartes en relief des trois départements. */
 export function HomeZone() {
   return (
     <section className="bg-ivory py-24 md:py-36" aria-labelledby="zone-title">
@@ -21,22 +21,17 @@ export function HomeZone() {
             className="reveal mx-auto mt-8 max-w-2xl text-[1.05rem] leading-[1.8] text-olive/80"
             style={{ "--i": 2 } as React.CSSProperties}
           >
-            Basés à {area.baseCity}, nous réalisons vérandas et extensions de maison dans les{" "}
-            {area.department} et les communes voisines. Étude à domicile gratuite.
+            Basés à {area.baseCity}, nous réalisons vérandas et extensions de maison dans les
+            Bouches-du-Rhône, le Var et le Vaucluse. Étude à domicile gratuite.
           </p>
-          <ul className="mt-10 flex flex-wrap justify-center gap-3">
-            {area.priorityCities.map((city, index) => (
-              <li
-                key={city}
-                className="reveal inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm text-olive"
-                style={{ "--i": Math.min(index, 6) } as React.CSSProperties}
-              >
-                <MapPin size={14} className="text-terracotta" aria-hidden />
-                {city}
-              </li>
-            ))}
-          </ul>
         </div>
+      </div>
+
+      <div
+        className="sv-zone__maps reveal mt-12 md:mt-16"
+        style={{ "--i": 3 } as React.CSSProperties}
+      >
+        <DepartementMaps />
       </div>
     </section>
   );

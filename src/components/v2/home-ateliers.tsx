@@ -27,7 +27,7 @@ function AtelierBadge({
         <FrFlag className="h-[0.8rem] w-[1.2rem] rounded-[2px]" />
         {partner.region}
       </p>
-      <h3 className="font-display text-[1.55rem] leading-tight font-medium text-olive">
+      <h3 className="font-display text-[1.55rem] leading-tight font-bold text-olive">
         {partner.name}
       </h3>
       <p className="text-[0.92rem] leading-[1.7] text-olive-soft">{partner.description}</p>

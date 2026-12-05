@@ -19,10 +19,6 @@ export function realValue<T extends string>(value: T | undefined): T | null {
 const todoString = z.string().startsWith(TODO_PREFIX);
 const orTodo = <T extends z.ZodType<string>>(schema: T) => z.union([todoString, schema]);
 
-/** Clés d'icônes autorisées : mappées explicitement dans `components/v2/icons.tsx`. */
-export const ICON_KEYS = ["veranda", "extension", "pergola"] as const;
-export type IconKey = (typeof ICON_KEYS)[number];
-
 /** Image préparée par `npm run assets:photos` (public/img/photos/<slug>-<largeur>.avif|webp). */
 const photoSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
@@ -44,11 +40,20 @@ const brandColorsSchema = z.object({
 export type BrandColors = z.infer<typeof brandColorsSchema>;
 
 const serviceSchema = z.object({
+  /** Identifiant du savoir-faire, aussi adresse de sa page (`/<slug>`) et valeur du formulaire. */
   slug: z.string().regex(/^[a-z0-9-]+$/),
   title: z.string().min(2),
-  iconKey: z.enum(ICON_KEYS),
+  /** Matériau ou famille d'ouvrage, en petites capitales au-dessus du titre. */
+  kicker: z.string().min(2),
   intro: z.string().min(10),
+  /** Caractéristiques : des liens vers la page du savoir-faire. */
   highlights: z.array(z.string().min(2)).min(1),
+  /** Photo de fond de la carte (fichiers fabriqués par `npm run assets:photos`). */
+  photo: z.object({
+    slug: z.string().regex(/^[a-z0-9-]+$/),
+    alt: z.string().min(5),
+    objectPosition: z.string().optional(),
+  }),
 });
 export type ServiceConfig = z.infer<typeof serviceSchema>;
 
@@ -94,7 +99,8 @@ export const siteConfigSchema = z.object({
   }),
   area: z.object({
     baseCity: z.string().min(2),
-    department: z.string().min(2),
+    /** Départements desservis (le premier est celui de l'atelier). */
+    departments: z.array(z.string().min(2)).min(1),
     region: z.string().min(2),
     priorityCities: z.array(z.string().min(2)).min(1),
   }),

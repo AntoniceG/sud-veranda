@@ -2,6 +2,7 @@ import { Phone } from "lucide-react";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { Logo } from "@/components/v2/logo";
+import { TrustBadge } from "@/components/v2/trust-badge";
 import { MobileMenu } from "@/components/v2/v2-mobile-menu";
 import { siteConfig } from "@/config/site.config";
 import { realValue } from "@/config/site.schema";
@@ -12,6 +13,8 @@ const { brand, contact, nav } = siteConfig;
 /**
  * En-tête fixe. Avec `overlay` (accueil), il est transparent sur le hero puis devient ivoire
  * dès qu'on défile (timeline de défilement CSS, voir site.css) ; sinon il est ivoire d'emblée.
+ * Un fil terracotta court le long de son bord inférieur et avance avec la lecture de la
+ * page (vide en haut, plein en bas).
  */
 export function V2Header({ overlay = false }: { overlay?: boolean }) {
   const phoneDisplay = realValue(contact.phone.display);
@@ -21,11 +24,15 @@ export function V2Header({ overlay = false }: { overlay?: boolean }) {
   return (
     <header className="sv-header" data-overlay={overlay ? "" : undefined}>
       <div className="sv-header__bg" />
+      <span className="sv-header__progress" aria-hidden />
       <div className="sv-header__inner container-page">
         <Link href="/" className="sv-header__brand" aria-label={`${brand.name} — accueil`}>
           <Logo variant="clair" priority />
           {overlay ? <Logo variant="sombre" priority decorative /> : null}
         </Link>
+
+        {/* Mobile et tablette : badge de confiance entre le logo et le bouton du menu. */}
+        <TrustBadge variant="header" overlay={overlay} className="sv-header__badge" />
 
         <nav
           aria-label="Navigation principale"
@@ -45,7 +52,8 @@ export function V2Header({ overlay = false }: { overlay?: boolean }) {
               className="inline-flex items-center gap-2 text-sm font-semibold"
               style={{ color: "inherit" }}
             >
-              <Phone size={16} aria-hidden /> {phone.display}
+              <Phone size={16} aria-hidden />
+              <span className="sv-header__phone-number">{phone.display}</span>
             </a>
           ) : null}
           <Link

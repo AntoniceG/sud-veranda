@@ -1,51 +1,43 @@
-import Image from "next/image";
 import { siteConfig } from "@/config/site.config";
 import { cn } from "@/lib/utils";
 
 interface LogoProps {
   /** `clair` : texte terracotta, pour fond ivoire. `sombre` : texte ivoire, pour fond olive ou photo. */
   variant: "clair" | "sombre";
-  /** `sm` (360 px) pour l'en-tête et le pied de page, `lg` (900 px) pour les grands emplacements. */
-  size?: "sm" | "lg";
   priority?: boolean;
   /** Logo purement décoratif (second exemplaire superposé) : masqué aux lecteurs d'écran. */
   decorative?: boolean;
   className?: string;
 }
 
-const DIMENSIONS = { sm: { width: 360, height: 222 }, lg: { width: 900, height: 555 } } as const;
+/** Dimensions du logo du client sans marge (public/img/logo/sud-veranda/logo-*.svg). */
+export const LOGO_SIZE = { width: 3422, height: 763 } as const;
+const WIDTHS = [480, 960] as const;
 
 /**
- * Logo en deux calques empilés (le soleil, puis le texte), fabriqués par
- * design-v2/preparer-le-logo.mjs à partir des fichiers du client. Le soleil est le rond jaune du badge
- * « 10 ans » de la signature des engagements : il passe derrière les lettres, qui le tronquent.
+ * Logo du client : la véranda dessinée et son soleil, « Sud Veranda » et la signature. Les SVG fournis
+ * contiennent une grande image ; le site sert les versions allégées fabriquées par
+ * `npm run assets:logo` (design-v2/preparer-le-logo.mjs).
  */
-export function Logo({ variant, size = "sm", priority, decorative = false, className }: LogoProps) {
-  const { width, height } = DIMENSIONS[size];
-  const suffix = size === "sm" ? "-sm" : "";
-
+export function Logo({ variant, priority, decorative = false, className }: LogoProps) {
+  const file = (width: number) => `/img/logo/sud-veranda/logo-${variant}-${width}.webp`;
   return (
     <span
       className={cn("sv-logo", className)}
       data-variant={variant}
       aria-hidden={decorative ? true : undefined}
     >
-      <Image
-        src={`/img/logo/soleil${suffix}.webp`}
-        alt=""
-        aria-hidden
-        width={width}
-        height={height}
-        priority={priority}
-        unoptimized
-      />
-      <Image
-        src={`/img/logo/${variant}-texte${suffix}.webp`}
+      {/* eslint-disable-next-line @next/next/no-img-element -- fichiers déjà optimisés, servis tels quels */}
+      <img
+        src={file(WIDTHS[1])}
+        srcSet={WIDTHS.map((w) => `${file(w)} ${w}w`).join(", ")}
+        sizes="(min-width: 1280px) 13rem, (min-width: 1024px) 10rem, 9.6rem"
         alt={decorative ? "" : `${siteConfig.brand.name} — ${siteConfig.brand.tagline}`}
-        width={width}
-        height={height}
-        priority={priority}
-        unoptimized
+        width={LOGO_SIZE.width}
+        height={LOGO_SIZE.height}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
+        decoding="async"
       />
     </span>
   );

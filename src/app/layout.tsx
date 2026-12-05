@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Newsreader } from "next/font/google";
+import { Inter, Unbounded } from "next/font/google";
 import type { ReactNode } from "react";
 import { AttributionCapture } from "@/components/quote/attribution-capture";
 import { env } from "@/config/env";
@@ -9,13 +9,11 @@ import { SHARE_IMAGE } from "@/lib/seo";
 import "./globals.css";
 import "./site.css";
 
-// Polices du site : Inter pour le texte (comme vie-veranda.com) et Newsreader pour les titres, une
-// serif gratuite proche de la « Tiempos Headline » de ce site (police payante, non reprise).
-// `next/font` les héberge lui-même : aucune requête vers Google au moment de la visite.
-const display = Newsreader({
+// Polices du site : Inter pour le texte et Unbounded pour les titres, la police du logo (« Sud Veranda »
+// et sa signature). `next/font` héberge les deux : aucune requête vers Google au moment de la visite.
+const display = Unbounded({
   subsets: ["latin"],
-  axes: ["opsz"],
-  variable: "--font-newsreader",
+  variable: "--font-unbounded",
   display: "swap",
 });
 

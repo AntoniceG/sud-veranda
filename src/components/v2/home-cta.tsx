@@ -1,13 +1,17 @@
 import { Phone } from "lucide-react";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
+import { CtaArcs } from "@/components/v2/cta-arcs";
 import { siteConfig } from "@/config/site.config";
 import { realValue } from "@/config/site.schema";
 import { cn } from "@/lib/utils";
 
 const { contact, nav, promise } = siteConfig;
 
-/** Appel à l'action final : clair et aéré, avec de grands arcs dorés très discrets derrière le texte. */
+/**
+ * Appel à l'action final : clair et aéré, avec de grands arcs dorés très discrets derrière le texte. Les
+ * arcs se tracent quand ils arrivent à l'écran (cta-arcs.tsx).
+ */
 export function HomeCta() {
   const phoneDisplay = realValue(contact.phone.display);
   const phoneE164 = realValue(contact.phone.e164);
@@ -15,38 +19,7 @@ export function HomeCta() {
 
   return (
     <section className="sv-cta bg-ivory py-28 md:py-40" aria-labelledby="cta-title">
-      <svg className="sv-cta__sun" viewBox="0 0 800 800" aria-hidden>
-        <g fill="none" stroke="#E4B342" strokeLinecap="round">
-          <circle
-            cx="400"
-            cy="400"
-            r="150"
-            strokeWidth="1.6"
-            strokeDasharray="620 322"
-            strokeOpacity=".4"
-          />
-        </g>
-        <g fill="none" stroke="#E4B342" strokeLinecap="round">
-          <circle
-            cx="400"
-            cy="400"
-            r="215"
-            strokeWidth="1.4"
-            strokeDasharray="860 490"
-            strokeOpacity=".28"
-          />
-        </g>
-        <g fill="none" stroke="#E4B342" strokeLinecap="round">
-          <circle
-            cx="400"
-            cy="400"
-            r="280"
-            strokeWidth="1.2"
-            strokeDasharray="1100 660"
-            strokeOpacity=".18"
-          />
-        </g>
-      </svg>
+      <CtaArcs />
 
       <div className="relative container-page">
         <div className="mx-auto max-w-2xl text-center">

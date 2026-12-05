@@ -2,10 +2,11 @@ import { PhotoImage } from "@/components/v2/photo-image";
 import { METHODE } from "@/lib/v2/methode";
 
 /**
- * « Votre projet, de A à Z » : quatre étapes en grands chiffres. Sur grand écran, une photo en arche
- * reste en place à gauche et se fond d'une étape à l'autre au défilement (timelines de vue CSS
- * nommées, voir `.sv-journey` dans site.css). Sans cette fonction, ou sur mobile, chaque étape
- * affiche sa propre photo au-dessus de son texte.
+ * « Votre projet, de A à Z » : quatre étapes en grands chiffres. Une photo en arche reste en place et se
+ * fond d'une étape à l'autre au défilement (timelines de vue CSS nommées, voir `.sv-journey` dans
+ * site.css) : à gauche sur grand écran, en haut de l'écran, plus petite, sur mobile et tablette. Sans
+ * cette fonction, avec « réduire les animations » ou sur un écran trop bas, chaque étape affiche sa
+ * propre photo au-dessus de son texte.
  */
 export function HomeMethode() {
   return (
@@ -52,11 +53,11 @@ export function HomeMethode() {
                     objectPosition={step.photo.objectPosition}
                   />
                 </div>
-                <p className="font-display text-[clamp(3.4rem,6vw,5rem)] leading-none font-normal text-terracotta">
+                <p className="font-display text-[clamp(3.4rem,6vw,5rem)] leading-none font-extrabold text-terracotta">
                   {String(index + 1).padStart(2, "0")}
                 </p>
                 <span aria-hidden className="mt-4 block h-px w-12 bg-sun" />
-                <h3 className="mt-5 font-display text-[clamp(1.7rem,2.6vw,2.2rem)] leading-tight font-medium text-olive">
+                <h3 className="mt-5 font-display text-[clamp(1.7rem,2.6vw,2.2rem)] leading-tight font-bold text-olive">
                   {step.title}
                 </h3>
                 <p className="mt-4 max-w-md leading-[1.8] text-olive-soft">{step.text}</p>

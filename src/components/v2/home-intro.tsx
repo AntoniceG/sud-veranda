@@ -15,7 +15,10 @@ const POINTS = [
   "Une équipe unique, du premier rendez-vous à la pose",
 ];
 
-/** Présentation de l'entreprise : un propos éditorial, quatre engagements, une photo dans une arche. */
+/**
+ * « Notre métier » : un propos éditorial, quatre engagements, une photo dans une arche. La photo
+ * s'ouvre à l'arrivée dans la section, comme une porte vitrée (voir `.sv-arch--open`).
+ */
 export function HomeIntro() {
   return (
     <section className="relative bg-stone py-24 md:py-36" aria-labelledby="intro-title">
@@ -64,7 +67,7 @@ export function HomeIntro() {
         </div>
 
         <div className="reveal-fade lg:col-span-5">
-          <div className="sv-arch sv-parallax mx-auto aspect-[4/5] max-w-md bg-ivory">
+          <div className="sv-arch sv-arch--open sv-parallax mx-auto aspect-[4/5] max-w-md bg-ivory">
             <PhotoImage
               slug="veranda-lumiere"
               alt="Angle vitré d'une véranda bronze sur façade en pierre, séjour baigné de lumière"

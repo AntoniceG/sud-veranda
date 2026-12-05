@@ -69,7 +69,7 @@ export function businessJsonLd(): JsonLdObject {
     description: brand.description,
     url: absoluteUrl("/"),
     image: absoluteUrl(SHARE_IMAGE.url),
-    logo: absoluteUrl("/img/logo/clair-texte.webp"),
+    logo: absoluteUrl("/img/logo/sud-veranda/logo-clair.png"),
     slogan: brand.tagline,
     ...(phone ? { telephone: phone } : {}),
     ...(email ? { email } : {}),
@@ -84,7 +84,10 @@ export function businessJsonLd(): JsonLdObject {
           },
         }
       : {}),
-    areaServed: area.priorityCities.map((name) => ({ "@type": "City", name })),
+    areaServed: [
+      ...area.departments.map((name) => ({ "@type": "AdministrativeArea", name })),
+      ...area.priorityCities.map((name) => ({ "@type": "City", name })),
+    ],
     knowsAbout: siteConfig.services.map((service) => service.title),
     ...(googleBusinessUrl ? { sameAs: [googleBusinessUrl] } : {}),
   };

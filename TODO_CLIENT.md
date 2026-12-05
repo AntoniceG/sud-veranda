@@ -9,10 +9,13 @@ Le build de production (`SITE_ENV=production`) échoue tant qu'une valeur `todo(
 À confirmer (valeurs d'exemple dans la maquette) :
 
 - [ ] E-mail de contact (`contact.email`, valeur d'exemple) ; confirmer le téléphone et l'adresse repris de la fiche Google
-- [ ] Délai de rappel promis : « sous 24 h ouvrées » (`promise.callbackDelay`)
+- [x] Délai de rappel promis : « sous 48 h ouvrées » (`promise.callbackDelay`), confirmé
 - [ ] Garantie décennale : assureur et attestation (`certifications.decennale`, `legal.insurer`)
-- [ ] Zone d'intervention et communes prioritaires (`area`)
-- [ ] Les trois savoir-faire et leurs textes (`services`)
+- [ ] Zone d'intervention : Bouches-du-Rhône, Var, Vaucluse et les 18 villes des cartes (`area`,
+      `src/lib/v2/departements.ts`) ; une page par ville à créer, puis lui donner un `href`
+- [ ] Les trois savoir-faire (extensions bois, pièces de vie et demi-saison en alu, pergolas et
+      carports) : textes des cartes à valider (`services`) et contenu des trois pages, aujourd'hui
+      provisoires et non indexées (`src/components/v2/service-page.tsx`)
 - [ ] Les deux ateliers partenaires : noms, régions, textes (`suppliers.partners`)
 
 À livrer :
@@ -21,7 +24,7 @@ Le build de production (`SITE_ENV=production`) échoue tant qu'une valeur `todo(
       actuelles sont des photos d'ambiance (`demo: true`)
 - [ ] Photo du hero en plus haute définition (2560 px de large) si possible
 - [ ] Image de la carte de France en relief, si elle remplace la version vectorielle (`suppliers.mapImage`)
-- [ ] Logo en vrai vectoriel (SVG)
+- [x] Logo en vrai vectoriel (SVG) : `public/img/logo/sud-veranda/`
 - [ ] Vraie note et vrais témoignages, repris avec l'accord de leurs auteurs (ou widget Google) : la note
       4,7 et les 3 avis de `src/lib/v2/avis.ts` sont des exemples de maquette, masqués une fois `demo: false`
 

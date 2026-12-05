@@ -14,7 +14,7 @@ export const siteConfig = defineSiteConfig(
     brand: {
       name: "Sud Véranda",
       legalName: todo("raison sociale"),
-      tagline: "L'art de vivre, la lumière en plus.",
+      tagline: "La liberté par l’extension",
       description:
         "Vérandas et extensions de maison sur mesure en Provence. Étude à domicile, démarches administratives et pose par un seul interlocuteur. Étude gratuite.",
       colors: {
@@ -37,16 +37,27 @@ export const siteConfig = defineSiteConfig(
     },
     area: {
       baseCity: "Plan-de-Campagne",
-      department: "Bouches-du-Rhône",
+      departments: ["Bouches-du-Rhône", "Var", "Vaucluse"],
       region: "Provence",
+      // Villes repérées sur les cartes de la zone d'intervention (src/lib/v2/departements.ts).
       priorityCities: [
-        "Aix-en-Provence",
         "Marseille",
+        "Aix-en-Provence",
         "Aubagne",
-        "Salon-de-Provence",
-        "Vitrolles",
-        "La Ciotat",
         "Martigues",
+        "Arles",
+        "Istres",
+        "Toulon",
+        "La Seyne-sur-Mer",
+        "Hyères",
+        "Draguignan",
+        "Fréjus",
+        "Saint-Raphaël",
+        "Avignon",
+        "Orange",
+        "Carpentras",
+        "L'Isle-sur-la-Sorgue",
+        "Cavaillon",
         "Pertuis",
       ],
     },
@@ -63,7 +74,7 @@ export const siteConfig = defineSiteConfig(
         website: "https://vercel.com",
       },
     },
-    promise: { callbackDelay: "sous 24 h ouvrées" },
+    promise: { callbackDelay: "sous 48 h ouvrées" },
     hero: {
       // Photo d'une extension vitrée sur bastide provençale (design-v2/photos-source/hero.png).
       photo: {
@@ -74,30 +85,46 @@ export const siteConfig = defineSiteConfig(
         focusX: 0.62,
       },
     },
+    // Les trois savoir-faire : une carte chacun sur l'accueil et une page (`/<slug>`, provisoire).
     services: [
       {
-        slug: "verandas",
-        title: "Vérandas sur mesure",
-        iconKey: "veranda",
+        slug: "extensions-bois",
+        title: "Extensions bois",
+        kicker: "Vérandas bois",
         intro:
-          "Aluminium ou bois, toit vitré ou plein : une pièce de vie baignée de lumière, dessinée pour l'architecture de votre maison.",
-        highlights: ["Aluminium", "Bois", "Toit vitré ou isolé", "Sur mesure"],
+          "Une véranda en bois qui prolonge la maison : la chaleur du matériau, une vraie pièce isolée, raccordée à la bâtisse existante.",
+        highlights: ["Véranda bois", "Pièce isolée", "Raccord à l'existant", "Sur mesure"],
+        photo: {
+          slug: "veranda-lumiere",
+          alt: "Véranda au plafond de bois ouverte sur le jardin, salon clair sous les poutres",
+          objectPosition: "60% 50%",
+        },
       },
       {
-        slug: "extensions",
-        title: "Extensions de maison",
-        iconKey: "extension",
+        slug: "verandas-aluminium",
+        title: "Pièces de vie et demi-saison",
+        kicker: "Vérandas aluminium",
         intro:
-          "Gagnez une chambre, un séjour ou une cuisine ouverte sans déménager, avec une extension qui se fond dans la bâtisse existante.",
-        highlights: ["Toit plat ou deux pentes", "Raccord à l'existant", "Clés en main"],
+          "Une pièce à vivre toute l'année, ou un espace de demi-saison pour profiter du jardin dès le printemps : des profilés fins et de grandes baies.",
+        highlights: ["Aluminium", "Pièce de vie", "Demi-saison", "Toit vitré ou isolé"],
+        photo: {
+          slug: "veranda-collines",
+          alt: "Véranda en aluminium anthracite au toit vitré, salle à manger et salon face aux collines",
+          objectPosition: "40% 50%",
+        },
       },
       {
-        slug: "pergolas",
-        title: "Pergolas bioclimatiques",
-        iconKey: "pergola",
+        slug: "pergolas-carports",
+        title: "Pergolas et carports",
+        kicker: "Pergolas bioclimatiques",
         intro:
-          "Des lames orientables qui règlent l'ombre et la ventilation : une terrasse à vivre, protégée du soleil comme de la pluie.",
-        highlights: ["Lames orientables", "Aluminium", "Sur mesure"],
+          "Des lames orientables qui règlent l'ombre et la ventilation de la terrasse, et des carports pour abriter la voiture, sur mesure.",
+        highlights: ["Pergola bioclimatique", "Lames orientables", "Carport", "Aluminium"],
+        photo: {
+          slug: "pergola-graphite",
+          alt: "Pergola bioclimatique graphite à lames orientables au-dessus d'un salon de jardin",
+          objectPosition: "50% 50%",
+        },
       },
     ],
     suppliers: {

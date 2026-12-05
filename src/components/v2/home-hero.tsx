@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import { HeroPhoto } from "@/components/v2/hero-photo";
+import { TrustBadge } from "@/components/v2/trust-badge";
 import { siteConfig } from "@/config/site.config";
 import { realValue } from "@/config/site.schema";
 import { cn } from "@/lib/utils";
@@ -40,14 +41,11 @@ export function HomeHero() {
 
             <h1
               id="hero-title"
-              className="sv-hero__title sv-fade-in mt-5 font-display text-[clamp(2.4rem,13.6vw,3.2rem)] leading-[1.04] font-medium tracking-[-0.02em] text-ivory md:mt-6 md:text-[clamp(2.6rem,5.2vw,4.7rem)]"
+              className="sv-hero__title sv-fade-in mt-5 font-display text-[clamp(2.4rem,13.6vw,3.2rem)] leading-[1.04] font-bold tracking-[-0.02em] text-ivory md:mt-6 md:text-[clamp(2.6rem,5.2vw,4.7rem)]"
               style={{ "--delay": "0.3s" } as CSSProperties}
             >
-              <span className="block">L&apos;art de vivre,</span>
-              <span className="block text-sun">
-                la lumière <br className="md:hidden" />
-                en plus.
-              </span>
+              <span className="block">La liberté</span>
+              <span className="block text-sun">par l&apos;extension.</span>
             </h1>
           </div>
 
@@ -79,6 +77,13 @@ export function HomeHero() {
             ) : null}
           </div>
         </div>
+
+        {/* Grand écran : badge de confiance en bas à droite (sur mobile, il est dans l'en-tête). */}
+        <TrustBadge
+          variant="hero"
+          className="sv-fade-in absolute right-8 bottom-28"
+          style={{ "--delay": "0.9s" } as CSSProperties}
+        />
       </div>
     </section>
   );

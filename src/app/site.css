@@ -5,6 +5,14 @@
  * avec « réduire les animations ». Direction : luxe, aéré, léger (filets fins, peu d'ombres).
  */
 
+/*
+ * Filet fin des séparations (en-tête, menu et barre mobiles, cartes d'avis, FAQ). Les couleurs de
+ * globals.css (`@theme inline`) ne deviennent pas des variables CSS : celle-ci est déclarée ici.
+ */
+:root {
+  --line: color-mix(in oklab, var(--olive) 14%, transparent);
+}
+
 /* ============================================================
    Relief, halo, grain
    ============================================================ */
@@ -43,19 +51,18 @@
 }
 
 /* ============================================================
-   Logo : deux calques de même cadre (le soleil, puis le texte)
+   Logo : fichier SVG du client (horizontal, 800 x 180)
    ============================================================ */
 
 .sv-logo {
   position: relative;
   display: block;
-  aspect-ratio: 1186 / 731;
+  aspect-ratio: 3422 / 763;
   width: 100%;
 }
 
 .sv-logo img {
-  position: absolute;
-  inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   max-width: none;
@@ -63,9 +70,9 @@
   -webkit-user-drag: none;
 }
 
-/* Lettres ivoire (variante sombre) : une ombre douce les détache du disque jaune pâle. */
-.sv-logo[data-variant="sombre"] img:last-child {
-  filter: drop-shadow(0 1px 5px rgb(41 45 36 / 0.6));
+/* Variante ivoire posée sur la photo : une ombre douce la détache des zones claires. */
+.sv-logo[data-variant="sombre"] img {
+  filter: drop-shadow(0 1px 5px rgb(41 45 36 / 0.55));
 }
 
 /* ============================================================
@@ -131,12 +138,32 @@
 .sv-header__brand {
   position: relative;
   display: block;
-  width: 6.4rem;
+  width: 8.4rem;
   flex-shrink: 0;
 }
 
-/* Deux logos superposés : le clair (sur ivoire) et le sombre (sur la photo). */
-.sv-header__brand .sv-logo + .sv-logo {
+@media (min-width: 420px) {
+  .sv-header__brand {
+    width: 9.6rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sv-header__brand {
+    width: 10rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .sv-header__brand {
+    width: 13rem;
+  }
+}
+
+/* Deux logos superposés : le clair (sur ivoire) et le sombre (sur la photo). Idem pour le badge :
+   l'original (sur ivoire) et sa version claire (sur la photo). */
+.sv-header__brand .sv-logo + .sv-logo,
+.sv-header__badge .sv-trust__layer + .sv-trust__layer {
   position: absolute;
   inset: 0;
   opacity: 0;
@@ -183,13 +210,15 @@
       animation-range: 40px 160px;
     }
 
-    .sv-header[data-overlay] .sv-header__brand .sv-logo:first-child {
+    .sv-header[data-overlay] .sv-header__brand .sv-logo:first-child,
+    .sv-header[data-overlay] .sv-header__badge .sv-trust__layer:first-child {
       animation: header-bg-in linear both;
       animation-timeline: scroll(root block);
       animation-range: 40px 160px;
     }
 
-    .sv-header[data-overlay] .sv-header__brand .sv-logo + .sv-logo {
+    .sv-header[data-overlay] .sv-header__brand .sv-logo + .sv-logo,
+    .sv-header[data-overlay] .sv-header__badge .sv-trust__layer + .sv-trust__layer {
       animation: header-bg-out linear both;
       animation-timeline: scroll(root block);
       animation-range: 40px 160px;
@@ -198,20 +227,56 @@
 
   /* Navigateur sans timeline de défilement : en-tête ivoire d'emblée. */
   @supports not (animation-timeline: scroll()) {
-    .sv-header[data-overlay] .sv-header__brand .sv-logo + .sv-logo {
+    .sv-header[data-overlay] .sv-header__brand .sv-logo + .sv-logo,
+    .sv-header[data-overlay] .sv-header__badge .sv-trust__layer + .sv-trust__layer {
       display: none;
     }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sv-header[data-overlay] .sv-header__brand .sv-logo + .sv-logo {
+  .sv-header[data-overlay] .sv-header__brand .sv-logo + .sv-logo,
+  .sv-header[data-overlay] .sv-header__badge .sv-trust__layer + .sv-trust__layer {
     display: none;
+  }
+}
+
+/* Fil de lecture (mobile et grand écran) : il avance avec le défilement de la page, sans JavaScript. */
+.sv-header__progress {
+  display: none;
+}
+
+@keyframes header-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .sv-header__progress {
+      position: absolute;
+      inset: auto 0 -1px 0;
+      display: block;
+      height: 2px;
+      background: linear-gradient(
+        90deg,
+        var(--terracotta),
+        color-mix(in oklab, var(--terracotta) 70%, var(--sun))
+      );
+      transform-origin: left;
+      animation: header-progress linear both;
+      animation-timeline: scroll(root block);
+    }
   }
 }
 
 .sv-nav a {
   position: relative;
+  white-space: nowrap;
   font-size: 0.85rem;
   font-weight: 500;
   letter-spacing: 0.02em;
@@ -231,6 +296,22 @@
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Grand écran étroit (1024 à 1279 px) : logo, menu, téléphone et bouton tiennent sur une ligne. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .sv-nav {
+    gap: 1.4rem;
+  }
+
+  .sv-header__phone-number {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 .sv-nav a:hover::after,
@@ -287,6 +368,7 @@
   padding-block: 0.8rem;
   font-family: var(--font-display);
   font-size: 2rem;
+  font-weight: 700;
   line-height: 1.1;
   color: var(--olive);
   text-decoration: none;
@@ -644,14 +726,78 @@
   padding-inline: 1.25rem;
 }
 
+/*
+ * Mobile et tablette : un fil droit descend au milieu, interrompu par les pictogrammes et les libellés.
+ * --k : taille d'un pixel de l'image à l'écran (500 px d'image occupent toute la largeur). Au-dessus de
+ * chaque pictogramme, un tronçon du fil (--seg de haut) ; le premier arrive du haut en s'affichant
+ * doucement, un dernier tronçon repart sous le dernier libellé et s'efface.
+ */
 .sv-wire__list {
-  display: grid;
-  gap: 1.5rem 1.5rem;
+  --k: calc(100cqw / 500);
+  --wire: #9e3f14;
+  /* Le fil (2000 px) et sa version deux fois plus fine pour les écrans haute densité. */
+  --wire-image: image-set(
+    url("/img/photos/engagements-ligne-v2-2000.avif") type("image/avif") 1x,
+    url("/img/photos/engagements-ligne-v2-2000.webp") type("image/webp") 1x,
+    url("/img/photos/engagements-ligne-v2-4000.avif") type("image/avif") 2x,
+    url("/img/photos/engagements-ligne-v2-4000.webp") type("image/webp") 2x
+  );
+  display: flex;
+  flex-direction: column;
 }
 
-@media (min-width: 640px) {
+@media (max-width: 1023px) {
+  .sv-wire__labels {
+    max-width: 26rem;
+    container-type: inline-size;
+  }
+
   .sv-wire__list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    --seg: 4.4rem;
+    --gap: 0.7rem;
+    padding-bottom: var(--seg);
+  }
+
+  .sv-wire__item {
+    position: relative;
+    padding-top: var(--seg);
+  }
+
+  .sv-wire__item::before,
+  .sv-wire__item:last-child::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    width: calc(5 * var(--k));
+    translate: -50% 0;
+    border-radius: 999px;
+    background: var(--wire);
+    filter: drop-shadow(
+      calc(2 * var(--k)) calc(3 * var(--k)) calc(3 * var(--k)) rgb(150 80 40 / 0.25)
+    );
+    pointer-events: none;
+  }
+
+  /* Tronçon entre le libellé du dessus et le pictogramme. */
+  .sv-wire__item::before {
+    top: var(--gap);
+    height: calc(var(--seg) - 2 * var(--gap));
+  }
+
+  /* Début du fil : il arrive du haut. */
+  .sv-wire__item:first-child::before {
+    top: 0;
+    height: calc(var(--seg) - var(--gap));
+    -webkit-mask-image: linear-gradient(transparent, #000 70%);
+    mask-image: linear-gradient(transparent, #000 70%);
+  }
+
+  /* Fin du fil : il repart sous le dernier libellé. */
+  .sv-wire__item:last-child::after {
+    top: calc(100% + var(--gap));
+    height: calc(var(--seg) - var(--gap));
+    -webkit-mask-image: linear-gradient(#000 30%, transparent);
+    mask-image: linear-gradient(#000 30%, transparent);
   }
 }
 
@@ -661,30 +807,28 @@
   display: none;
 }
 
-/* Écran étroit : une fenêtre de l'image par engagement (la fenêtre garde le format 500 x 230). */
+/*
+ * Mobile et tablette : une fenêtre de l'image par pictogramme (--win-* : cadre en px de l'image, voir
+ * home-assurances.tsx). Le fil horizontal sur lequel il est dessiné s'efface de part et d'autre.
+ */
 .sv-wire__crop {
   position: relative;
   display: block;
-  width: 100%;
-  max-width: 19rem;
+  width: calc(var(--win-width) * var(--k));
+  height: calc(var(--win-height) * var(--k));
   margin-inline: auto;
-  aspect-ratio: 500 / 230;
 }
 
 .sv-wire__crop-img {
   position: absolute;
   inset: 0;
   background-repeat: no-repeat;
-  background-size: 400% auto;
-  background-position: var(--crop) 0;
-  background-image: url("/img/photos/engagements-ligne-2000.webp");
-  background-image: image-set(
-    url("/img/photos/engagements-ligne-2000.avif") type("image/avif"),
-    url("/img/photos/engagements-ligne-2000.webp") type("image/webp")
-  );
-  /* Les deux côtés de la fenêtre s'effacent : on ne voit pas où l'extrait est coupé. */
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  background-size: calc(2000 * var(--k)) calc(230 * var(--k));
+  background-position: calc(var(--win-left) * var(--k) * -1) calc(var(--win-top) * var(--k) * -1);
+  background-image: url("/img/photos/engagements-ligne-v2-2000.webp");
+  background-image: var(--wire-image);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
 }
 
 .sv-wire__label {
@@ -693,7 +837,7 @@
   text-align: center;
   font-family: var(--font-display);
   font-size: clamp(1.2rem, 5vw, 1.4rem);
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.25;
   color: var(--olive);
   text-wrap: balance;
@@ -744,6 +888,7 @@
   .sv-wire__list {
     --s: min(0.52px, calc((100cqw - 6rem) / 2000));
     display: flex;
+    flex-direction: row;
     align-items: flex-start;
     gap: 0;
     margin-bottom: 3.6rem;
@@ -775,11 +920,8 @@
     background-repeat: no-repeat;
     background-size: calc(2000 * var(--s)) 100%;
     background-position: calc(var(--from) * var(--s) * -1) 0;
-    background-image: url("/img/photos/engagements-ligne-2000.webp");
-    background-image: image-set(
-      url("/img/photos/engagements-ligne-2000.avif") type("image/avif"),
-      url("/img/photos/engagements-ligne-2000.webp") type("image/webp")
-    );
+    background-image: url("/img/photos/engagements-ligne-v2-2000.webp");
+    background-image: var(--wire-image);
   }
 
   /* Tronçon de fil étiré entre deux pictogrammes (il recouvre d'un pixel les morceaux voisins). */
@@ -816,26 +958,79 @@
   }
 }
 
+/* Mobile : un tronçon du fil qui se trace vers le bas, puis le pictogramme qui apparaît au bout. */
+@keyframes wire-draw {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes wire-pop {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    /* Écran étroit : chaque extrait se dévoile quand il arrive vers le milieu de l'écran. */
+    /* Mobile : chaque extrait sert de repère au soleil du « 10 ». */
     .sv-wire__crop {
       view-timeline: --crop block;
-      animation: wire-wipe linear both;
-      animation-timeline: --crop;
-      animation-range: cover 6% cover 34%;
     }
 
     .sv-wire__crop .sv-soleil {
       animation: soleil-sortie linear both;
       animation-timeline: --crop;
-      animation-range: cover 18% cover 42%;
+      animation-range: cover 40% cover 62%;
+    }
+
+    /*
+     * Mobile et tablette : le fil se trace vers le bas au défilement. La pointe du trait reste vers 70 % de
+     * la hauteur de l'écran pendant que la page monte, comme une plume immobile sous laquelle glisse le
+     * papier : chaque tronçon (--seg de haut, en tête de son engagement) se dessine quand il passe à cet
+     * endroit, puis le pictogramme apparaît au bout ; le dernier tronçon, sous le dernier libellé, de même.
+     */
+    @media (max-width: 1023px) {
+      .sv-wire__item {
+        view-timeline: --wire-step block;
+      }
+
+      .sv-wire__item::before,
+      .sv-wire__item:last-child::after {
+        transform-origin: top;
+        animation: wire-draw linear both;
+        animation-timeline: --wire-step;
+      }
+
+      .sv-wire__item::before {
+        animation-range: entry-crossing 25vh entry-crossing calc(33vh + var(--seg));
+      }
+
+      .sv-wire__item:last-child::after {
+        animation-range: entry-crossing calc(100% + 25vh) entry-crossing
+          calc(100% + 33vh + var(--seg));
+      }
+
+      .sv-wire__crop {
+        animation: wire-pop cubic-bezier(0.3, 1.4, 0.5, 1) both;
+        animation-timeline: --wire-step;
+        animation-range: entry-crossing calc(33vh + var(--seg)) entry-crossing
+          calc(43vh + var(--seg));
+      }
     }
 
     .sv-wire__label {
       animation: reveal-up linear both;
       animation-timeline: view();
-      animation-range: cover 10% cover 34%;
+      animation-range: cover 32% cover 54%;
     }
 
     @media (min-width: 1024px) {
@@ -847,33 +1042,43 @@
       .sv-wire__list {
         animation: wire-wipe linear both;
         animation-timeline: --wire;
-        animation-range: cover 17% cover 50%;
+        animation-range: cover 25% cover 58%;
       }
 
       /* Le soleil sort du zéro une fois le « 10 » dévoilé par le fil. */
       .sv-wire__piece .sv-soleil {
         animation: soleil-sortie linear both;
         animation-timeline: --wire;
-        animation-range: cover 26% cover 48%;
+        animation-range: cover 34% cover 56%;
       }
 
       /* Chaque libellé apparaît quand le fil atteint son pictogramme. */
       .sv-wire__label {
         animation-timeline: --wire;
-        animation-range: cover calc(17% + 0.33 * var(--x)) cover calc(30% + 0.33 * var(--x));
+        animation-range: cover calc(25% + 0.33 * var(--x)) cover calc(38% + 0.33 * var(--x));
       }
     }
   }
 }
 
 /* ============================================================
-   Carrousel de photos (défilement continu)
+   Carrousel de photos (défilement continu, script dans room-gallery.tsx)
    ============================================================ */
 
+.sv-carousel {
+  position: relative;
+}
+
 .sv-marquee {
-  overflow: hidden;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.sv-marquee::-webkit-scrollbar {
+  display: none;
 }
 
 .sv-marquee__track {
@@ -888,49 +1093,50 @@
   gap: 1.5rem;
 }
 
-@keyframes marquee {
-  to {
-    transform: translateX(calc(-100% - 1.5rem));
-  }
+/* Flèches (grand écran) : deux boutons ronds ivoire, de part et d'autre des photos. */
+.sv-carousel__arrow {
+  position: absolute;
+  top: calc(50% - 0.6rem);
+  z-index: 3;
+  display: none;
+  height: 3.4rem;
+  width: 3.4rem;
+  place-items: center;
+  border: 1px solid color-mix(in oklab, var(--olive) 12%, transparent);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--ivory) 94%, transparent);
+  color: var(--olive);
+  box-shadow: 0 14px 30px -14px color-mix(in oklab, var(--olive) 55%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition:
+    background 0.25s,
+    color 0.25s,
+    transform 0.25s;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .sv-marquee__set {
-    animation: marquee 110s linear infinite;
-  }
-
-  .sv-marquee:hover .sv-marquee__set,
-  .sv-marquee:focus-within .sv-marquee__set {
-    animation-play-state: paused;
-  }
+.sv-carousel__arrow:hover {
+  background: var(--terracotta);
+  color: var(--ivory);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .sv-marquee {
-    overflow-x: auto;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-
-  .sv-marquee__set[aria-hidden="true"] {
-    display: none;
-  }
+.sv-carousel__arrow:active {
+  transform: translateY(-50%) scale(0.94);
 }
 
-@media (max-width: 767px) {
-  /* Mobile : le carrousel se fait glisser au doigt et avance seul (script) ; plus d'animation CSS. */
-  .sv-marquee {
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-  }
+.sv-carousel__arrow--prev {
+  left: clamp(1rem, 3vw, 2.5rem);
+}
 
-  .sv-marquee::-webkit-scrollbar {
-    display: none;
-  }
+.sv-carousel__arrow--next {
+  right: clamp(1rem, 3vw, 2.5rem);
+}
 
-  .sv-marquee .sv-marquee__set {
-    animation: none;
+@media (min-width: 768px) {
+  .sv-carousel__arrow {
+    display: grid;
   }
 }
 
@@ -949,6 +1155,31 @@
   text-align: left;
   cursor: zoom-in;
   box-shadow: 0 24px 40px -30px color-mix(in oklab, var(--olive) 55%, transparent);
+}
+
+/*
+ * Mobile et tablette : la photo qui passe au milieu du carrousel est à sa taille, ses voisines rapetissent
+ * un peu sur les côtés. La taille suit la position de la photo dans la zone défilante (timeline de vue
+ * horizontale), que le carrousel avance seul ou qu'on le fasse glisser au doigt.
+ */
+@keyframes tile-depth {
+  0%,
+  100% {
+    scale: 0.86;
+  }
+  50% {
+    scale: 1;
+  }
+}
+
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .sv-marquee .sv-tile {
+      animation: tile-depth ease-in-out both;
+      animation-timeline: view(inline);
+      animation-range: cover 0% cover 100%;
+    }
+  }
 }
 
 .sv-tile picture,
@@ -970,17 +1201,22 @@
   transform: scale(1.04);
 }
 
-/* Fine ligne bleu, blanc, rouge au pied de chaque photo : un tiers de la largeur, centrée. */
+/*
+ * Ligne bleu, blanc, rouge au pied de chaque photo, la moitié de la largeur, centrée. Assez épaisse et
+ * détachée par une ombre pour se voir sur le dégradé sombre de la légende.
+ */
 .sv-tile::after {
   content: "";
   position: absolute;
   bottom: 0;
   left: 50%;
   z-index: 2;
-  width: 33.34%;
-  height: 3px;
+  width: 50%;
+  height: 6px;
   transform: translateX(-50%);
-  background: linear-gradient(90deg, #0055a4 0 33.33%, #fff 33.33% 66.66%, #ef4135 66.66% 100%);
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(90deg, #1d5fd1 0 33.33%, #fff 33.33% 66.66%, #ef4135 66.66% 100%);
+  box-shadow: 0 -2px 10px rgb(0 0 0 / 0.35);
 }
 
 .sv-tile__caption {
@@ -1255,54 +1491,13 @@
   box-shadow: 0 26px 44px -34px color-mix(in oklab, var(--olive) 45%, transparent);
 }
 
-/* Médaillon d'un pictogramme : disque en relief, filet doré, léger halo. */
-.sv-medallion {
-  display: grid;
-  height: 5.25rem;
-  width: 5.25rem;
-  place-items: center;
-  border-radius: 50%;
-  color: var(--terracotta);
-  background:
-    radial-gradient(circle at 30% 22%, #fff, transparent 60%),
-    radial-gradient(
-      circle at 50% 120%,
-      color-mix(in oklab, var(--sun) 22%, transparent),
-      transparent 62%
-    ),
-    var(--ivory);
-  border: 1px solid color-mix(in oklab, var(--sun) 55%, transparent);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.95),
-    inset 0 -8px 16px -10px rgb(169 71 37 / 0.22),
-    0 0 0 6px color-mix(in oklab, var(--sun) 12%, transparent),
-    0 14px 24px -14px rgb(41 45 36 / 0.4);
-  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.sv-medallion__icon {
-  height: 3.6rem;
-  width: 3.6rem;
-  overflow: visible;
-}
-
-.sv-icon__sun {
-  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.sv-card:hover .sv-medallion {
-  transform: translateY(-2px);
-}
-
-/* Au survol de la carte, le soleil monte un peu derrière la construction. */
-.sv-card:hover .sv-icon__sun {
-  transform: translate(0.8px, -2px);
-}
-
 /* Arche provençale : cadre de la photo de l'introduction. */
 .sv-arch {
   border-radius: 999px 999px 0.5rem 0.5rem;
   overflow: hidden;
+  /* `clip` et non `hidden` : l'arche ne devient pas une zone de défilement, et les animations liées au
+     défilement de la page (parallaxe, ouverture) suivent bien la page, pas l'arche. */
+  overflow: clip;
   box-shadow:
     0 0 0 8px color-mix(in oklab, var(--ivory) 60%, transparent),
     0 0 0 9px color-mix(in oklab, var(--sun) 45%, transparent),
@@ -1315,6 +1510,36 @@
   height: 100%;
   width: 100%;
   object-fit: cover;
+}
+
+/*
+ * « Notre métier » : la photo s'ouvre comme une porte vitrée à deux battants, du milieu vers
+ * les bords, pendant que l'arche arrive à l'écran (le cadre et son liseré doré sont là d'emblée).
+ */
+@keyframes arch-open {
+  from {
+    clip-path: inset(0 50% 0 50%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .sv-arch--open picture {
+      animation: arch-open cubic-bezier(0.3, 0.6, 0.3, 1) both;
+      animation-timeline: view();
+      animation-range: entry 35% cover 45%;
+    }
+
+    /* Mobile et tablette : l'ouverture attend que l'arche soit un peu plus avancée dans l'écran. */
+    @media (max-width: 1023px) {
+      .sv-arch--open picture {
+        animation-range: entry 50% cover 53%;
+      }
+    }
+  }
 }
 
 /* ============================================================
@@ -1566,6 +1791,129 @@
   }
 }
 
+/*
+ * Mobile et tablette : la même chose en hauteur. La photo en arche, plus petite, reste en haut de l'écran
+ * sous l'en-tête et se fond d'une étape à l'autre pendant que le texte défile dessous. Les fondus de la
+ * photo sont ceux du grand écran, calculés sur la partie de l'écran laissée libre sous la photo
+ * (`view-timeline-inset`) ; le texte, lui, ne s'estompe pas.
+ * La dernière étape remonte jusqu'à l'endroit où commençait la première, juste sous la photo ; alors
+ * seulement la photo se libère et s'en va avec elle. Pour cela, la dernière étape a une hauteur fixe
+ * (--journey-last, texte en haut) et la photo une marge du bas de cette hauteur, annulée dans la mise en
+ * page par celle des étapes. Écran trop bas : une photo par étape.
+ */
+@media (max-width: 1023px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  @supports (timeline-scope: --a) and (animation-timeline: view()) {
+    .sv-journey__grid {
+      --journey-photo: 30svh;
+      /* Haut de l'écran caché pendant la lecture : en-tête, photo et dégradé sous la photo. */
+      --journey-hidden: calc(8rem + var(--journey-photo));
+      /* Plus haut que le texte de la dernière étape, même sur un téléphone étroit. */
+      --journey-last: 19rem;
+      /* + l'espace au-dessus de la première étape (haut de la liste). */
+      --journey-release: calc(var(--journey-last) + 1rem);
+      timeline-scope: --st1, --st2, --st3, --st4;
+    }
+
+    .sv-journey__stage {
+      display: block;
+      position: sticky;
+      top: 4rem;
+      z-index: 1;
+      margin-bottom: var(--journey-release);
+      /* Assez d'air en haut pour que l'en-tête ne morde pas sur l'arche et son liseré. */
+      padding: 2.25rem 0 1rem;
+      background: var(--ivory);
+    }
+
+    /* Bord adouci : le texte n'est pas coupé net en passant sous la photo. */
+    .sv-journey__stage::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      right: 0;
+      left: 0;
+      height: 1.5rem;
+      background: linear-gradient(var(--ivory), transparent);
+    }
+
+    .sv-journey__frame {
+      position: relative;
+      height: var(--journey-photo);
+      aspect-ratio: 4 / 5;
+      margin-inline: auto;
+      background: var(--stone);
+    }
+
+    .sv-journey__photo {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      animation: journey-mid linear both;
+      animation-range: cover 0% cover 100%;
+    }
+
+    .sv-journey__photo picture,
+    .sv-journey__photo img {
+      display: block;
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    /*
+     * Les étapes restent pleinement lisibles : elles remontent simplement et passent sous la photo.
+     * L'écart entre elles cache entièrement l'étape 3 sous la photo quand l'étape 4 est en place.
+     */
+    .sv-journey__steps {
+      gap: 2rem;
+      margin-top: calc(-1 * var(--journey-release));
+      padding-top: 1rem;
+    }
+
+    .sv-journey__step {
+      display: flex;
+      min-height: calc(43svh - 4.25rem);
+      flex-direction: column;
+      justify-content: center;
+      view-timeline-inset: var(--journey-hidden) 0;
+    }
+
+    .sv-journey__inline {
+      display: none;
+    }
+
+    .sv-journey__step:nth-child(1) {
+      view-timeline-name: --st1;
+    }
+    .sv-journey__step:nth-child(2) {
+      view-timeline-name: --st2;
+    }
+    .sv-journey__step:nth-child(3) {
+      view-timeline-name: --st3;
+    }
+    .sv-journey__step:nth-child(4) {
+      min-height: var(--journey-last);
+      justify-content: flex-start;
+      view-timeline-name: --st4;
+    }
+
+    .sv-journey__photo:nth-child(1) {
+      animation-name: journey-first;
+      animation-timeline: --st1;
+    }
+    .sv-journey__photo:nth-child(2) {
+      animation-timeline: --st2;
+    }
+    .sv-journey__photo:nth-child(3) {
+      animation-timeline: --st3;
+    }
+    .sv-journey__photo:nth-child(4) {
+      animation-name: journey-last;
+      animation-timeline: --st4;
+    }
+  }
+}
+
 /* Parallaxe : la photo glisse doucement dans son cadre pendant le défilement. */
 @keyframes parallax {
   from {
@@ -1612,6 +1960,7 @@
   padding-block: 1.25rem;
   font-family: var(--font-display);
   font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-weight: 700;
   line-height: 1.3;
   color: var(--olive);
   transition: color 0.3s;
@@ -1650,6 +1999,190 @@
 
 .sv-faq details[open]::details-content {
   block-size: auto;
+}
+
+/* ============================================================
+   FAQ sur grand écran : questions à gauche, réponse à droite (faq-tabs.tsx)
+   ============================================================ */
+
+.sv-faq-tabs {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  /* Le composant n'existe qu'une fois la page interactive : il remplace alors la liste <details>, et le
+     titre de la section passe au-dessus, sur toute la largeur. */
+  .sv-faq-layout:has(> .sv-faq-tabs) > .sv-faq {
+    display: none;
+  }
+
+  .sv-faq-layout:has(> .sv-faq-tabs) > .sv-faq-head {
+    grid-column: 1 / -1;
+  }
+
+  .sv-faq-layout:has(> .sv-faq-tabs) > .sv-faq-head > div {
+    position: static;
+  }
+
+  .sv-faq-tabs {
+    --tab-line: color-mix(in oklab, var(--olive) 14%, transparent);
+    --tab-soft: color-mix(in oklab, var(--olive) 74%, var(--ivory));
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .sv-faq-tabs__list {
+    border-top: 1px solid var(--tab-line);
+  }
+
+  .sv-faq-tabs__tab {
+    position: relative;
+    display: grid;
+    width: 100%;
+    grid-template-columns: 2rem 1fr;
+    gap: 0.9rem;
+    align-items: baseline;
+    border-bottom: 1px solid var(--tab-line);
+    padding: 0.95rem 0.5rem 0.95rem 1.1rem;
+    text-align: left;
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--olive);
+    cursor: pointer;
+    transition:
+      color 0.3s,
+      background-color 0.3s;
+  }
+
+  .sv-faq-tabs__tab::before {
+    content: "";
+    position: absolute;
+    inset: 0.6rem auto 0.6rem 0;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--terracotta);
+    transform: scaleY(0);
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .sv-faq-tabs__num {
+    font-family: var(--font-sans, inherit);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: color-mix(in oklab, var(--olive) 45%, transparent);
+    font-variant-numeric: tabular-nums;
+    transition: color 0.3s;
+  }
+
+  .sv-faq-tabs__tab:hover {
+    color: var(--terracotta);
+  }
+
+  .sv-faq-tabs__tab[aria-selected="true"] {
+    color: var(--terracotta);
+    background: color-mix(in oklab, var(--ivory) 70%, transparent);
+  }
+
+  .sv-faq-tabs__tab[aria-selected="true"]::before {
+    transform: scaleY(1);
+  }
+
+  .sv-faq-tabs__tab[aria-selected="true"] .sv-faq-tabs__num {
+    color: var(--sun);
+  }
+
+  /* Panneau de la réponse : reste en place pendant qu'on parcourt la liste. */
+  .sv-faq-tabs__stage {
+    position: sticky;
+    top: 7rem;
+  }
+
+  .sv-faq-tabs__panel {
+    border: 1px solid var(--tab-line);
+    border-radius: 0.5rem;
+    background: var(--ivory);
+    padding: 2.6rem 2.8rem 2.2rem;
+    box-shadow: 0 30px 50px -40px color-mix(in oklab, var(--olive) 55%, transparent);
+    outline-offset: 4px;
+  }
+
+  .sv-faq-tabs__count {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--tab-soft);
+  }
+
+  .sv-faq-tabs__question {
+    margin-top: 1rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--terracotta);
+  }
+
+  .sv-faq-tabs__answer {
+    margin-top: 1.4rem;
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: var(--tab-soft);
+  }
+
+  .sv-faq-tabs__nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2.2rem;
+    border-top: 1px solid var(--tab-line);
+    padding-top: 1.2rem;
+  }
+
+  .sv-faq-tabs__nav button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--olive);
+    cursor: pointer;
+    transition: color 0.25s;
+  }
+
+  .sv-faq-tabs__nav button:hover {
+    color: var(--terracotta);
+  }
+}
+
+@keyframes faq-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .sv-faq-tabs__panel > * {
+    animation: faq-panel-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .sv-faq-tabs__panel > :nth-child(2) {
+    animation-delay: 0.04s;
+  }
+
+  .sv-faq-tabs__panel > :nth-child(3) {
+    animation-delay: 0.08s;
+  }
+
+  .sv-faq-tabs__panel > :nth-child(4) {
+    animation-delay: 0.12s;
+  }
 }
 
 /* ============================================================
@@ -1693,6 +2226,52 @@
 
   .sv-cta__sun g:nth-of-type(3) {
     animation: sun-turn 290s linear infinite;
+  }
+}
+
+/*
+ * Quand les arcs arrivent à l'écran (cta-arcs.tsx passe `data-arcs` de « wait » à « draw »),
+ * ils se tracent l'un après l'autre : le trait part de rien et s'allonge jusqu'à sa longueur, en or plus
+ * vif, puis s'adoucit jusqu'à sa discrétion habituelle et continue de tourner lentement. `--arc-c` : tour
+ * complet du cercle (2πr), pour que le trait et le vide gardent la même somme pendant le tracé.
+ */
+@keyframes cta-draw {
+  from {
+    stroke-dasharray: 0 var(--arc-c);
+    stroke-opacity: 0.85;
+  }
+  60% {
+    stroke-opacity: 0.85;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sv-cta__sun g:nth-of-type(1) circle {
+    --arc-c: 942;
+  }
+
+  .sv-cta__sun g:nth-of-type(2) circle {
+    --arc-c: 1351;
+  }
+
+  .sv-cta__sun g:nth-of-type(3) circle {
+    --arc-c: 1759;
+  }
+
+  .sv-cta__sun[data-arcs="wait"] circle {
+    stroke-dasharray: 0 var(--arc-c);
+  }
+
+  .sv-cta__sun[data-arcs="draw"] circle {
+    animation: cta-draw 2.6s cubic-bezier(0.45, 0.05, 0.25, 1) both;
+  }
+
+  .sv-cta__sun[data-arcs="draw"] g:nth-of-type(2) circle {
+    animation-delay: 0.35s;
+  }
+
+  .sv-cta__sun[data-arcs="draw"] g:nth-of-type(3) circle {
+    animation-delay: 0.7s;
   }
 }
 
@@ -1743,6 +2322,22 @@
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.3),
     0 6px 14px -8px rgb(41 45 36 / 0.5);
+}
+
+/* En descendant dans la page, la barre glisse hors de l'écran ; elle revient dès qu'on remonte
+   (mobile-bar.tsx). */
+.sv-mobile-bar {
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.sv-mobile-bar[data-hidden]:not(:focus-within) {
+  transform: translateY(calc(100% + 2rem));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-mobile-bar {
+    transition: none;
+  }
 }
 
 @media (min-width: 768px) {
@@ -1849,4 +2444,1177 @@
   border-radius: 99px;
   background: linear-gradient(90deg, var(--terracotta), var(--sun));
   transition: width 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ============================================================
+   Badge de confiance « 50 ans d'expérience · Fabrication française »
+   ============================================================ */
+
+/* Badge « 50 ans d'expérience » : le visuel du client détouré, sans fond. */
+.sv-trust__layer {
+  display: block;
+}
+
+.sv-trust img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Grand écran : en bas à droite du hero, version claire. Une ombre douce détache le texte ivoire
+   des zones claires de la photo (pierre, terrasse). */
+.sv-trust[data-variant="hero"] {
+  width: 19rem;
+  filter: drop-shadow(0 1px 1.5px rgb(20 18 12 / 0.5)) drop-shadow(0 2px 14px rgb(20 18 12 / 0.4));
+}
+
+/* Mobile et tablette : entre le logo et le menu. */
+.sv-trust[data-variant="header"] {
+  position: relative;
+  width: 6.8rem;
+  flex-shrink: 0;
+}
+
+/* Mobile et tablette : le badge se centre entre le logo et le bouton du menu (fixe, à droite). */
+@media (max-width: 1023px) {
+  .sv-header__inner {
+    gap: 0.6rem;
+    padding-right: 4.2rem;
+  }
+
+  .sv-header__badge {
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 359px) {
+  .sv-header__badge {
+    display: none;
+  }
+}
+
+/* Un seul badge à la fois : dans l'en-tête jusqu'à 1023 px, dans le hero au-delà. */
+.sv-trust[data-variant="hero"] {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .sv-trust[data-variant="hero"] {
+    display: block;
+  }
+
+  .sv-trust[data-variant="header"] {
+    display: none;
+  }
+}
+
+/* ============================================================
+   Savoir-faire : cartes photo, texte par-dessus
+   ============================================================ */
+
+.sv-service {
+  position: relative;
+  display: flex;
+  min-height: 38rem;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: var(--olive);
+  color: var(--ivory);
+  isolation: isolate;
+  box-shadow: 0 30px 50px -36px color-mix(in oklab, var(--olive) 70%, transparent);
+}
+
+.sv-service__photo,
+.sv-service__photo picture,
+.sv-service__photo img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  display: block;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.sv-service__photo img {
+  transition: transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.sv-service:hover .sv-service__photo img {
+  transform: scale(1.045);
+}
+
+/* Voile : la photo reste lisible en haut, le texte se lit sur le bas assombri. */
+.sv-service::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--olive) 8%, transparent) 0%,
+    color-mix(in oklab, var(--olive) 30%, transparent) 30%,
+    color-mix(in oklab, var(--olive) 84%, transparent) 62%,
+    color-mix(in oklab, var(--olive) 94%, transparent) 100%
+  );
+}
+
+.sv-service__body {
+  padding: 2rem 1.75rem 1.9rem;
+  text-shadow: 0 1px 14px rgb(20 22 17 / 0.45);
+}
+
+@media (min-width: 768px) {
+  .sv-service__body {
+    padding: 2.4rem 2.2rem 2.2rem;
+  }
+}
+
+.sv-service__title {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sv-service__title:hover {
+  color: var(--sun);
+}
+
+/* Caractéristiques : petites pastilles cliquables vers la page du savoir-faire. */
+.sv-service__chip {
+  display: inline-block;
+  border: 1px solid rgb(248 243 233 / 0.38);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.78rem;
+  color: var(--ivory);
+  text-decoration: none;
+  text-shadow: none;
+  background: rgb(248 243 233 / 0.08);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    color 0.25s;
+}
+
+.sv-service__chip:hover,
+.sv-service__chip:focus-visible {
+  border-color: var(--sun);
+  background: var(--sun);
+  color: var(--olive);
+}
+
+/* Titre debout d'un volet replié (grand écran seulement, voir ci-dessous). */
+.sv-service__tab {
+  display: none;
+}
+
+/*
+ * Grand écran avec souris : des volets. La carte survolée (ou qui a le focus clavier) s'élargit, les deux
+ * autres se replient en bandeaux où ne reste que leur titre, debout. Le texte d'une carte garde la largeur
+ * qu'il a au repos (un tiers de la rangée, en unités de conteneur) : il ne se recompose pas pendant que la
+ * carte change de taille ; la carte ouverte montre simplement plus de photo de chaque côté. Revenir au repos
+ * attend un instant : passer d'une carte à sa voisine (en traversant l'espace entre elles) ne fait pas
+ * tout rouvrir.
+ */
+@media (min-width: 1024px) and (hover: hover) {
+  /*
+   * --intent : la souris doit se poser un instant sur une carte pour l'ouvrir. Traverser la carte du
+   * milieu pour aller de la première à la dernière ne l'ouvre pas à moitié (ce qui ferait un à-coup).
+   */
+  .sv-services {
+    --intent: 0.12s;
+    display: flex;
+    gap: 2rem;
+    container-type: inline-size;
+  }
+
+  .sv-services > .sv-service {
+    flex: 1 1 0;
+    min-width: 0;
+    transition: flex-grow 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s;
+  }
+
+  .sv-services:has(> .sv-service:is(:hover, :focus-within)) > .sv-service {
+    flex-grow: 0.55;
+    transition-delay: var(--intent);
+  }
+
+  .sv-services:has(> .sv-service:is(:hover, :focus-within))
+    > .sv-service:is(:hover, :focus-within) {
+    flex-grow: 2.1;
+  }
+
+  .sv-services .sv-service__body {
+    width: calc((100cqw - 4rem) / 3);
+    flex-shrink: 0;
+    transition: opacity 0.45s 0.35s;
+  }
+
+  /*
+   * Fluidité : pendant que les cartes changent de largeur, rien ne se redessine. La photo garde la taille
+   * d'une carte ouverte (2,1 parts sur 3,2 de la rangée), centrée dans sa carte qui la découpe : elle ne
+   * fait que glisser, sans être recalculée à chaque image. Le texte et le titre debout ont leur propre
+   * calque : ils s'estompent sans être repeints (ombres du texte comprises).
+   */
+  .sv-services .sv-service__photo {
+    right: auto;
+    left: 50%;
+    width: calc((100cqw - 4rem) * 0.65625 + 2px);
+    translate: -50% 0;
+  }
+
+  .sv-services .sv-service__photo img {
+    will-change: transform;
+  }
+
+  .sv-services .sv-service__body,
+  .sv-services .sv-service__tab {
+    will-change: opacity;
+  }
+
+  .sv-services .sv-service__tab {
+    position: absolute;
+    bottom: 2.2rem;
+    left: 1.7rem;
+    display: block;
+    margin: 0;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 700;
+    line-height: 1.1;
+    white-space: nowrap;
+    color: var(--ivory);
+    text-shadow: 0 1px 14px rgb(20 22 17 / 0.45);
+    border-left: 2px solid var(--sun);
+    padding-left: 0.7rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s var(--intent);
+  }
+
+  /* Volets repliés : le texte s'efface vite, le titre debout apparaît une fois la carte étroite. */
+  .sv-services:has(> .sv-service:is(:hover, :focus-within))
+    > .sv-service:not(:hover, :focus-within)
+    .sv-service__body {
+    opacity: 0;
+    transition: opacity 0.25s var(--intent);
+  }
+
+  .sv-services:has(> .sv-service:is(:hover, :focus-within))
+    > .sv-service:not(:hover, :focus-within)
+    .sv-service__tab {
+    opacity: 1;
+    transition: opacity 0.45s calc(0.3s + var(--intent));
+  }
+}
+
+/*
+ * Mobile et tablette : des cartes qui s'empilent. Chaque carte se cale sous l'en-tête, un peu plus bas que
+ * la précédente (dont le bord reste visible) ; la suivante glisse par-dessus pendant que celle du dessous
+ * recule et s'assombrit légèrement. Le recul suit la montée de la carte suivante (timelines de vue
+ * nommées). Les cartes tiennent dans l'écran, boutons compris ; sur un écran trop bas (téléphone couché)
+ * ou avec « réduire les animations », elles restent une simple liste.
+ */
+@keyframes service-recede {
+  to {
+    scale: 0.92;
+  }
+}
+
+@keyframes service-dim {
+  to {
+    opacity: 0.45;
+  }
+}
+
+@media (max-width: 1023px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .sv-services > .sv-service {
+    position: sticky;
+    top: calc(5.5rem + var(--i, 0) * 0.75rem);
+    min-height: min(38rem, 100svh - 7.75rem);
+    transform-origin: 50% 0;
+  }
+
+  /* Les cartes suivantes arrivent en glissant par-dessus : pas de fondu, elles restent opaques. */
+  .sv-services > .sv-service:not(:first-child) {
+    animation: none;
+  }
+
+  @supports (timeline-scope: --a) and (animation-timeline: view()) {
+    .sv-services {
+      timeline-scope: --service-2, --service-3;
+    }
+
+    /* Le recul va de l'entrée de la carte suivante dans l'écran jusqu'au moment où elle se cale. */
+    .sv-services > .sv-service:not(:last-child) {
+      --recede: cover 0% cover calc(100svh - 6.25rem - var(--i, 0) * 0.75rem);
+    }
+
+    .sv-services > .sv-service:nth-child(1) {
+      animation:
+        reveal-up linear both,
+        service-recede linear both;
+      animation-timeline: view(), --service-2;
+      animation-range:
+        entry 25% entry 89%,
+        var(--recede);
+    }
+
+    .sv-services > .sv-service:nth-child(2) {
+      view-timeline: --service-2 block;
+      animation: service-recede linear both;
+      animation-timeline: --service-3;
+      animation-range: var(--recede);
+    }
+
+    .sv-services > .sv-service:nth-child(3) {
+      view-timeline: --service-3 block;
+    }
+
+    .sv-services > .sv-service:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: var(--olive);
+      opacity: 0;
+      pointer-events: none;
+      animation: service-dim linear both;
+      animation-range: var(--recede);
+    }
+
+    .sv-services > .sv-service:nth-child(1)::after {
+      animation-timeline: --service-2;
+    }
+
+    .sv-services > .sv-service:nth-child(2)::after {
+      animation-timeline: --service-3;
+    }
+  }
+}
+
+/* Page d'un savoir-faire : photo plein cadre sous l'en-tête, voile olive pour le texte. */
+.sv-service-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--olive);
+  isolation: isolate;
+}
+
+.sv-service-hero__photo,
+.sv-service-hero__photo picture,
+.sv-service-hero__photo img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  display: block;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.sv-service-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--olive) 88%, transparent) 0%,
+    color-mix(in oklab, var(--olive) 62%, transparent) 55%,
+    color-mix(in oklab, var(--olive) 25%, transparent) 100%
+  );
+}
+
+/* ============================================================
+   Zone d'intervention : cartes en relief des trois départements
+   ============================================================ */
+
+.sv-deps {
+  margin-inline: auto;
+  max-width: 92rem;
+}
+
+.sv-deps__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  padding-inline: 1.25rem;
+}
+
+.sv-deps__track {
+  display: flex;
+  /* Plus large que la marge intérieure : sur mobile, rien de la carte voisine ne dépasse. */
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  padding-inline: 1.25rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1.25rem;
+  scrollbar-width: none;
+}
+
+.sv-deps__track::-webkit-scrollbar {
+  display: none;
+}
+
+.sv-deps__slide {
+  flex: 0 0 100%;
+  margin: 0;
+  scroll-snap-align: center;
+}
+
+.sv-deps__map {
+  position: relative;
+  /* Les noms des villes suivent la largeur de la carte (unités cqw). */
+  container-type: inline-size;
+}
+
+.sv-deps__map img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Point d'une ville qui a sa page : un cercle discret, plus visible au survol. */
+.sv-deps__spot {
+  position: absolute;
+  height: 1.6rem;
+  width: 1.6rem;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--terracotta) 45%, transparent);
+  transition: box-shadow 0.25s;
+}
+
+.sv-deps__spot:hover,
+.sv-deps__spot:focus-visible {
+  box-shadow: 0 0 0 3px var(--terracotta);
+}
+
+.sv-deps__city {
+  display: inline-block;
+  border: 1px solid color-mix(in oklab, var(--olive) 16%, transparent);
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.9rem;
+  color: var(--olive);
+}
+
+@media (min-width: 1024px) {
+  .sv-deps__city {
+    padding: 0.2rem 0.7rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* Nom d'une ville sur la carte (les noms dessinés sont effacés de l'image). Il part juste après le point
+   de la ville. Mobile : une étiquette sur fond ivoire ; --dy : petit décalage vertical, pour écarter
+   deux étiquettes voisines sur les petits écrans. */
+.sv-deps__label {
+  position: absolute;
+  z-index: 1;
+  padding: 0.03rem 0.3rem;
+  border-radius: 0.3rem;
+  background: color-mix(in oklab, var(--ivory) 94%, transparent);
+  box-shadow: 0 1px 3px rgb(41 45 36 / 0.18);
+  color: color-mix(in oklab, var(--terracotta) 85%, black);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(0.3rem, calc(-50% + var(--nudge, 0rem)));
+}
+
+.sv-deps__label[data-side="left"] {
+  transform: translate(calc(-100% - 0.3rem), calc(-50% + var(--nudge, 0rem)));
+}
+
+@media (max-width: 430px) {
+  .sv-deps__label {
+    --nudge: var(--dy, 0rem);
+  }
+}
+
+/* Nom long près du bord : sur deux lignes (coupé après le trait d'union), il reste sur la carte. */
+.sv-deps__label[data-wrap] {
+  max-width: 4.6rem;
+  white-space: normal;
+}
+
+.sv-deps__label[data-wrap][data-side="left"] {
+  text-align: right;
+}
+
+/*
+ * Tablette et grand écran : le nom seul, comme sur le dessin d'origine (même caractère à empattements,
+ * terracotta, sur un léger voile clair), mais à la même taille sur les trois cartes : 3 % de la largeur de
+ * la carte, entre 0,72 et 1,1 rem.
+ */
+@media (min-width: 640px) {
+  .sv-deps__label {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(0.72rem, 3cqw, 1.1rem);
+    font-weight: 700;
+    line-height: 1.1;
+    text-shadow:
+      0 0 2px rgb(246 240 231 / 0.95),
+      0 0 6px rgb(246 240 231 / 0.85),
+      0 0 12px rgb(246 240 231 / 0.6);
+    transform: translate(0.45em, calc(-52% + var(--nudge, 0rem)));
+  }
+
+  .sv-deps__label[data-side="left"] {
+    transform: translate(calc(-100% - 0.45em), calc(-52% + var(--nudge, 0rem)));
+  }
+
+  /* « La Seyne-sur-Mer », « Saint-Raphaël » : sur une ligne, ils sortiraient de la carte. */
+  .sv-deps__label[data-wrap] {
+    max-width: 5.2em;
+  }
+
+  /* Carte étroite (petit écran d'ordinateur) : les voisines s'écartent comme sur mobile (--dy). */
+  @container (max-width: 340px) {
+    .sv-deps__label {
+      --nudge: var(--dy, 0rem);
+    }
+  }
+}
+
+.sv-deps__city--link {
+  text-decoration: none;
+  transition:
+    border-color 0.25s,
+    color 0.25s;
+}
+
+.sv-deps__city--link:hover {
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+}
+
+.sv-deps__dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.sv-deps__dots span {
+  height: 0.45rem;
+  width: 0.45rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--olive) 22%, transparent);
+  transition:
+    width 0.3s,
+    background 0.3s;
+}
+
+.sv-deps__dots span[data-active] {
+  width: 1.4rem;
+  background: var(--terracotta);
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .sv-deps__slide {
+    flex-basis: 82%;
+  }
+}
+
+/* Grand écran : les trois cartes côte à côte, sans onglets ni glissement. */
+@media (min-width: 1024px) {
+  .sv-deps__tabs,
+  .sv-deps__dots {
+    display: none;
+  }
+
+  .sv-deps__track {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-top: 0;
+    padding-inline: 2rem;
+    overflow: visible;
+  }
+}
+
+/*
+ * Recherche « Votre commune est-elle dans notre zone ? » (departement-maps.tsx), sur mobile comme sur grand
+ * écran : la commune trouvée est pointée sur la carte de son département (sur mobile, cette carte vient
+ * d'elle-même). Grand écran seulement : les deux autres cartes s'estompent, et la liste des villes sous
+ * chaque carte est reliée à la carte au survol de la souris.
+ */
+@keyframes deps-pulse {
+  from {
+    opacity: 0.85;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 3.6;
+  }
+}
+
+@keyframes deps-drop {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
+}
+
+@keyframes deps-answer-in {
+  from {
+    opacity: 0;
+    translate: 0 0.4rem;
+  }
+}
+
+.sv-deps__finder {
+  display: block;
+  max-width: 50rem;
+  margin: 0 auto 1.75rem;
+  padding-inline: 1.25rem;
+  text-align: center;
+}
+
+.sv-deps__finder-label {
+  display: block;
+  margin-bottom: 0.9rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--olive);
+}
+
+.sv-deps__field {
+  position: relative;
+  max-width: 34rem;
+  margin-inline: auto;
+}
+
+.sv-deps__field input {
+  width: 100%;
+  height: 3.4rem;
+  border: 1px solid color-mix(in oklab, var(--olive) 18%, transparent);
+  border-radius: 999px;
+  background: color-mix(in oklab, white 75%, var(--ivory));
+  padding: 0 3.2rem 0 3.15rem;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--olive);
+  box-shadow: 0 14px 30px -22px rgb(41 45 36 / 0.45);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.sv-deps__field input::placeholder {
+  color: color-mix(in oklab, var(--olive) 48%, transparent);
+}
+
+.sv-deps__field input:focus {
+  outline: none;
+  border-color: var(--terracotta);
+  box-shadow:
+    0 0 0 3px color-mix(in oklab, var(--terracotta) 18%, transparent),
+    0 14px 30px -22px rgb(41 45 36 / 0.45);
+}
+
+.sv-deps__field-icon {
+  position: absolute;
+  top: 50%;
+  left: 1.2rem;
+  translate: 0 -50%;
+  color: var(--terracotta);
+  pointer-events: none;
+}
+
+.sv-deps__clear {
+  position: absolute;
+  top: 50%;
+  right: 0.6rem;
+  display: grid;
+  height: 2.2rem;
+  width: 2.2rem;
+  place-items: center;
+  border-radius: 999px;
+  color: color-mix(in oklab, var(--olive) 60%, transparent);
+  translate: 0 -50%;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.sv-deps__clear:hover {
+  background: color-mix(in oklab, var(--olive) 8%, transparent);
+  color: var(--olive);
+}
+
+.sv-deps__options {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  left: 0;
+  z-index: 5;
+  margin: 0;
+  border: 1px solid color-mix(in oklab, var(--olive) 12%, transparent);
+  border-radius: 1.1rem;
+  background: color-mix(in oklab, white 85%, var(--ivory));
+  padding: 0.4rem;
+  list-style: none;
+  text-align: left;
+  box-shadow: 0 26px 50px -26px rgb(41 45 36 / 0.5);
+}
+
+.sv-deps__options[hidden] {
+  display: none;
+}
+
+.sv-deps__options li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  border-radius: 0.7rem;
+  padding: 0.6rem 0.9rem;
+  cursor: pointer;
+}
+
+.sv-deps__options li[aria-selected="true"] {
+  background: color-mix(in oklab, var(--terracotta) 10%, transparent);
+}
+
+.sv-deps__option-name {
+  font-weight: 600;
+  color: var(--olive);
+}
+
+.sv-deps__option-meta {
+  font-size: 0.8rem;
+  white-space: nowrap;
+  color: color-mix(in oklab, var(--olive) 62%, transparent);
+}
+
+/* La réponse garde sa place : les cartes ne sautent pas quand elle apparaît. */
+.sv-deps__answer {
+  min-height: 1.6rem;
+  margin-top: 1rem;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: color-mix(in oklab, var(--olive) 88%, transparent);
+}
+
+.sv-deps__answer:not(:empty) {
+  animation: deps-answer-in 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+.sv-deps__answer strong {
+  font-weight: 700;
+  color: var(--terracotta);
+}
+
+.sv-deps__answer-icon {
+  display: inline;
+  margin-right: 0.3rem;
+  vertical-align: -0.2em;
+  color: var(--terracotta);
+}
+
+.sv-deps__answer-link {
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--terracotta);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 1024px) {
+  .sv-deps__finder {
+    margin-bottom: 2.75rem;
+    padding-inline: 2rem;
+  }
+
+  .sv-deps__finder-label {
+    font-size: 1.2rem;
+  }
+}
+
+/* Point pulsant de la commune trouvée, avec son nom si la carte ne l'écrit pas déjà. */
+.sv-deps__marker {
+  position: absolute;
+  z-index: 3;
+  height: 0.85rem;
+  width: 0.85rem;
+  border-radius: 999px;
+  background: var(--terracotta);
+  box-shadow:
+    0 0 0 2.5px color-mix(in oklab, white 85%, var(--ivory)),
+    0 3px 8px rgb(41 45 36 / 0.35);
+  translate: -50% -50%;
+  pointer-events: none;
+  animation: deps-drop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+
+.sv-deps__marker::before,
+.sv-deps__marker::after,
+.sv-deps__ping {
+  border: 2px solid var(--terracotta);
+  border-radius: 999px;
+  animation: deps-pulse 2s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+}
+
+.sv-deps__marker::before,
+.sv-deps__marker::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.sv-deps__marker::after {
+  animation-delay: 1s;
+}
+
+.sv-deps__marker-name {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 0.55rem);
+  border-radius: 999px;
+  background: var(--terracotta);
+  padding: 0.12rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--ivory);
+  box-shadow: 0 4px 12px -4px rgb(41 45 36 / 0.45);
+  translate: 0 -50%;
+}
+
+/* Côté choisi par markerSide (commune-marker.ts) pour ne cacher aucun nom de la carte. */
+.sv-deps__marker[data-side="left"] .sv-deps__marker-name {
+  right: calc(100% + 0.55rem);
+  left: auto;
+}
+
+.sv-deps__marker:is([data-side="top"], [data-side="bottom"]) .sv-deps__marker-name {
+  left: 50%;
+  translate: -50% 0;
+}
+
+.sv-deps__marker[data-side="top"] .sv-deps__marker-name {
+  top: auto;
+  bottom: calc(100% + 0.55rem);
+}
+
+.sv-deps__marker[data-side="bottom"] .sv-deps__marker-name {
+  top: calc(100% + 0.55rem);
+}
+
+@media (min-width: 1024px) {
+  /* Commune trouvée : sa carte s'avance, les deux autres s'estompent (le survol les rallume). */
+  .sv-deps__slide {
+    position: relative;
+    transition:
+      opacity 0.5s ease,
+      filter 0.5s ease,
+      transform 0.6s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+
+  .sv-deps[data-focus] .sv-deps__slide:not([data-on]):not(:hover) {
+    opacity: 0.38;
+    filter: saturate(0.35);
+    transform: scale(0.97);
+  }
+
+  .sv-deps[data-focus] .sv-deps__slide[data-on] {
+    z-index: 1;
+    transform: scale(1.03);
+  }
+
+  /* Survol d'une ville (liste ou carte) : son point pulse, son nom s'allume des deux côtés. */
+  .sv-deps__ping {
+    position: absolute;
+    z-index: 2;
+    height: 1rem;
+    width: 1rem;
+    translate: -50% -50%;
+    pointer-events: none;
+    animation-duration: 1.4s;
+  }
+
+  .sv-deps__label {
+    pointer-events: auto;
+    cursor: default;
+    transition: color 0.25s;
+  }
+
+  .sv-deps__label[data-hot] {
+    color: var(--terracotta);
+    background: linear-gradient(
+      transparent 58%,
+      color-mix(in oklab, var(--sun) 70%, transparent) 58% 90%,
+      transparent 90%
+    );
+  }
+
+  .sv-deps__city {
+    transition:
+      border-color 0.25s,
+      color 0.25s,
+      background 0.25s;
+  }
+
+  .sv-deps__city[data-hot] {
+    border-color: var(--terracotta);
+    background: color-mix(in oklab, var(--terracotta) 8%, transparent);
+    color: var(--terracotta);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-deps__slide,
+  .sv-deps__answer:not(:empty) {
+    transition: none;
+    animation: none;
+  }
+
+  .sv-deps__marker {
+    animation: none;
+  }
+
+  .sv-deps__marker::after {
+    display: none;
+  }
+
+  /* Sans mouvement : un anneau fixe autour du point au lieu de la pulsation. */
+  .sv-deps__marker::before,
+  .sv-deps__ping {
+    animation: none;
+    opacity: 0.7;
+    scale: 1.9;
+  }
+}
+
+/*
+ * Mobile et tablette : le bloc recherche + cartes est très haut ; l'apparition habituelle (`.reveal`,
+ * calculée sur sa hauteur) commencerait tard. Il apparaît dès que son haut arrive à l'écran.
+ */
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .sv-zone__maps.reveal {
+      animation-range: entry 15% entry 75%;
+    }
+  }
+}
+
+/* ============================================================
+   FAQ sur mobile : barillet de questions (faq-barrel.tsx)
+   ============================================================ */
+
+.sv-faq-mobile {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .sv-faq {
+    display: none;
+  }
+
+  .sv-faq-mobile {
+    display: block;
+  }
+}
+
+.sv-barrel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sv-barrel__wheel {
+  position: relative;
+  width: 100%;
+  height: 15.5rem;
+  perspective: 640px;
+  perspective-origin: 50% 50%;
+  /* Tant que le barillet n'est pas armé (flèches hors de l'écran), le doigt fait défiler la page. */
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  /* Les questions du haut et du bas s'effacent vers les bords. */
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent);
+}
+
+/* Armé (ses deux flèches entièrement à l'écran) : le doigt fait tourner le barillet, pas la page. */
+.sv-barrel[data-armed] .sv-barrel__wheel {
+  touch-action: none;
+}
+
+.sv-barrel__wheel:active {
+  cursor: grabbing;
+}
+
+.sv-barrel__wheel:focus-visible {
+  outline-offset: 6px;
+}
+
+.sv-barrel__row {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  width: 100%;
+  min-height: 4.4rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid color-mix(in oklab, var(--olive) 16%, transparent);
+  border-radius: 0.7rem;
+  background: color-mix(in oklab, var(--ivory) 70%, var(--stone));
+  color: var(--olive);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+  backface-visibility: hidden;
+  transform: translate(-50%, -50%);
+  will-change: transform, opacity;
+  cursor: pointer;
+}
+
+/* Question du milieu : en avant, carte claire et filet doré. */
+.sv-barrel__row[data-center] {
+  border-color: color-mix(in oklab, var(--sun) 80%, transparent);
+  background: var(--ivory);
+  color: var(--terracotta);
+  box-shadow:
+    0 14px 30px -18px color-mix(in oklab, var(--olive) 55%, transparent),
+    inset 0 1px 0 rgb(255 255 255 / 0.9);
+}
+
+/* « Voir la réponse » : sous la question du milieu, invite à la toucher. */
+.sv-barrel__cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--olive) 70%, var(--ivory));
+}
+
+.sv-barrel__turn {
+  display: grid;
+  height: 2rem;
+  width: 3rem;
+  place-items: center;
+  border: 0;
+  background: none;
+  color: var(--terracotta);
+  cursor: pointer;
+}
+
+/* Réponse ouverte : la carte prend la place du barillet. */
+.sv-barrel__card {
+  width: 100%;
+  padding: 1.1rem 1.25rem 1.5rem;
+  border: 1px solid color-mix(in oklab, var(--sun) 80%, transparent);
+  border-radius: 0.8rem;
+  background: var(--ivory);
+  box-shadow: 0 18px 36px -24px color-mix(in oklab, var(--olive) 55%, transparent);
+  animation: barrel-open 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  /* Toucher la carte la referme (faq-barrel.tsx). */
+  cursor: pointer;
+}
+
+.sv-barrel__card:focus {
+  outline: none;
+}
+
+@keyframes barrel-open {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.sv-barrel__card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sv-barrel__count {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--terracotta);
+}
+
+.sv-barrel__close {
+  display: grid;
+  width: 2.2rem;
+  height: 2.2rem;
+  place-items: center;
+  border: 1px solid color-mix(in oklab, var(--olive) 16%, transparent);
+  border-radius: 999px;
+  background: none;
+  color: var(--terracotta);
+  cursor: pointer;
+}
+
+.sv-barrel__card-question {
+  display: block;
+  width: 100%;
+  margin: 0.5rem 0 0.9rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--terracotta);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sv-barrel__hint {
+  margin: 0.4rem 0 0;
+  font-size: 0.75rem;
+  text-align: center;
+  color: color-mix(in oklab, var(--olive) 70%, var(--ivory));
+}
+
+.sv-barrel__text {
+  margin: 0;
+  line-height: 1.75;
+  color: color-mix(in oklab, var(--olive) 74%, var(--ivory));
+  animation: reveal-fade 0.35s ease both;
 }

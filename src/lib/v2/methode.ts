@@ -12,7 +12,7 @@ export interface MethodeStep {
 export const METHODE: readonly MethodeStep[] = [
   {
     title: "On vient chez vous",
-    text: "Un conseiller passe à la maison : orientation, ombre, raccord à la façade, usages de la future pièce. Il prend les mesures et vous conseille, sans engagement.",
+    text: "Un conseiller passe à la maison : orientation, ombre, raccord à la façade, usages de la future pièce. Il prend les mesures et vous conseille, gratuitement et sans engagement.",
     photo: {
       slug: "maison-familiale",
       alt: "Salon prolongé par de grandes parois coulissantes sous un toit plat",
@@ -38,7 +38,7 @@ export const METHODE: readonly MethodeStep[] = [
   },
   {
     title: "On pose, vous profitez",
-    text: "Une équipe installe, finit et nettoie. Nous réceptionnons le chantier ensemble, avec la garantie décennale.",
+    text: "Notre équipe installe, finit et nettoie. Nous réceptionnons le chantier ensemble, avec la garantie décennale.",
     photo: {
       slug: "veranda-luberon",
       alt: "Salon feutré avec canapé, plantes et luminaires sous un toit vitré",

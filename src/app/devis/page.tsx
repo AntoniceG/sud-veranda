@@ -20,7 +20,7 @@ export default function QuotePage() {
   const phoneDisplay = realValue(contact.phone.display);
 
   const nextSteps = [
-    { title: "Vous décrivez votre projet", text: "Quatre étapes courtes, sans engagement." },
+    { title: "Vous décrivez votre projet", text: "Trois étapes courtes, sans engagement." },
     {
       title: callbackDelay ? `Nous vous rappelons ${callbackDelay}` : "Nous vous rappelons",
       text: "Pour échanger de vive voix sur votre maison et vos envies.",
@@ -39,22 +39,9 @@ export default function QuotePage() {
           { name: "Étude gratuite", path: "/devis" },
         ])}
       />
-      <section className="bg-stone pt-32 pb-14 md:pt-44 md:pb-20">
-        <div className="container-page">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="eyebrow">Étude gratuite</p>
-            <h1 className="mt-5 section-title text-[clamp(2.4rem,6vw,4.6rem)]">
-              Parlons de votre <em>projet</em>
-            </h1>
-            <p className="mx-auto mt-7 max-w-xl text-lg leading-relaxed text-olive/85 md:text-xl">
-              Quelques informations suffisent pour que {brand.name} revienne vers vous avec une
-              réponse adaptée à votre maison, en {siteConfig.area.region}.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-ivory py-12 md:py-20">
+      {/* Le formulaire d'abord : aucune introduction à faire défiler avant la première question. */}
+      <section className="bg-ivory pt-24 pb-14 md:pt-32 md:pb-20">
+        <h1 className="sr-only">Étude gratuite : décrivez votre projet</h1>
         <div className="container-page grid items-start gap-10 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <QuoteForm

@@ -9,8 +9,8 @@
  * Le jaune solaire ne porte jamais de texte sur fond clair (contraste insuffisant) : halo, filets, détails.
  */
 @theme inline {
-  /* Polices chargées dans app/layout.tsx : Newsreader (titres), Inter (texte). */
-  --font-display: var(--font-newsreader), ui-serif, Georgia, serif;
+  /* Polices chargées dans app/layout.tsx : Unbounded (titres, comme le logo), Inter (texte). */
+  --font-display: var(--font-unbounded), system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   --color-ivory: var(--ivory);
@@ -61,8 +61,7 @@
   h4 {
     font-family: var(--font-display);
     text-wrap: balance;
-    font-weight: 500;
-    font-optical-sizing: auto;
+    font-weight: 600;
   }
 
   p {
@@ -123,10 +122,10 @@
 /* Grand titre de section : terracotta, un mot ou deux en olive (balise <em>, sans italique). */
 @utility section-title {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4.2vw, 3.3rem);
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.018em;
+  font-size: clamp(1.75rem, 3.6vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
   color: var(--terracotta);
 
   & em {

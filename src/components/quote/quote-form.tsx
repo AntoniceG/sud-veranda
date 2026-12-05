@@ -2,7 +2,7 @@
 
 import { ArrowLeft, ArrowRight, Check, Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { submitQuote } from "@/app/devis/actions";
 import { ChoiceGroup, TextareaField, TextField, FieldShell } from "@/components/quote/fields";
 import { TurnstileWidget } from "@/components/quote/turnstile-widget";
@@ -65,7 +65,6 @@ const INITIAL: FormValues = {
 const STEPS = [
   { key: "project", title: "Votre projet" },
   { key: "details", title: "Votre maison" },
-  { key: "description", title: "Vos envies" },
   { key: "contact", title: "Vos coordonnées" },
 ] as const;
 
@@ -75,9 +74,11 @@ const ERROR_MESSAGES = {
 } as const;
 
 /**
- * Formulaire de devis en quatre étapes. Chaque étape est validée dans le navigateur avec les
- * mêmes schémas Zod que le serveur (lib/leads/schema.ts) ; la soumission finale passe par une
- * action serveur (anti-robot, anti-doublon, enregistrement, e-mails).
+ * Formulaire de devis en trois étapes courtes : le projet, la maison (avec quelques mots facultatifs),
+ * les coordonnées. Chaque étape est validée dans le navigateur avec les mêmes schémas Zod que le
+ * serveur (lib/leads/schema.ts) ; la soumission finale passe par une action serveur (anti-robot,
+ * anti-doublon, enregistrement, e-mails). Arrivé d'un savoir-faire (`/devis?projet=<slug>`), le type de
+ * projet est déjà coché.
  */
 export function QuoteForm({
   projectTypes,
@@ -92,6 +93,10 @@ export function QuoteForm({
     () => createLeadSchemas(projectTypes.map((p) => p.value)),
     [projectTypes],
   );
+  const stepSchemas = useMemo(
+    () => [schemas.project, schemas.details.extend(schemas.description.shape), schemas.contact],
+    [schemas],
+  );
   const [step, setStep] = useState(0);
   const [values, setValues] = useState<FormValues>(INITIAL);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -99,6 +104,16 @@ export function QuoteForm({
   const [pending, setPending] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
+
+  // Lien venu d'un savoir-faire : le type de projet est pré-coché (lu après l'hydratation, la page
+  // restant statique).
+  useEffect(() => {
+    const preset = new URLSearchParams(window.location.search).get("projet");
+    if (preset && projectTypes.some((option) => option.value === preset)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- lecture unique de l'adresse
+      setValues((current) => (current.projectType ? current : { ...current, projectType: preset }));
+    }
+  }, [projectTypes]);
 
   const set = <K extends keyof FormValues>(key: K, value: FormValues[K]) => {
     setValues((current) => ({ ...current, [key]: value }));
@@ -111,7 +126,7 @@ export function QuoteForm({
   };
 
   function validateStep(index: number): boolean {
-    const schema = [schemas.project, schemas.details, schemas.description, schemas.contact][index];
+    const schema = stepSchemas[index];
     if (!schema) return true;
     const result = schema.safeParse(values);
     if (result.success) {
@@ -254,20 +269,20 @@ export function QuoteForm({
           </>
         ) : null}
 
-        {step === 2 ? (
+        {step === 1 ? (
           <TextareaField
-            label="Décrivez votre projet"
+            label="Quelques mots sur votre projet"
             name="description"
             value={values.description}
             onChange={(value) => set("description", value)}
             error={errors.description}
             optional
-            hint="Surface envisagée, orientation, matériau préféré, contraintes… Quelques lignes suffisent."
+            hint="Surface envisagée, orientation, matériau préféré… Une ligne suffit, ou rien du tout."
             placeholder="Ex. : véranda de 20 m² côté sud, accolée au salon, en aluminium."
           />
         ) : null}
 
-        {step === 3 ? (
+        {step === 2 ? (
           <>
             <div className="grid gap-7 sm:grid-cols-2">
               <TextField
@@ -405,15 +420,13 @@ export function QuoteForm({
 
 const STEP_HEADINGS = [
   "Dites-nous ce que vous imaginez",
-  "Parlons de votre maison",
-  "Racontez-nous votre projet",
+  "Votre maison, en quelques clics",
   "Où et quand vous rappeler ?",
 ] as const;
 
 /** Étape qui contient un champ donné (pour revenir sur la bonne étape après une erreur serveur). */
 function fieldStep(field: string): number {
   if (["projectType", "postalCode"].includes(field)) return 0;
-  if (["propertyType", "occupancy", "timeline"].includes(field)) return 1;
-  if (field === "description") return 2;
-  return 3;
+  if (["propertyType", "occupancy", "timeline", "description"].includes(field)) return 1;
+  return 2;
 }

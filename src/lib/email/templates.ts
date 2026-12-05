@@ -2,7 +2,7 @@ import { EMAIL_LOGO_BASE64 } from "./logo";
 
 export interface EmailBrand {
   name: string;
-  /** Délai de rappel promis, ex. « sous 24 h ouvrées » ; `null` s'il n'est pas défini. */
+  /** Délai de rappel promis, ex. « sous 48 h ouvrées » ; `null` s'il n'est pas défini. */
   callbackDelay: string | null;
   phone: { display: string; e164: string } | null;
 }
@@ -66,7 +66,7 @@ function shell(brand: EmailBrand, preheader: string, body: string): string {
 <tr><td align="center">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:${COLORS.ivory};border-radius:6px;overflow:hidden;">
 <tr><td align="center" style="background:${COLORS.olive};padding:28px 24px;">
-<img src="cid:${LOGO_CID}" alt="${escapeHtml(brand.name)}" width="200" style="display:block;border:0;height:auto;" />
+<img src="cid:${LOGO_CID}" alt="${escapeHtml(brand.name)}" width="280" style="display:block;border:0;height:auto;" />
 </td></tr>
 <tr><td style="padding:32px 32px 8px;">${body}</td></tr>
 <tr><td style="padding:16px 32px 32px;font-size:12px;color:#6b6a5f;border-top:1px solid ${COLORS.stone};">

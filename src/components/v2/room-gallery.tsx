@@ -44,7 +44,7 @@ function Tile({ item, onOpen, duplicate = false }: TileProps) {
         <span className="block text-[0.68rem] font-semibold tracking-[0.2em] text-sun uppercase">
           {item.label}
         </span>
-        <span className="mt-1 block font-display text-[1.2rem] leading-tight font-medium">
+        <span className="mt-1 block font-display text-[1.2rem] leading-tight font-bold">
           {item.title}
         </span>
       </span>
@@ -53,27 +53,36 @@ function Tile({ item, onOpen, duplicate = false }: TileProps) {
 }
 
 /**
- * Sur mobile (< 768 px), le carrousel avance seul, sans fin, et se fait aussi glisser au doigt : la
- * boucle est une zone défilante dont on fait avancer le défilement à vitesse constante (deux jeux
- * identiques de photos : on revient au début en passant du premier au second). Dès qu'un doigt touche
- * le carrousel, l'avance s'arrête ; elle reprend deux secondes après qu'il soit relevé. Sur grand écran
- * c'est l'animation CSS (voir `.sv-marquee` dans site.css) ; avec « réduire les animations », le
- * carrousel reste immobile et se fait glisser à la main.
+ * Défilement du carrousel : une zone défilante dont on fait avancer le défilement à vitesse constante,
+ * sans fin (deux jeux identiques de photos : on revient au début en passant du premier au second).
+ *
+ * - Les flèches (grand écran) font glisser le carrousel d'une photo, en douceur.
+ * - Le carrousel se fait aussi glisser au doigt (mobile) ou au pavé tactile : l'avance s'arrête, puis
+ *   reprend deux secondes après le dernier geste.
+ * - Au survol de la souris ou au clavier, l'avance s'arrête ; elle reprend en sortant.
+ * - Avec « réduire les animations », rien n'avance seul : flèches et glissement seulement.
  */
-function useAutoScroll(ref: RefObject<HTMLDivElement | null>) {
+function useCarouselScroll(ref: RefObject<HTMLDivElement | null>) {
+  const stepRef = useRef<(direction: 1 | -1) => void>(() => {});
+
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
-    const mobile = window.matchMedia("(max-width: 767px)");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!mobile.matches || reduced.matches) return;
 
     const SPEED = 32; // pixels par seconde
+    const RESUME_DELAY = 2000;
     let frame = 0;
     let last = 0;
+    /** Position voulue du défilement (le navigateur arrondit `scrollLeft`). */
     let position = element.scrollLeft;
-    let paused = false;
-    let resume: ReturnType<typeof setTimeout> | undefined;
+    /** Cible d'un glissement aux flèches, `null` hors glissement. */
+    let target: number | null = null;
+    let hovered = false;
+    let touching = false;
+    let pausedUntil = 0;
+    /** Dernière valeur écrite par le script : tout autre défilement vient de l'utilisateur. */
+    let written = element.scrollLeft;
 
     /** Distance entre le début du premier jeu de photos et celui du second. */
     const loopWidth = () => {
@@ -81,29 +90,101 @@ function useAutoScroll(ref: RefObject<HTMLDivElement | null>) {
       return first && second ? second.offsetLeft - first.offsetLeft : 0;
     };
 
-    const tick = (now: number) => {
-      if (last && !paused) {
-        position += (SPEED * Math.min(now - last, 100)) / 1000;
-        const loop = loopWidth();
-        if (loop > 0 && position >= loop) position -= loop;
-        element.scrollLeft = position;
+    /** Largeur d'un pas : une photo et l'espace qui la suit. */
+    const stepWidth = () => {
+      const tiles = element.querySelectorAll<HTMLElement>(".sv-tile");
+      const [a, b] = [tiles[0], tiles[1]];
+      return a && b ? b.offsetLeft - a.offsetLeft : element.clientWidth * 0.8;
+    };
+
+    const write = (value: number) => {
+      element.scrollLeft = value;
+      written = element.scrollLeft;
+    };
+
+    /** Ramène la position (et la cible) dans le premier tour de boucle. */
+    const wrap = () => {
+      const loop = loopWidth();
+      if (loop <= 0) return;
+      if (position >= loop) {
+        position -= loop;
+        if (target !== null) target -= loop;
+      } else if (position < 0) {
+        position += loop;
+        if (target !== null) target += loop;
       }
+    };
+
+    const tick = (now: number) => {
+      const dt = last ? Math.min(now - last, 100) : 0;
       last = now;
+
+      if (target !== null) {
+        // Glissement aux flèches : approche amortie de la cible.
+        const delta = target - position;
+        if (Math.abs(delta) < 0.5) {
+          position = target;
+          target = null;
+        } else {
+          position += delta * Math.min(1, dt / 110);
+        }
+        wrap();
+        write(position);
+      } else if (!reduced.matches && !hovered && !touching && now > pausedUntil) {
+        position += (SPEED * dt) / 1000;
+        wrap();
+        write(position);
+      }
       frame = requestAnimationFrame(tick);
     };
 
-    const hold = () => {
-      paused = true;
-      clearTimeout(resume);
-    };
-    const release = () => {
-      clearTimeout(resume);
-      resume = setTimeout(() => {
-        position = element.scrollLeft;
-        paused = false;
-      }, 2000);
+    stepRef.current = (direction) => {
+      pausedUntil = performance.now() + RESUME_DELAY * 2;
+      const from = target ?? position;
+      if (direction < 0 && from - stepWidth() < 0) {
+        // Recul depuis le début : on passe d'abord au second jeu, identique.
+        const loop = loopWidth();
+        position += loop;
+        target = from + loop - stepWidth();
+        write(position);
+        return;
+      }
+      if (reduced.matches) {
+        position = from + direction * stepWidth();
+        target = null;
+        wrap();
+        write(position);
+        return;
+      }
+      target = from + direction * stepWidth();
     };
 
+    const onScroll = () => {
+      // Défilement venu de l'utilisateur (doigt, pavé tactile) : on le suit et on attend.
+      if (Math.abs(element.scrollLeft - written) > 1) {
+        position = element.scrollLeft;
+        written = position;
+        target = null;
+        pausedUntil = performance.now() + RESUME_DELAY;
+      }
+    };
+    const enter = () => (hovered = true);
+    const leave = () => (hovered = false);
+    const hold = () => {
+      touching = true;
+      target = null;
+    };
+    const release = () => {
+      touching = false;
+      position = element.scrollLeft;
+      pausedUntil = performance.now() + RESUME_DELAY;
+    };
+
+    element.addEventListener("scroll", onScroll, { passive: true });
+    element.addEventListener("mouseenter", enter);
+    element.addEventListener("mouseleave", leave);
+    element.addEventListener("focusin", enter);
+    element.addEventListener("focusout", leave);
     element.addEventListener("touchstart", hold, { passive: true });
     element.addEventListener("touchend", release, { passive: true });
     element.addEventListener("touchcancel", release, { passive: true });
@@ -111,12 +192,18 @@ function useAutoScroll(ref: RefObject<HTMLDivElement | null>) {
 
     return () => {
       cancelAnimationFrame(frame);
-      clearTimeout(resume);
+      element.removeEventListener("scroll", onScroll);
+      element.removeEventListener("mouseenter", enter);
+      element.removeEventListener("mouseleave", leave);
+      element.removeEventListener("focusin", enter);
+      element.removeEventListener("focusout", leave);
       element.removeEventListener("touchstart", hold);
       element.removeEventListener("touchend", release);
       element.removeEventListener("touchcancel", release);
     };
   }, [ref]);
+
+  return (direction: 1 | -1) => stepRef.current(direction);
 }
 
 interface CarouselProps {
@@ -125,30 +212,46 @@ interface CarouselProps {
   className?: string;
 }
 
-/** Carrousel en boucle : deux jeux identiques de photos, le second masqué aux lecteurs d'écran. */
+/**
+ * Carrousel en boucle : deux jeux identiques de photos, le second masqué aux lecteurs d'écran. Sur
+ * grand écran, deux flèches de part et d'autre pour le faire glisser à la main.
+ */
 function Carousel({ items, onOpen, className }: CarouselProps) {
   const ref = useRef<HTMLDivElement>(null);
-  useAutoScroll(ref);
+  const step = useCarouselScroll(ref);
 
   return (
-    <div
-      ref={ref}
-      className={cn("sv-marquee", className)}
-      role="region"
-      aria-label="Photos de réalisations"
-    >
-      <div className="sv-marquee__track">
-        <div className="sv-marquee__set">
-          {items.map((item, index) => (
-            <Tile key={item.slug} item={item} onOpen={() => onOpen(index)} />
-          ))}
-        </div>
-        <div className="sv-marquee__set" aria-hidden>
-          {items.map((item, index) => (
-            <Tile key={`${item.slug}-bis`} item={item} onOpen={() => onOpen(index)} duplicate />
-          ))}
+    <div className={cn("sv-carousel", className)}>
+      <div ref={ref} className="sv-marquee" role="region" aria-label="Photos de réalisations">
+        <div className="sv-marquee__track">
+          <div className="sv-marquee__set">
+            {items.map((item, index) => (
+              <Tile key={item.slug} item={item} onOpen={() => onOpen(index)} />
+            ))}
+          </div>
+          <div className="sv-marquee__set" aria-hidden>
+            {items.map((item, index) => (
+              <Tile key={`${item.slug}-bis`} item={item} onOpen={() => onOpen(index)} duplicate />
+            ))}
+          </div>
         </div>
       </div>
+      <button
+        type="button"
+        className="sv-carousel__arrow sv-carousel__arrow--prev"
+        onClick={() => step(-1)}
+      >
+        <ChevronLeft size={24} aria-hidden />
+        <span className="sr-only">Photos précédentes</span>
+      </button>
+      <button
+        type="button"
+        className="sv-carousel__arrow sv-carousel__arrow--next"
+        onClick={() => step(1)}
+      >
+        <ChevronRight size={24} aria-hidden />
+        <span className="sr-only">Photos suivantes</span>
+      </button>
     </div>
   );
 }

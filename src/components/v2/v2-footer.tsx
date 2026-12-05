@@ -20,8 +20,8 @@ export function V2Footer() {
       <div aria-hidden className="h-px bg-gradient-to-r from-transparent via-sun to-transparent" />
       <div className="container-page py-10 md:py-12">
         <div className="flex flex-col items-center gap-8 md:flex-row md:justify-between">
-          <Link href="/" aria-label={`${brand.name} — accueil`} className="block w-28 shrink-0">
-            <Logo variant="clair" size="sm" />
+          <Link href="/" aria-label={`${brand.name} — accueil`} className="block w-44 shrink-0">
+            <Logo variant="clair" />
           </Link>
 
           <nav aria-label="Pied de page">
@@ -59,7 +59,7 @@ export function V2Footer() {
 
         <div className="mt-9 flex flex-col items-center gap-2 border-t border-line pt-6 text-[0.75rem] text-olive-soft md:flex-row md:justify-between">
           <p>
-            © {year} {brand.name} · {area.department}, {area.region}
+            © {year} {brand.name} · {area.departments.join(", ")}, {area.region}
           </p>
           <Link href="/mentions-legales" className="transition-colors hover:text-terracotta">
             Mentions légales

@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import { V2Footer } from "@/components/v2/v2-footer";
+import { MobileBar } from "@/components/v2/mobile-bar";
 import { V2Header } from "@/components/v2/v2-header";
 import { siteConfig } from "@/config/site.config";
 import { realValue } from "@/config/site.schema";
@@ -37,7 +38,7 @@ export function V2PageShell({
       <main id="contenu">{children}</main>
       <V2Footer />
       {hideMobileBar ? null : (
-        <div className="sv-mobile-bar">
+        <MobileBar>
           {phoneE164 ? (
             <a
               href={`tel:${phoneE164}`}
@@ -54,7 +55,7 @@ export function V2PageShell({
           >
             {nav.quoteLabel}
           </Link>
-        </div>
+        </MobileBar>
       )}
     </>
   );
