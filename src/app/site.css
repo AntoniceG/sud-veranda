@@ -1266,7 +1266,7 @@
   gap: 1rem;
   /* Le carrousel déborde du conteneur jusqu'aux bords de l'écran : la carte suivante dépasse, on devine qu'on peut glisser. */
   margin-inline: calc(var(--gutter) * -1);
-  padding: 0.5rem var(--gutter) 1.75rem;
+  padding: 1.75rem var(--gutter);
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
@@ -1296,13 +1296,28 @@
 
 @media (min-width: 1024px) {
   .sv-avis {
-    --gutter: 0rem;
+    --gutter: 1.5rem;
     gap: 2rem;
-    margin-inline: 0;
   }
 
   .sv-avis > figure {
     flex-basis: calc((100% - 4rem) / 3);
+  }
+}
+
+/*
+ * Téléphone : une carte à la fois, au milieu de l'écran, avec le bord de ses voisines de chaque côté.
+ * La marge intérieure permet de centrer aussi la première et la dernière.
+ */
+@media (max-width: 767px) {
+  .sv-avis {
+    padding-inline: 2.5rem;
+    scroll-padding-inline: 0;
+  }
+
+  .sv-avis > figure {
+    flex-basis: 100%;
+    scroll-snap-align: center;
   }
 }
 
@@ -1314,6 +1329,72 @@
   font-weight: 600;
   color: var(--olive);
   cursor: pointer;
+}
+
+/*
+ * Arrivée dans la section : les étoiles de la note rebondissent en s'allumant (AvisNote), puis les
+ * premières cartes entrent l'une après l'autre par la droite. L'accroche du carrousel est suspendue
+ * pendant ce mouvement, sinon elle suivrait les cartes qui bougent.
+ */
+.sv-avis-note[data-playing] svg[data-full] {
+  animation: star-pop 0.45s ease-out;
+}
+
+@keyframes star-pop {
+  40% {
+    scale: 1.45;
+  }
+}
+
+.sv-avis[data-cascade] {
+  scroll-snap-type: none;
+}
+
+.sv-avis[data-cascade="wait"] > figure:nth-child(-n + 4) {
+  opacity: 0;
+}
+
+.sv-avis[data-cascade="play"] > figure:nth-child(-n + 4) {
+  animation: avis-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation-delay: var(--lead, 0ms);
+}
+
+.sv-avis[data-cascade="play"] > figure:nth-child(2) {
+  animation-delay: calc(var(--lead, 0ms) + 0.18s);
+}
+
+.sv-avis[data-cascade="play"] > figure:nth-child(3) {
+  animation-delay: calc(var(--lead, 0ms) + 0.36s);
+}
+
+.sv-avis[data-cascade="play"] > figure:nth-child(4) {
+  animation-delay: calc(var(--lead, 0ms) + 0.54s);
+}
+
+@keyframes avis-in {
+  from {
+    opacity: 0;
+    translate: 4.5rem 0;
+  }
+}
+
+/* Halo doré : la carte choisie (clic ou toucher), celle où est le clavier, et celle sous la souris. */
+.sv-avis > figure[data-selected],
+.sv-avis > figure:focus-within {
+  transform: translateY(-3px);
+  border-color: var(--sun);
+  box-shadow:
+    0 0 0 1px var(--sun),
+    0 0 28px 4px color-mix(in oklab, var(--sun) 65%, transparent);
+}
+
+@media (hover: hover) {
+  .sv-avis > figure:hover {
+    border-color: var(--sun);
+    box-shadow:
+      0 0 0 1px var(--sun),
+      0 0 28px 4px color-mix(in oklab, var(--sun) 65%, transparent);
+  }
 }
 
 .sv-avis__arrow {

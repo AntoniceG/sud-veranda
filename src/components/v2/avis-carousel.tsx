@@ -1,9 +1,37 @@
 "use client";
 
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type MouseEvent,
+} from "react";
+import { AvisNote } from "@/components/v2/avis-note";
 import { Stars } from "@/components/v2/stars";
 import type { Avis } from "@/lib/v2/avis";
+
+/** Les cartes attendent que les étoiles soient presque allumées, puis arrivent (millisecondes). */
+const AFTER_NOTE = 1000;
+const CASCADE = 1300;
+
+/** Téléphone : une carte à la fois au milieu de l'écran (même seuil que dans site.css). */
+const PHONE = "(max-width: 767px)";
+const watchPhone = (notify: () => void) => {
+  const query = window.matchMedia(PHONE);
+  query.addEventListener("change", notify);
+  return () => query.removeEventListener("change", notify);
+};
+const isPhone = () => window.matchMedia(PHONE).matches;
+
+/** Distance entre les débuts de deux cartes voisines. */
+const stepOf = (track: HTMLElement) =>
+  (track.querySelector("figure")?.offsetWidth ?? 0) + parseFloat(getComputedStyle(track).columnGap);
+
+const behavior = (): ScrollBehavior =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 
 function Signature({ avis }: { avis: Avis }) {
   return (
@@ -15,22 +43,73 @@ function Signature({ avis }: { avis: Avis }) {
 }
 
 /**
- * Les avis en carrousel : on glisse au doigt, ou on avance avec les flèches. Un avis trop long pour sa
- * carte est coupé ; « Lire la suite » l'ouvre en entier (<dialog> natif : focus piégé, fermeture avec
- * Échap, la croix ou un clic à côté).
+ * La note puis les avis en carrousel. À l'arrivée dans la section, les premières cartes entrent l'une
+ * après l'autre par la droite (voir `data-cascade` dans site.css). On glisse au doigt, ou on avance avec
+ * les flèches. Un avis trop long pour sa carte est coupé ; « Lire la suite » l'ouvre en entier (<dialog>
+ * natif : focus piégé, fermeture avec Échap, la croix ou un clic à côté).
+ *
+ * Halo doré : sur téléphone, la carte au milieu de l'écran le prend d'elle-même (toucher une voisine
+ * l'amène au milieu) ; au-delà, cliquer ou toucher une carte la choisit.
  */
-export function AvisCarousel({ avis, googleUrl }: { avis: readonly Avis[]; googleUrl: string }) {
+export function AvisCarousel({
+  avis,
+  rating,
+}: {
+  avis: readonly Avis[];
+  rating: { score: number; count: number; url: string };
+}) {
   const track = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState<Avis | null>(null);
   const [cut, setCut] = useState<ReadonlySet<number>>(new Set());
   const [edge, setEdge] = useState({ start: true, end: false });
+  const [cascade, setCascade] = useState<"idle" | "wait" | "play">("idle");
+  const [selected, setSelected] = useState<number | null>(null);
+  const [centered, setCentered] = useState(0);
+  const phone = useSyncExternalStore(watchPhone, isPhone, () => false);
+  const noteStart = useRef(0);
+  const onNotePlay = useCallback(() => {
+    noteStart.current = performance.now();
+  }, []);
+
+  useEffect(() => {
+    const element = track.current;
+    if (!element || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (element.getBoundingClientRect().top < window.innerHeight * 0.8) return;
+
+    let timer = 0;
+    const frame = requestAnimationFrame(() => setCascade("wait"));
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        observer.disconnect();
+        // Un court instant d'attente : si la note arrive en même temps, elle est comptée d'abord.
+        timer = window.setTimeout(() => {
+          const lead = noteStart.current
+            ? Math.max(0, AFTER_NOTE - (performance.now() - noteStart.current))
+            : 0;
+          element.style.setProperty("--lead", `${lead}ms`);
+          setCascade("play");
+          timer = window.setTimeout(() => setCascade("idle"), lead + CASCADE);
+        }, 60);
+      },
+      { rootMargin: "0px 0px -15% 0px", threshold: 0.2 },
+    );
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+    };
+  }, []);
 
   const onScroll = useCallback(() => {
     const element = track.current;
     if (!element) return;
     const start = element.scrollLeft <= 1;
     const end = element.scrollLeft >= element.scrollWidth - element.clientWidth - 1;
+    // Sur téléphone, les cartes s'accrochent au milieu : la position donne le rang de celle du centre.
+    setCentered(Math.round(element.scrollLeft / stepOf(element)));
     setEdge((previous) =>
       previous.start === start && previous.end === end ? previous : { start, end },
     );
@@ -57,12 +136,10 @@ export function AvisCarousel({ avis, googleUrl }: { avis: readonly Avis[]; googl
   /** Avance ou recule d'autant de cartes qu'on en voit en entier. */
   const move = (direction: 1 | -1) => {
     const element = track.current;
-    const card = element?.querySelector("figure");
-    if (!element || !card) return;
-    const step = card.offsetWidth + parseFloat(getComputedStyle(element).columnGap);
+    if (!element) return;
+    const step = stepOf(element);
     const count = Math.max(1, Math.floor(element.clientWidth / step + 0.1));
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    element.scrollBy({ left: direction * step * count, behavior: reduced ? "auto" : "smooth" });
+    element.scrollBy({ left: direction * step * count, behavior: behavior() });
   };
 
   const read = (item: Avis) => {
@@ -76,9 +153,12 @@ export function AvisCarousel({ avis, googleUrl }: { avis: readonly Avis[]; googl
 
   return (
     <>
+      <AvisNote score={rating.score} count={rating.count} onPlay={onNotePlay} />
+
       <div
         ref={track}
-        className="sv-avis"
+        className="sv-avis mt-9"
+        data-cascade={cascade === "idle" ? undefined : cascade}
         role="region"
         aria-label="Avis clients"
         tabIndex={0}
@@ -89,6 +169,19 @@ export function AvisCarousel({ avis, googleUrl }: { avis: readonly Avis[]; googl
             key={`${item.auteur}-${index}`}
             className="sv-card flex flex-col p-7 md:p-8"
             style={{ "--card-bg": "var(--ivory)" } as React.CSSProperties}
+            data-selected={(phone ? centered : selected) === index ? "" : undefined}
+            onClick={(event) => {
+              const element = track.current;
+              if (phone) {
+                if (element && index !== centered) {
+                  element.scrollTo({ left: index * stepOf(element), behavior: behavior() });
+                }
+                return;
+              }
+              // Un second clic sur la carte retire le halo, sauf sur « Lire la suite ».
+              const onButton = (event.target as HTMLElement).closest("button");
+              setSelected((current) => (current === index && !onButton ? null : index));
+            }}
           >
             <Stars score={item.note} size="size-4" />
             <blockquote className="mt-4 flex-1">
@@ -129,7 +222,7 @@ export function AvisCarousel({ avis, googleUrl }: { avis: readonly Avis[]; googl
           </button>
         </div>
         <a
-          href={googleUrl}
+          href={rating.url}
           target="_blank"
           rel="noopener noreferrer"
           className="border-b border-sun pb-0.5 text-sm font-semibold text-olive"

@@ -20,5 +20,8 @@ export interface Avis {
   texte: string;
 }
 
-/** Avis à 4 et 5 étoiles qui ont un texte, du plus récent au plus ancien. */
+/**
+ * Avis à 4 et 5 étoiles qui ont un texte, du plus récent au plus ancien. Ceux qui citent
+ * « Vie & Véranda » sont écartés (vérifié par content.test.ts).
+ */
 export const AVIS: readonly Avis[] = avisGoogle;

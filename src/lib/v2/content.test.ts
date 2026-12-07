@@ -50,6 +50,7 @@ describe("contenus", () => {
       expect(avis.note).toBeLessThanOrEqual(5);
       expect(avis.auteur).not.toBe("");
       expect(avis.texte).not.toBe("");
+      expect(avis.texte).not.toMatch(/vie\s*(&|et|and)?\s*v[ée]randa/i);
     }
     expect(GOOGLE_RATING.score).toBeLessThanOrEqual(5);
   });

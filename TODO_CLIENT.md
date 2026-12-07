@@ -26,8 +26,8 @@ Le build de production (`SITE_ENV=production`) échoue tant qu'une valeur `todo(
 - [ ] Image de la carte de France en relief, si elle remplace la version vectorielle (`suppliers.mapImage`)
 - [x] Logo en vrai vectoriel (SVG) : `public/img/logo/sud-veranda/`
 - [x] Vraie note et avis de la fiche Google (`src/lib/v2/avis.ts`, `avis-google.json`)
-- [ ] Avis : confirmer que Sud Véranda a bien repris les chantiers de Vie & Véranda, citée dans une
-      vingtaine d'avis, et que leur reprise sur le site est acceptée
+- [x] Avis citant Vie & Véranda retirés du site (22)
+- [ ] Avis : confirmer que ceux qui restent concernent bien des chantiers repris par Sud Véranda
 
 À brancher avant le lancement :
 
