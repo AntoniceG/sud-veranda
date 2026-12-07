@@ -44,11 +44,10 @@ export function HomeIntro() {
           </p>
 
           <ul className="mt-10 max-w-2xl divide-y divide-line border-y border-line">
-            {POINTS.map((point, index) => (
+            {POINTS.map((point) => (
               <li
                 key={point}
-                className="reveal flex gap-4 py-4 text-[0.97rem] leading-snug text-olive"
-                style={{ "--i": index + 2 } as React.CSSProperties}
+                className="sv-intro__item reveal flex gap-4 py-4 text-[0.97rem] leading-snug text-olive"
               >
                 <span aria-hidden className="mt-[0.5rem] size-1.5 shrink-0 rotate-45 bg-sun" />
                 {point}
@@ -56,7 +55,7 @@ export function HomeIntro() {
             ))}
           </ul>
 
-          <div className="reveal mt-10" style={{ "--i": 3 } as React.CSSProperties}>
+          <div className="sv-intro__item reveal mt-10">
             <Link
               href={nav.quoteHref}
               className={cn(buttonVariants({ variant: "primary", size: "lg" }))}

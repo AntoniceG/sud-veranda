@@ -1542,6 +1542,19 @@
   }
 }
 
+/*
+ * « Notre métier » : les quatre engagements, puis le bouton, arrivent un à un une fois bien entrés
+ * dans l'écran. Ce sont des lignes basses : l'apparition habituelle (`.reveal`) se jouait au ras du
+ * bord inférieur, où on la voyait mal.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .sv-intro__item.reveal {
+      animation-range: cover 20% cover 38%;
+    }
+  }
+}
+
 /* ============================================================
    Carte de France en relief (immobile au survol)
    ============================================================ */
