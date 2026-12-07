@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { JsonLd } from "@/components/json-ld";
 import { buttonVariants } from "@/components/ui/button";
+import { ArchDoor } from "@/components/v2/arch-door";
 import { CarportScene } from "@/components/v2/carport-scene";
 import { HomeCta } from "@/components/v2/home-cta";
 import { HomeFaq } from "@/components/v2/home-faq";
@@ -164,7 +165,7 @@ export function ServicePage({ slug }: { slug: string }) {
 
       <section id="presentation" className="bg-ivory py-24 md:py-36" aria-labelledby="intro-title">
         <div className="container-page grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
-          <div className="sv-arch sv-arch--open sv-parallax mx-auto aspect-[4/5] w-full max-w-[26rem] lg:col-span-5">
+          <ArchDoor className="sv-parallax mx-auto aspect-[4/5] w-full max-w-[26rem] lg:col-span-5">
             <PhotoImage
               slug={content.intro.photo.slug}
               alt={content.intro.photo.alt}
@@ -172,7 +173,7 @@ export function ServicePage({ slug }: { slug: string }) {
               sizes="(min-width: 1024px) 40rem, 90vw"
               objectPosition={content.intro.photo.objectPosition}
             />
-          </div>
+          </ArchDoor>
           <div className="text-center lg:col-span-7 lg:text-left">
             <p className="reveal eyebrow">{content.intro.eyebrow}</p>
             <h2 id="intro-title" className="reveal mt-5 section-title" style={index(1)}>

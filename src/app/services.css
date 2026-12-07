@@ -125,6 +125,46 @@
 }
 
 /* ============================================================
+   Arche de présentation : deux battants ivoire qui s'écartent (arch-door.tsx)
+   ============================================================ */
+
+/* Seuls les battants bougent, en `transform` : rien n'est repeint pendant l'ouverture. */
+.sv-arch[data-door] {
+  position: relative;
+}
+
+.sv-arch[data-door]::before,
+.sv-arch[data-door]::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+  width: 50.5%;
+  background: var(--ivory);
+}
+
+.sv-arch[data-door]::before {
+  left: 0;
+}
+
+.sv-arch[data-door]::after {
+  right: 0;
+}
+
+.sv-arch[data-door="open"]::before,
+.sv-arch[data-door="open"]::after {
+  transition: transform 1.6s cubic-bezier(0.65, 0, 0.25, 1) 0.1s;
+}
+
+.sv-arch[data-door="open"]::before {
+  transform: translateX(-101%);
+}
+
+.sv-arch[data-door="open"]::after {
+  transform: translateX(101%);
+}
+
+/* ============================================================
    Atouts et « autres savoir-faire »
    ============================================================ */
 
