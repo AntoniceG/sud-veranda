@@ -26,8 +26,8 @@ export function HomeRealisations() {
             Quelle pièce allez-vous <em>créer ?</em>
           </h2>
           <p className="mx-auto mt-6 max-w-lg text-[1.02rem] leading-[1.8] text-olive/80">
-            Salon, table de famille, cuisine ouverte ou salon d&apos;été : chaque véranda commence
-            par l&apos;usage que vous en ferez.
+            Salon, cuisine ouverte ou salon d&apos;été : chaque véranda commence par l&apos;usage
+            que vous en ferez.
           </p>
         </div>
       </div>
