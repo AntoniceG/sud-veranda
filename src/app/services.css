@@ -198,7 +198,7 @@
 }
 
 /* ============================================================
-   Extensions bois : de la terrasse à la pièce au défilement (build-sequence.tsx)
+   Une vue qui évolue au défilement : extension bois, pergola (scroll-sequence.tsx)
    ============================================================ */
 
 .sv-build__sticky {
@@ -219,7 +219,7 @@
 
 @media (min-width: 768px) {
   .sv-build__steps {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
     gap: 1.5rem;
   }
 }
@@ -316,7 +316,7 @@
 @media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
   @supports (animation-timeline: view()) {
     .sv-build__track {
-      height: 300svh;
+      height: calc(var(--steps) * 80svh + 60svh);
       view-timeline: --build block;
     }
 
@@ -336,9 +336,9 @@
       display: block;
       overflow: hidden;
       justify-self: center;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: var(--ratio);
       /* La plus grande image qui tient avec le titre et le texte, sans déborder de l'écran. */
-      width: min(100%, calc((100svh - 26rem) * 4 / 3));
+      width: min(100%, calc((100svh - 26rem) * var(--ratio)));
       border-radius: 0.375rem;
       box-shadow: 0 40px 60px -40px color-mix(in oklab, var(--olive) 60%, transparent);
     }
@@ -355,16 +355,11 @@
       inset: 0;
     }
 
-    .sv-build__layer:nth-child(2) {
+    /* Les bornes `--from` et `--to` de chaque volet et de chaque texte sont calculées par le composant. */
+    .sv-build__layer + .sv-build__layer {
       animation: build-wipe linear both;
       animation-timeline: --build;
-      animation-range: contain 14% contain 44%;
-    }
-
-    .sv-build__layer:nth-child(3) {
-      animation: build-wipe linear both;
-      animation-timeline: --build;
-      animation-range: contain 56% contain 86%;
+      animation-range: contain var(--from) contain var(--to);
     }
 
     /* Filet doré au bord du volet. */
@@ -378,11 +373,7 @@
       opacity: 0;
       animation: build-edge linear both;
       animation-timeline: --build;
-      animation-range: contain 14% contain 44%;
-    }
-
-    .sv-build__edge:last-child {
-      animation-range: contain 56% contain 86%;
+      animation-range: contain var(--from) contain var(--to);
     }
 
     /* Un seul texte à la fois, au même endroit. */
@@ -399,26 +390,21 @@
       grid-area: 1 / 1;
       animation: build-mid linear both;
       animation-timeline: --build;
+      animation-range: contain var(--from) contain var(--to);
     }
 
-    .sv-build__step:nth-child(1) {
+    .sv-build__step:first-child {
       animation-name: build-first;
-      animation-range: contain 0% contain 30%;
     }
 
-    .sv-build__step:nth-child(2) {
-      animation-range: contain 30% contain 70%;
-    }
-
-    .sv-build__step:nth-child(3) {
+    .sv-build__step:last-child {
       animation-name: build-last;
-      animation-range: contain 70% contain 100%;
     }
   }
 }
 
 /* ============================================================
-   Une même vue en plusieurs états : saisons, lames (photo-states.tsx)
+   Une même vue en plusieurs états : les saisons (photo-states.tsx)
    ============================================================ */
 
 .sv-states {

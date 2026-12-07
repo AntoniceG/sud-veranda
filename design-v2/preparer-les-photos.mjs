@@ -38,6 +38,9 @@ const WIDTHS = {
   "bois-terrasse": [480, 960, 1280, 1672],
   "bois-charpente": [480, 960, 1280, 1672],
   "bois-fini": [480, 960, 1280, 1672],
+  "bois-isolation": [480, 960, 1280, 1672],
+  "bois-baies": [480, 960, 1280, 1672],
+  "pergola-screens": [480, 960, 1280, 1672],
   carport: [480, 960, 1280, 1672],
 };
 
@@ -46,6 +49,8 @@ const GRADE = {
   "bois-terrasse": { saturation: 0.82, brightness: 0.95 },
   "bois-charpente": { saturation: 0.82, brightness: 0.95 },
   "bois-fini": { saturation: 0.86, brightness: 0.95 },
+  "bois-isolation": { saturation: 0.84, brightness: 0.95 },
+  "bois-baies": { saturation: 0.86, brightness: 0.95 },
 };
 
 // La carte contient du texte et des contours fins : on la compresse beaucoup moins que les photos.

@@ -7,7 +7,7 @@ import { project, FRANCE_PATH } from "./france";
 import { METHODE } from "./methode";
 import { REALISATIONS, ROOMS } from "./realisations";
 import { SAVOIR_FAIRE } from "./savoir-faire";
-import { BUILD_STEPS, PERGOLA_SCENE, SCENE_WIDTHS, SEASONS_SCENE } from "./scenes";
+import { BUILD_SEQUENCE, PERGOLA_SEQUENCE, SCENE_WIDTHS, SEASONS_SCENE } from "./scenes";
 
 describe("contenus", () => {
   it("n'a pas de doublon de photo de réalisation et chacune a un texte alternatif", () => {
@@ -88,8 +88,8 @@ describe("pages de savoir-faire", () => {
   it("a fabriqué chaque image des mises en scène dans toutes ses largeurs", () => {
     const slugs = [
       ...SEASONS_SCENE.states,
-      ...PERGOLA_SCENE.states,
-      ...BUILD_STEPS,
+      ...PERGOLA_SEQUENCE.steps,
+      ...BUILD_SEQUENCE.steps,
       { slug: "carport" },
     ].map((state) => state.slug);
     for (const slug of slugs) {

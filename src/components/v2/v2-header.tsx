@@ -16,7 +16,14 @@ const { brand, contact, nav } = siteConfig;
  * Un fil terracotta court le long de son bord inférieur et avance avec la lecture de la
  * page (vide en haut, plein en bas).
  */
-export function V2Header({ overlay = false }: { overlay?: boolean }) {
+export function V2Header({
+  overlay = false,
+  quoteHref = nav.quoteHref,
+}: {
+  overlay?: boolean;
+  /** Lien « Étude gratuite » (pages qui présélectionnent le projet). */
+  quoteHref?: string;
+}) {
   const phoneDisplay = realValue(contact.phone.display);
   const phoneE164 = realValue(contact.phone.e164);
   const phone = phoneDisplay && phoneE164 ? { display: phoneDisplay, e164: phoneE164 } : null;
@@ -56,17 +63,14 @@ export function V2Header({ overlay = false }: { overlay?: boolean }) {
               <span className="sv-header__phone-number">{phone.display}</span>
             </a>
           ) : null}
-          <Link
-            href={nav.quoteHref}
-            className={cn(buttonVariants({ variant: "primary", size: "sm" }))}
-          >
+          <Link href={quoteHref} className={cn(buttonVariants({ variant: "primary", size: "sm" }))}>
             {nav.quoteLabel}
           </Link>
         </div>
 
         <MobileMenu
           links={nav.links}
-          quote={{ label: nav.quoteLabel, href: nav.quoteHref }}
+          quote={{ label: nav.quoteLabel, href: quoteHref }}
           phone={phone}
         />
       </div>

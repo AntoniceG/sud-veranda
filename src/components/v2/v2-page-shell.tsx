@@ -15,7 +15,7 @@ interface PageShellProps {
   overlayHeader?: boolean;
   /** Masque la barre d'actions fixe du mobile (pages où elle serait redondante). */
   hideMobileBar?: boolean;
-  /** Lien « Étude gratuite » de la barre mobile (pages qui présélectionnent le projet). */
+  /** Lien « Étude gratuite » de l'en-tête, du menu et de la barre mobile (pages qui présélectionnent le projet). */
   quoteHref?: string;
 }
 
@@ -37,7 +37,7 @@ export function V2PageShell({
       >
         Aller au contenu
       </a>
-      <V2Header overlay={overlayHeader} />
+      <V2Header overlay={overlayHeader} quoteHref={quoteHref} />
       <main id="contenu">{children}</main>
       <V2Footer />
       {hideMobileBar ? null : (

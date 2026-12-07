@@ -8,7 +8,7 @@ import { SCENE_WIDTHS, type Scene } from "@/lib/v2/scenes";
 const DURATION = 4500;
 
 /**
- * Une même vue dans plusieurs états (saisons, position des lames) : les photos, cadrées à l'identique,
+ * Une même vue dans plusieurs états (les quatre saisons) : les photos, cadrées à l'identique,
  * se fondent lentement l'une dans l'autre. La nouvelle apparaît par-dessus la précédente, qui reste
  * pleine : aucune baisse de lumière au milieu du fondu. Les états défilent seuls tant que le visiteur
  * n'a rien choisi (jamais avec « réduire les animations »).

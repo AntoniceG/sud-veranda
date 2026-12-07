@@ -101,66 +101,92 @@ export const SEASONS_SCENE: Scene = {
   ],
 };
 
-export const PERGOLA_SCENE: Scene = {
-  id: "lames",
-  eyebrow: "Lames orientables",
-  title: { debut: "Un geste,", fin: "et la terrasse change." },
-  objectPosition: "50% 50%",
-  states: [
+/** Une vue qui évolue au défilement (scroll-sequence.tsx). */
+export interface Sequence {
+  id: string;
+  eyebrow: string;
+  title: { debut: string; fin: string };
+  /** Point de l'image conservé quand le cadre la recadre (mobile). */
+  objectPosition: string;
+  /** Format du cadre sur mobile (largeur / hauteur) ; il est en 16:9 dès la tablette. */
+  ratio: number;
+  steps: readonly { slug: string; alt: string; title: string; text: string }[];
+}
+
+/** « Extensions bois » : de la terrasse à la pièce. */
+export const BUILD_SEQUENCE: Sequence = {
+  id: "build",
+  eyebrow: "De la terrasse à la pièce",
+  title: { debut: "Regardez votre pièce", fin: "prendre forme." },
+  // La future véranda est à droite du centre.
+  objectPosition: "66% 50%",
+  ratio: 4 / 3,
+  steps: [
     {
-      label: "Lames ouvertes",
-      slug: "pergola-graphite",
-      alt: "Pergola graphite aux lames ouvertes, le soleil dessine des rayures sur la terrasse",
-      texts: [
-        {
-          title: "La lumière entre",
-          text: "Les lames inclinées laissent passer le soleil et circuler l'air.",
-        },
-      ],
+      slug: "bois-terrasse-v2",
+      alt: "Façade en pierre aux volets vert pâle et terrasse avant les travaux",
+      title: "Votre terrasse",
+      text: "On part de la maison telle qu'elle est : façade, sol, exposition.",
     },
     {
-      label: "Lames fermées",
-      slug: "pergola-fermee",
-      alt: "La même pergola lames fermées : le salon d'extérieur est à l'ombre",
-      texts: [
-        {
-          title: "L'ombre, partout",
-          text: "Aux heures les plus chaudes, le salon d'été reste à l'abri du soleil.",
-        },
-      ],
+      slug: "bois-charpente",
+      alt: "Ossature en bois montée contre la façade en pierre",
+      title: "La charpente",
+      text: "Le bois dessine le volume. C'est le plafond que vous verrez chaque jour.",
     },
     {
-      label: "Sous l'averse",
-      slug: "pergola-averse",
-      alt: "La même pergola sous une averse du soir, salon au sec et lumières allumées",
-      texts: [
-        {
-          title: "La soirée continue",
-          text: "Lames fermées, elle protège d'une pluie courante : on reste dehors.",
-        },
-      ],
+      slug: "bois-isolation",
+      alt: "Toiture isolée et chéneau en aluminium posés sur la charpente en bois, avant les baies",
+      title: "Isolation et chéneau",
+      text: "La toiture est isolée et le chéneau en aluminium vient ceinturer la structure.",
+    },
+    {
+      slug: "bois-baies",
+      alt: "Véranda vitrée par des baies coulissantes en aluminium, intérieur encore vide",
+      title: "Les baies vitrées",
+      text: "Les baies en aluminium ferment la pièce sans la couper du jardin.",
+    },
+    {
+      slug: "bois-fini",
+      alt: "Véranda terminée aux poteaux en bois, salon éclairé et baies ouvertes",
+      title: "La touche finale",
+      text: "Mobilier, luminaires, tapis : votre pièce de plus est prête à vivre.",
     },
   ],
 };
 
-/** « Extensions bois » : de la terrasse à la pièce, au fil du défilement. */
-export const BUILD_STEPS = [
-  {
-    slug: "bois-terrasse-v2",
-    alt: "Façade en pierre aux volets vert pâle et terrasse avant les travaux",
-    title: "Votre terrasse",
-    text: "On part de la maison telle qu'elle est : façade, sol, exposition.",
-  },
-  {
-    slug: "bois-charpente",
-    alt: "Ossature en bois montée contre la façade en pierre",
-    title: "La charpente",
-    text: "Le bois dessine le volume. C'est le plafond que vous verrez chaque jour.",
-  },
-  {
-    slug: "bois-fini",
-    alt: "Véranda terminée aux poteaux en bois, salon éclairé et baies ouvertes",
-    title: "Votre pièce de plus",
-    text: "Baies et chéneau en aluminium posés sur le bois : il ne reste qu'à s'installer.",
-  },
-] as const;
+/** « Pergolas et carports » : la même pergola, du plein soleil à l'averse. Cadrages identiques. */
+export const PERGOLA_SEQUENCE: Sequence = {
+  id: "lames",
+  eyebrow: "Lames et screens",
+  title: { debut: "Un geste,", fin: "et la terrasse change." },
+  objectPosition: "50% 50%",
+  // Presque tout le cliché : les poteaux sont près des bords.
+  ratio: 3 / 2,
+  steps: [
+    {
+      slug: "pergola-graphite",
+      alt: "Pergola graphite aux lames ouvertes, le soleil dessine des rayures sur la terrasse",
+      title: "Lames ouvertes",
+      text: "Les lames inclinées laissent passer le soleil et circuler l'air.",
+    },
+    {
+      slug: "pergola-fermee",
+      alt: "La même pergola lames fermées : le salon d'extérieur est à l'ombre",
+      title: "Lames fermées",
+      text: "Aux heures les plus chaudes, le salon d'été reste à l'abri du soleil.",
+    },
+    {
+      slug: "pergola-averse",
+      alt: "La même pergola sous une averse du soir, salon au sec et lumières allumées",
+      title: "Sous l'averse",
+      text: "Lames fermées, elle protège d'une pluie courante : la soirée continue dehors.",
+    },
+    {
+      slug: "pergola-screens",
+      alt: "La même pergola avec ses deux stores screen descendus sur les côtés",
+      title: "Screens latéraux",
+      text: "Les toiles descendent sur les côtés : à l'abri du soleil rasant, du vent et des regards.",
+    },
+  ],
+};

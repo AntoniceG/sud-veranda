@@ -4,14 +4,15 @@ import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { JsonLd } from "@/components/json-ld";
 import { buttonVariants } from "@/components/ui/button";
-import { BuildSequence } from "@/components/v2/build-sequence";
 import { CarportScene } from "@/components/v2/carport-scene";
 import { HomeCta } from "@/components/v2/home-cta";
 import { HomeFaq } from "@/components/v2/home-faq";
 import { HomeMethode } from "@/components/v2/home-methode";
+import { InlineCta } from "@/components/v2/inline-cta";
 import { PhotoImage } from "@/components/v2/photo-image";
 import { PhotoStates } from "@/components/v2/photo-states";
 import { RoomGallery } from "@/components/v2/room-gallery";
+import { ScrollSequence } from "@/components/v2/scroll-sequence";
 import { V2PageShell } from "@/components/v2/v2-page-shell";
 import { siteConfig } from "@/config/site.config";
 import { realValue } from "@/config/site.schema";
@@ -20,16 +21,17 @@ import { cn } from "@/lib/utils";
 import { showPlaceholders } from "@/lib/v2/placeholders";
 import { REALISATIONS } from "@/lib/v2/realisations";
 import { savoirFaireBySlug } from "@/lib/v2/savoir-faire";
-import { PERGOLA_SCENE, SEASONS_SCENE } from "@/lib/v2/scenes";
+import { BUILD_SEQUENCE, PERGOLA_SEQUENCE, SEASONS_SCENE } from "@/lib/v2/scenes";
 
 const { services, nav, contact } = siteConfig;
 
 /** La mise en scène photo propre à chaque page, et ce qui vient éventuellement après les atouts. */
-const SIGNATURES: Record<string, { signature: ReactNode; after?: ReactNode }> = {
-  "extensions-bois": { signature: <BuildSequence /> },
+const SIGNATURES: Record<string, { signature: ReactNode; flush?: boolean; after?: ReactNode }> = {
+  "extensions-bois": { signature: <ScrollSequence sequence={BUILD_SEQUENCE} />, flush: true },
   "verandas-aluminium": { signature: <PhotoStates scene={SEASONS_SCENE} /> },
   "pergolas-carports": {
-    signature: <PhotoStates scene={PERGOLA_SCENE} />,
+    signature: <ScrollSequence sequence={PERGOLA_SEQUENCE} />,
+    flush: true,
     after: <CarportScene />,
   },
 };
@@ -60,13 +62,14 @@ const index = (value: number) => ({ "--i": value }) as CSSProperties;
 
 /**
  * Page d'un savoir-faire : grande photo en mouvement, présentation en arche qui s'ouvre, animation
- * propre au savoir-faire, atouts, galerie, étapes, questions, autres savoir-faire et appel final.
+ * propre au savoir-faire, atouts, galerie, étapes, questions, appel final et autres savoir-faire. Deux appels discrets (InlineCta)
+ * suivent l'animation et les étapes.
  * Les textes sont dans src/lib/v2/savoir-faire.ts, la photo d'ouverture dans site.config.ts.
  */
 export function ServicePage({ slug }: { slug: string }) {
   const service = serviceBySlug(slug);
   const content = savoirFaireBySlug(slug);
-  const { signature, after } = SIGNATURES[slug]!;
+  const { signature, flush, after } = SIGNATURES[slug]!;
   const phoneDisplay = realValue(contact.phone.display);
   const phoneE164 = realValue(contact.phone.e164);
   const quoteHref = `${nav.quoteHref}?projet=${service.slug}`;
@@ -189,6 +192,12 @@ export function ServicePage({ slug }: { slug: string }) {
       </section>
 
       {signature}
+      <InlineCta
+        text="Et chez vous ?"
+        href={quoteHref}
+        // Une séquence au défilement n'a pas de marge basse : le bouton ne peut pas y remonter.
+        className={cn("bg-stone", flush ? "pt-10" : "-mt-10 md:-mt-14")}
+      />
 
       <section className="bg-ivory py-24 md:py-32" aria-labelledby="atouts-title">
         <div className="container-page">
@@ -238,6 +247,12 @@ export function ServicePage({ slug }: { slug: string }) {
       ) : null}
 
       <HomeMethode steps={content.methode} />
+      <InlineCta
+        text="La première étape est gratuite."
+        href={quoteHref}
+        withPhone
+        className="-mt-10 bg-ivory md:-mt-14"
+      />
 
       <HomeFaq
         items={content.faq.items}
@@ -250,7 +265,19 @@ export function ServicePage({ slug }: { slug: string }) {
         intro="Les réponses aux questions à se poser avant de lancer le projet."
       />
 
-      <section className="bg-ivory pt-24 md:pt-32" aria-labelledby="autres-title">
+      <HomeCta
+        href={quoteHref}
+        title={
+          <>
+            {content.cta.debut} <em>{content.cta.fin}</em>
+          </>
+        }
+      />
+
+      <section
+        className="border-t border-line bg-ivory py-20 md:py-24"
+        aria-labelledby="autres-title"
+      >
         <div className="container-page">
           <h2
             id="autres-title"
@@ -284,15 +311,6 @@ export function ServicePage({ slug }: { slug: string }) {
           </ul>
         </div>
       </section>
-
-      <HomeCta
-        href={quoteHref}
-        title={
-          <>
-            {content.cta.debut} <em>{content.cta.fin}</em>
-          </>
-        }
-      />
     </V2PageShell>
   );
 }
