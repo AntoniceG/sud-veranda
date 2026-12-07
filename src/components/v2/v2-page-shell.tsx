@@ -11,10 +11,12 @@ import { cn } from "@/lib/utils";
 
 interface PageShellProps {
   children: ReactNode;
-  /** En-tête transparent sur un hero plein écran (accueil). */
+  /** En-tête transparent sur un hero plein écran (accueil et savoir-faire). */
   overlayHeader?: boolean;
   /** Masque la barre d'actions fixe du mobile (pages où elle serait redondante). */
   hideMobileBar?: boolean;
+  /** Lien « Étude gratuite » de la barre mobile (pages qui présélectionnent le projet). */
+  quoteHref?: string;
 }
 
 /** Coque commune : lien d'évitement, en-tête, contenu, pied de page, barre d'actions mobile. */
@@ -22,6 +24,7 @@ export function V2PageShell({
   children,
   overlayHeader = false,
   hideMobileBar = false,
+  quoteHref = siteConfig.nav.quoteHref,
 }: PageShellProps) {
   const phoneE164 = realValue(siteConfig.contact.phone.e164);
   const { nav } = siteConfig;
@@ -49,10 +52,7 @@ export function V2PageShell({
           ) : (
             <span />
           )}
-          <Link
-            href={nav.quoteHref}
-            className={cn(buttonVariants({ variant: "primary", size: "md" }))}
-          >
+          <Link href={quoteHref} className={cn(buttonVariants({ variant: "primary", size: "md" }))}>
             {nav.quoteLabel}
           </Link>
         </MobileBar>

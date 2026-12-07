@@ -27,6 +27,25 @@ const WIDTHS = {
   "departement-var": [640, 960, 1280],
   "departement-bouches-du-rhone": [640, 960, 1280],
   "badge-50-ans": [320, 640, 1140],
+  // Grandes images des pages de savoir-faire (fondus et volets) : jusqu'à la taille de l'original.
+  "veranda-collines": [480, 960, 1280, 1672],
+  "collines-printemps": [480, 960, 1280, 1672],
+  "collines-automne": [480, 960, 1280, 1672],
+  "collines-hiver": [480, 960, 1280, 1672],
+  "pergola-graphite": [480, 960, 1280, 1672],
+  "pergola-fermee": [480, 960, 1280, 1672],
+  "pergola-averse": [480, 960, 1280, 1672],
+  "bois-terrasse": [480, 960, 1280, 1672],
+  "bois-charpente": [480, 960, 1280, 1672],
+  "bois-fini": [480, 960, 1280, 1672],
+  carport: [480, 960, 1280, 1672],
+};
+
+// Retouche de couleur : les images bois sont plus vives et plus claires que le reste du site.
+const GRADE = {
+  "bois-terrasse": { saturation: 0.82, brightness: 0.95 },
+  "bois-charpente": { saturation: 0.82, brightness: 0.95 },
+  "bois-fini": { saturation: 0.86, brightness: 0.95 },
 };
 
 // La carte contient du texte et des contours fins : on la compresse beaucoup moins que les photos.
@@ -87,6 +106,7 @@ const REVISIONS = {
   "departement-var": 5,
   "departement-bouches-du-rhone": 4,
   "engagements-ligne": 2,
+  "bois-terrasse": 2,
 };
 const served = (output) => (REVISIONS[output] ? `${output}-v${REVISIONS[output]}` : output);
 
@@ -1647,7 +1667,7 @@ for (const file of files) {
   const name = path.parse(file).name;
   const source = sharp(path.join(SOURCE, file));
   const { width = 0 } = await source.metadata();
-  let original = source;
+  let original = GRADE[name] ? source.clone().modulate(GRADE[name]) : source;
   if (SOLID_DRAWINGS.has(name)) {
     const keyed = await keySolidDrawing(source);
     const base = OUTLINE_GAP.has(name) ? fillOutlineGap(keyed) : keyed;

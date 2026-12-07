@@ -14,12 +14,17 @@ Le build de production (`SITE_ENV=production`) échoue tant qu'une valeur `todo(
 - [ ] Zone d'intervention : Bouches-du-Rhône, Var, Vaucluse et les 18 villes des cartes (`area`,
       `src/lib/v2/departements.ts`) ; une page par ville à créer, puis lui donner un `href`
 - [ ] Les trois savoir-faire (extensions bois, pièces de vie et demi-saison en alu, pergolas et
-      carports) : textes des cartes à valider (`services`) et contenu des trois pages, aujourd'hui
-      provisoires et non indexées (`src/components/v2/service-page.tsx`)
+      carports) : textes des cartes (`services`) et des trois pages (`src/lib/v2/savoir-faire.ts`,
+      `src/lib/v2/scenes.ts`, `carport-scene.tsx`) à valider, dont les options citées
+      (éclairage, stores, motorisation des pergolas) et la garantie sur les pergolas et carports. Les
+      pages restent non indexées tant que ce n'est pas fait : retirer ensuite `noindex` dans
+      `service-page.tsx` et les ajouter à `sitemap.ts`
 - [ ] Les deux ateliers partenaires : noms, régions, textes (`suppliers.partners`)
 
 À livrer :
 
+- [ ] Photos de vrais chantiers d'extensions bois et de carports : les mises en scène des trois pages
+      sont des images d'illustration générées (`design-v2/images-a-generer.md`)
 - [ ] Photos de réalisations réelles pour le carrousel (`src/lib/v2/realisations.ts`) : les 10 photos
       actuelles sont des photos d'ambiance (`demo: true`)
 - [ ] Photo du hero en plus haute définition (2560 px de large) si possible

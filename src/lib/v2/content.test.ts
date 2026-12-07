@@ -1,10 +1,13 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { siteConfig } from "@/config/site.config";
 import { AVIS, GOOGLE_RATING } from "./avis";
 import { FAQ } from "./faq";
 import { project, FRANCE_PATH } from "./france";
 import { METHODE } from "./methode";
 import { REALISATIONS, ROOMS } from "./realisations";
+import { SAVOIR_FAIRE } from "./savoir-faire";
+import { BUILD_STEPS, PERGOLA_SCENE, SCENE_WIDTHS, SEASONS_SCENE } from "./scenes";
 
 describe("contenus", () => {
   it("n'a pas de doublon de photo de réalisation et chacune a un texte alternatif", () => {
@@ -62,6 +65,51 @@ describe("contenus", () => {
       expect(item.answer.length).toBeGreaterThan(40);
     }
     expect(METHODE).toHaveLength(4);
+  });
+});
+
+describe("pages de savoir-faire", () => {
+  it("a un contenu pour chaque savoir-faire de la config", () => {
+    expect(SAVOIR_FAIRE.map((page) => page.slug)).toEqual(
+      siteConfig.services.map((service) => service.slug),
+    );
+  });
+
+  it("n'utilise que des photos connues et préparées", () => {
+    const known = REALISATIONS.map((item) => item.slug);
+    for (const page of SAVOIR_FAIRE) {
+      for (const slug of page.gallery.photos) expect(known).toContain(slug);
+      for (const { photo } of [page.intro, ...page.methode]) {
+        expect(existsSync(`public/img/photos/${photo.slug}-960.webp`)).toBe(true);
+      }
+    }
+  });
+
+  it("a fabriqué chaque image des mises en scène dans toutes ses largeurs", () => {
+    const slugs = [
+      ...SEASONS_SCENE.states,
+      ...PERGOLA_SCENE.states,
+      ...BUILD_STEPS,
+      { slug: "carport" },
+    ].map((state) => state.slug);
+    for (const slug of slugs) {
+      for (const width of SCENE_WIDTHS) {
+        for (const format of ["avif", "webp"]) {
+          expect(existsSync(`public/img/photos/${slug}-${width}.${format}`)).toBe(true);
+        }
+      }
+    }
+  });
+
+  it("a quatre étapes et des questions complètes, sans prix chiffré", () => {
+    for (const page of SAVOIR_FAIRE) {
+      expect(page.methode).toHaveLength(4);
+      for (const item of page.faq.items) {
+        expect(item.question.endsWith("?")).toBe(true);
+        expect(item.answer.length).toBeGreaterThan(40);
+        expect(item.answer).not.toMatch(/\d\s*€|euros/i);
+      }
+    }
   });
 });
 

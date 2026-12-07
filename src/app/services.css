@@ -1,0 +1,603 @@
+/*
+ * Pages de savoir-faire (service-page.tsx) : hero, cartes d'atouts, et les mises en scène photo de chaque
+ * page (de la terrasse à la pièce, saisons, lames de pergola, carport). Mêmes règles que site.css : CSS
+ * natif, et tout mouvement coupé avec « réduire les animations ».
+ */
+
+/* ============================================================
+   Hero : photo plein écran qui avance doucement et recule au défilement
+   ============================================================ */
+
+.sv-sf-hero {
+  position: relative;
+  display: flex;
+  min-height: 100svh;
+  align-items: flex-end;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--olive);
+}
+
+.sv-sf-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.sv-sf-hero__media picture,
+.sv-sf-hero__media img {
+  display: block;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.sv-sf-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--olive) 76%, transparent) 0%,
+      color-mix(in oklab, var(--olive) 46%, transparent) 45%,
+      transparent 78%
+    ),
+    linear-gradient(0deg, color-mix(in oklab, var(--olive) 70%, transparent) 0%, transparent 55%),
+    linear-gradient(180deg, color-mix(in oklab, var(--olive) 48%, transparent) 0%, transparent 22%);
+}
+
+@media (max-width: 767px) {
+  .sv-sf-hero__media {
+    bottom: auto;
+    height: 62svh;
+  }
+
+  .sv-sf-hero::before {
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--olive) 50%, transparent) 0,
+      transparent 18svh,
+      color-mix(in oklab, var(--olive) 45%, transparent) 36svh,
+      var(--olive) 62svh
+    );
+  }
+}
+
+.sv-sf-hero__cue {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 11;
+  display: none;
+  height: 3rem;
+  width: 3rem;
+  place-items: center;
+  border: 1px solid rgb(248 243 233 / 0.45);
+  border-radius: 50%;
+  color: var(--ivory);
+}
+
+@media (min-width: 768px) {
+  .sv-sf-hero__cue {
+    display: grid;
+  }
+}
+
+@keyframes sf-breathe {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.11);
+  }
+}
+
+@keyframes sf-recede {
+  to {
+    translate: 0 9%;
+  }
+}
+
+@keyframes sf-cue {
+  50% {
+    translate: 0 6px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sv-sf-hero__media img {
+    animation: sf-breathe 22s ease-in-out infinite alternate;
+  }
+
+  .sv-sf-hero__cue {
+    animation: sf-cue 2.2s ease-in-out infinite;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .sv-sf-hero__media {
+      animation: sf-recede linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100svh;
+    }
+  }
+}
+
+/* ============================================================
+   Atouts et « autres savoir-faire »
+   ============================================================ */
+
+.sv-atout__icon {
+  display: grid;
+  height: 3.1rem;
+  width: 3.1rem;
+  place-items: center;
+  border: 1px solid color-mix(in oklab, var(--sun) 65%, transparent);
+  border-radius: 999px 999px 0.4rem 0.4rem;
+  color: var(--terracotta);
+  transition:
+    background 0.35s,
+    color 0.35s;
+}
+
+.sv-atout:hover .sv-atout__icon {
+  background: var(--terracotta);
+  color: var(--ivory);
+}
+
+.sv-next {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 0.375rem;
+  background: var(--olive);
+  color: var(--ivory);
+}
+
+.sv-next picture,
+.sv-next img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.sv-next img {
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.sv-next__body {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 3.5rem 1.5rem 1.5rem;
+  background: linear-gradient(
+    0deg,
+    color-mix(in oklab, var(--olive) 90%, transparent),
+    transparent
+  );
+}
+
+.sv-next__arrow {
+  flex-shrink: 0;
+  color: var(--sun);
+  transition: translate 0.35s;
+}
+
+.sv-next:hover img,
+.sv-next:focus-visible img {
+  transform: scale(1.05);
+}
+
+.sv-next:hover .sv-next__arrow,
+.sv-next:focus-visible .sv-next__arrow {
+  translate: 6px 0;
+}
+
+/* ============================================================
+   Extensions bois : de la terrasse à la pièce au défilement (build-sequence.tsx)
+   ============================================================ */
+
+.sv-build__sticky {
+  display: grid;
+  gap: 2rem;
+  padding-block: 6rem;
+}
+
+.sv-build__stage {
+  display: none;
+}
+
+.sv-build__steps {
+  display: grid;
+  gap: 3rem;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .sv-build__steps {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+.sv-build__inline {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  border-radius: 0.375rem;
+}
+
+.sv-build__inline picture,
+.sv-build__inline img,
+.sv-build__layer picture,
+.sv-build__layer img {
+  display: block;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.sv-build__num {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: var(--terracotta);
+}
+
+@keyframes build-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes build-edge {
+  0% {
+    left: 0%;
+    opacity: 0;
+  }
+  8%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes build-first {
+  0%,
+  80% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes build-mid {
+  0% {
+    opacity: 0;
+    visibility: hidden;
+  }
+  20%,
+  80% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes build-last {
+  0% {
+    opacity: 0;
+    visibility: hidden;
+  }
+  20%,
+  100% {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
+  @supports (animation-timeline: view()) {
+    .sv-build__track {
+      height: 300svh;
+      view-timeline: --build block;
+    }
+
+    .sv-build__sticky {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      grid-template-columns: minmax(0, 1fr);
+      grid-auto-rows: max-content;
+      align-content: center;
+      gap: 1.25rem;
+      padding-block: 5.5rem 1rem;
+    }
+
+    .sv-build__stage {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      justify-self: center;
+      aspect-ratio: 4 / 3;
+      /* La plus grande image qui tient avec le titre et le texte, sans déborder de l'écran. */
+      width: min(100%, calc((100svh - 26rem) * 4 / 3));
+      border-radius: 0.375rem;
+      box-shadow: 0 40px 60px -40px color-mix(in oklab, var(--olive) 60%, transparent);
+    }
+
+    @media (min-width: 768px) {
+      .sv-build__stage {
+        aspect-ratio: 16 / 9;
+        width: min(100%, calc((100svh - 26rem) * 16 / 9));
+      }
+    }
+
+    .sv-build__layer {
+      position: absolute;
+      inset: 0;
+    }
+
+    .sv-build__layer:nth-child(2) {
+      animation: build-wipe linear both;
+      animation-timeline: --build;
+      animation-range: contain 14% contain 44%;
+    }
+
+    .sv-build__layer:nth-child(3) {
+      animation: build-wipe linear both;
+      animation-timeline: --build;
+      animation-range: contain 56% contain 86%;
+    }
+
+    /* Filet doré au bord du volet. */
+    .sv-build__edge {
+      position: absolute;
+      inset-block: 0;
+      width: 2px;
+      translate: -50% 0;
+      background: var(--sun);
+      box-shadow: 0 0 18px color-mix(in oklab, var(--sun) 70%, transparent);
+      opacity: 0;
+      animation: build-edge linear both;
+      animation-timeline: --build;
+      animation-range: contain 14% contain 44%;
+    }
+
+    .sv-build__edge:last-child {
+      animation-range: contain 56% contain 86%;
+    }
+
+    /* Un seul texte à la fois, au même endroit. */
+    .sv-build__steps {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 7.5rem;
+    }
+
+    .sv-build__inline {
+      display: none;
+    }
+
+    .sv-build__step {
+      grid-area: 1 / 1;
+      animation: build-mid linear both;
+      animation-timeline: --build;
+    }
+
+    .sv-build__step:nth-child(1) {
+      animation-name: build-first;
+      animation-range: contain 0% contain 30%;
+    }
+
+    .sv-build__step:nth-child(2) {
+      animation-range: contain 30% contain 70%;
+    }
+
+    .sv-build__step:nth-child(3) {
+      animation-name: build-last;
+      animation-range: contain 70% contain 100%;
+    }
+  }
+}
+
+/* ============================================================
+   Une même vue en plusieurs états : saisons, lames (photo-states.tsx)
+   ============================================================ */
+
+.sv-states {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  /* Mobile : l'image va d'un bord à l'autre de l'écran. */
+  margin-inline: -1.25rem;
+  background: var(--olive);
+}
+
+@media (min-width: 768px) {
+  .sv-states {
+    aspect-ratio: 16 / 9;
+    margin-inline: 0;
+    border-radius: 0.375rem;
+    box-shadow: 0 40px 60px -40px color-mix(in oklab, var(--olive) 60%, transparent);
+  }
+}
+
+/* Ordinateur : l'image est bornée par la hauteur de l'écran, pour que le titre, la photo et les
+   onglets (donc le défilement des états) se voient ensemble. */
+@media (min-width: 1024px) {
+  .sv-states {
+    width: min(100%, calc((100svh - 20rem) * 16 / 9));
+    min-width: 34rem;
+    margin-inline: auto;
+  }
+}
+
+.sv-states__layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.sv-states__layer picture,
+.sv-states__layer img {
+  display: block;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.sv-states__layer[data-layer="previous"] {
+  z-index: 1;
+  opacity: 1;
+}
+
+.sv-states__layer[data-layer="current"] {
+  z-index: 2;
+  opacity: 1;
+}
+
+@keyframes states-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sv-states__layer[data-layer="current"] {
+    animation: states-in 1.8s cubic-bezier(0.4, 0, 0.3, 1) both;
+  }
+}
+
+.sv-states__tabs {
+  display: grid;
+  grid-template-columns: repeat(var(--count), 1fr);
+  max-width: 44rem;
+  margin: 1.75rem auto 0;
+}
+
+.sv-states__tabs button {
+  position: relative;
+  border-top: 1px solid color-mix(in oklab, var(--olive) 20%, transparent);
+  padding: 1rem 0.25rem 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--olive) 74%, var(--ivory));
+  cursor: pointer;
+  transition: color 0.4s;
+}
+
+.sv-states__tabs button::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto 0;
+  height: 2px;
+  background: var(--terracotta);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.sv-states__tabs button[aria-pressed="true"] {
+  color: var(--terracotta);
+}
+
+.sv-states__tabs button[aria-pressed="true"]::before {
+  transform: scaleX(1);
+}
+
+@keyframes states-progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Défilement automatique : le filet se remplit pendant que l'image reste. */
+  .sv-states__tabs button[data-auto]::before {
+    animation: states-progress var(--duration) linear both;
+  }
+}
+
+.sv-states__texts {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+@media (min-width: 1024px) {
+  .sv-states__tabs {
+    margin-top: 1rem;
+  }
+
+  .sv-states__texts {
+    margin-top: 1.25rem;
+  }
+}
+
+.sv-states__columns {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .sv-states__columns[data-columns="2"] {
+    grid-template-columns: 1fr 1fr;
+    max-width: 52rem;
+    margin-inline: auto;
+  }
+
+  .sv-states__columns[data-columns="2"] > * + * {
+    border-left: 1px solid var(--line);
+  }
+}
+
+/* ============================================================
+   Carport : grande photo en parallaxe (carport-scene.tsx)
+   ============================================================ */
+
+.sv-carport {
+  overflow: hidden;
+  overflow: clip;
+  aspect-ratio: 4 / 3;
+  border-radius: 0.375rem;
+  box-shadow: 0 40px 60px -40px color-mix(in oklab, var(--olive) 60%, transparent);
+}
+
+@media (min-width: 768px) {
+  .sv-carport {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sv-carport {
+    width: min(100%, calc((100svh - 20rem) * 16 / 9));
+    min-width: 34rem;
+    margin-inline: auto;
+  }
+}
+
+.sv-carport picture,
+.sv-carport img {
+  display: block;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}

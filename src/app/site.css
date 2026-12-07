@@ -2945,39 +2945,6 @@
   }
 }
 
-/* Page d'un savoir-faire : photo plein cadre sous l'en-tête, voile olive pour le texte. */
-.sv-service-hero {
-  position: relative;
-  overflow: hidden;
-  background: var(--olive);
-  isolation: isolate;
-}
-
-.sv-service-hero__photo,
-.sv-service-hero__photo picture,
-.sv-service-hero__photo img {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  display: block;
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
-}
-
-.sv-service-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(
-    90deg,
-    color-mix(in oklab, var(--olive) 88%, transparent) 0%,
-    color-mix(in oklab, var(--olive) 62%, transparent) 55%,
-    color-mix(in oklab, var(--olive) 25%, transparent) 100%
-  );
-}
-
 /* ============================================================
    Zone d'intervention : cartes en relief des trois départements
    ============================================================ */

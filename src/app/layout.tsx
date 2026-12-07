@@ -8,6 +8,7 @@ import { brandCssVars } from "@/lib/brand";
 import { SHARE_IMAGE } from "@/lib/seo";
 import "./globals.css";
 import "./site.css";
+import "./services.css";
 
 // Polices du site : Inter pour le texte et Unbounded pour les titres, la police du logo (« Sud Veranda »
 // et sa signature). `next/font` héberge les deux : aucune requête vers Google au moment de la visite.

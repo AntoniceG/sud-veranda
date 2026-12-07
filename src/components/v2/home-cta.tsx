@@ -1,5 +1,6 @@
 import { Phone } from "lucide-react";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import { CtaArcs } from "@/components/v2/cta-arcs";
 import { siteConfig } from "@/config/site.config";
@@ -12,7 +13,17 @@ const { contact, nav, promise } = siteConfig;
  * Appel à l'action final : clair et aéré, avec de grands arcs dorés très discrets derrière le texte. Les
  * arcs se tracent quand ils arrivent à l'écran (cta-arcs.tsx).
  */
-export function HomeCta() {
+export function HomeCta({
+  href = nav.quoteHref,
+  title = (
+    <>
+      Et si votre pièce préférée <em>était encore à dessiner ?</em>
+    </>
+  ),
+}: {
+  href?: string;
+  title?: ReactNode;
+}) {
   const phoneDisplay = realValue(contact.phone.display);
   const phoneE164 = realValue(contact.phone.e164);
   const callbackDelay = realValue(promise.callbackDelay);
@@ -28,7 +39,7 @@ export function HomeCta() {
             id="cta-title"
             className="reveal mt-6 section-title text-[clamp(2.2rem,4.8vw,3.8rem)]"
           >
-            Et si votre pièce préférée <em>était encore à dessiner ?</em>
+            {title}
           </h2>
           <p
             className="reveal mx-auto mt-7 max-w-xl text-[1.05rem] leading-[1.8] text-olive/80"
@@ -42,10 +53,7 @@ export function HomeCta() {
             className="reveal mt-10 flex flex-col justify-center gap-3 sm:flex-row"
             style={{ "--i": 2 } as React.CSSProperties}
           >
-            <Link
-              href={nav.quoteHref}
-              className={cn(buttonVariants({ variant: "primary", size: "lg" }))}
-            >
+            <Link href={href} className={cn(buttonVariants({ variant: "primary", size: "lg" }))}>
               {nav.quoteLabel}
             </Link>
             {phoneDisplay && phoneE164 ? (

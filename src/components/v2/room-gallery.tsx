@@ -258,6 +258,8 @@ function Carousel({ items, onOpen, className }: CarouselProps) {
 
 interface RoomGalleryProps {
   items: readonly Realisation[];
+  /** Choix de la pièce au-dessus des photos (accueil). */
+  filter?: boolean;
 }
 
 /**
@@ -265,8 +267,11 @@ interface RoomGalleryProps {
  * rangée fixe des photos correspondantes (grand écran) ou le même carrousel continu (mobile). Un clic
  * ouvre la photo en grand (<dialog> natif : focus piégé et fermeture avec Échap) : flèches du clavier ou
  * des boutons sur grand écran, glissement du doigt sur mobile.
+ *
+ * Sans filtre (pages de savoir-faire) et avec moins de quatre photos, pas assez pour une boucle sur grand
+ * écran : elles y sont posées en rangée.
  */
-export function RoomGallery({ items }: RoomGalleryProps) {
+export function RoomGallery({ items, filter = true }: RoomGalleryProps) {
   const [room, setRoom] = useState<RoomId | "all">("all");
   const [open, setOpen] = useState<number | null>(null);
   /** Sens du dernier changement de photo : la nouvelle photo arrive de ce côté. */
@@ -318,8 +323,9 @@ export function RoomGallery({ items }: RoomGalleryProps) {
     <>
       <div
         role="group"
+        hidden={!filter}
         aria-label="Choisir une pièce"
-        className="container-page flex flex-wrap justify-center gap-3"
+        className={cn("container-page flex-wrap justify-center gap-3", filter && "flex")}
       >
         <button
           type="button"
@@ -342,7 +348,7 @@ export function RoomGallery({ items }: RoomGalleryProps) {
         ))}
       </div>
 
-      {room === "all" ? (
+      {room === "all" && (filter || items.length >= 4) ? (
         <Carousel items={items} onOpen={openAt} className="mt-12" />
       ) : (
         <div key={room} className="sv-fade-in">

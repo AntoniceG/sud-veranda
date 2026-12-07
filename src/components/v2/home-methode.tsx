@@ -1,5 +1,5 @@
 import { PhotoImage } from "@/components/v2/photo-image";
-import { METHODE } from "@/lib/v2/methode";
+import { METHODE, type MethodeStep } from "@/lib/v2/methode";
 
 /**
  * « Votre projet, de A à Z » : quatre étapes en grands chiffres. Une photo en arche reste en place et se
@@ -8,7 +8,7 @@ import { METHODE } from "@/lib/v2/methode";
  * cette fonction, avec « réduire les animations » ou sur un écran trop bas, chaque étape affiche sa
  * propre photo au-dessus de son texte.
  */
-export function HomeMethode() {
+export function HomeMethode({ steps = METHODE }: { steps?: readonly MethodeStep[] }) {
   return (
     <section
       id="methode"
@@ -27,7 +27,7 @@ export function HomeMethode() {
           {/* Photos collantes (grand écran) : une par étape, empilées, fondues au défilement. */}
           <div className="sv-journey__stage" aria-hidden>
             <div className="sv-arch sv-journey__frame">
-              {METHODE.map((step) => (
+              {steps.map((step) => (
                 <div key={step.title} className="sv-journey__photo">
                   <PhotoImage
                     slug={step.photo.slug}
@@ -42,7 +42,7 @@ export function HomeMethode() {
           </div>
 
           <ol className="sv-journey__steps">
-            {METHODE.map((step, index) => (
+            {steps.map((step, index) => (
               <li key={step.title} className="sv-journey__step">
                 <div className="sv-journey__inline sv-arch">
                   <PhotoImage
