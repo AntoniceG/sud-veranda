@@ -1,39 +1,10 @@
-import { Quote } from "lucide-react";
+import { AvisCarousel } from "@/components/v2/avis-carousel";
 import { SectionOrnament } from "@/components/v2/section-ornament";
+import { Stars } from "@/components/v2/stars";
 import { AVIS, GOOGLE_RATING } from "@/lib/v2/avis";
-import { showPlaceholders } from "@/lib/v2/placeholders";
 
-const STAR_PATH = "M12 2.6l2.9 6.1 6.7.8-4.9 4.6 1.3 6.6L12 17.3 6 20.7l1.3-6.6L2.4 9.5l6.7-.8z";
-
-/** Cinq étoiles dont la dernière est remplie à la hauteur du reste (4,2 sur 5). */
-function Stars({ score }: { score: number }) {
-  return (
-    <span className="inline-flex gap-1" role="img" aria-label={`Note de ${score} sur 5`}>
-      {Array.from({ length: 5 }, (_, index) => {
-        const fill = Math.max(0, Math.min(1, score - index));
-        const id = `star-${index}`;
-        return (
-          <svg key={id} viewBox="0 0 24 24" className="size-5" aria-hidden>
-            <defs>
-              <linearGradient id={id}>
-                <stop offset={`${fill * 100}%`} stopColor="#E4B342" />
-                <stop offset={`${fill * 100}%`} stopColor="#E4B342" stopOpacity=".22" />
-              </linearGradient>
-            </defs>
-            <path d={STAR_PATH} fill={`url(#${id})`} />
-          </svg>
-        );
-      })}
-    </span>
-  );
-}
-
-/**
- * Avis : note et trois avis d'exemple. Toute la section est propre à la maquette : elle disparaît du
- * site publié dès que `demo` passe à `false`.
- */
+/** Avis : la note de la fiche Google, puis les avis de clients en carrousel. */
 export function HomeAvis() {
-  if (!showPlaceholders) return null;
   const score = GOOGLE_RATING.score.toLocaleString("fr-FR");
 
   return (
@@ -55,36 +26,12 @@ export function HomeAvis() {
             <span className="text-sm text-olive-soft">/ 5</span>
           </span>
           <Stars score={GOOGLE_RATING.score} />
-          <span className="text-sm text-olive">{GOOGLE_RATING.count} avis clients</span>
+          <span className="text-sm text-olive">{GOOGLE_RATING.count} avis Google</span>
         </div>
 
-        {/* Carrousel à défilement tactile (avec accroche) en dessous de 1024 px, trois colonnes au-delà. */}
         <div className="reveal mt-14">
-          <div className="sv-avis" role="region" aria-label="Avis clients">
-            {AVIS.map((avis) => (
-              <figure
-                key={avis.theme}
-                className="sv-card flex flex-col p-7 md:p-9"
-                style={{ "--card-bg": "var(--ivory)" } as React.CSSProperties}
-              >
-                <Quote size={26} strokeWidth={1.3} className="text-sun" aria-hidden />
-                <blockquote className="mt-5 flex-1">
-                  <p className="font-display text-[1.3rem] leading-snug font-bold text-olive">
-                    {avis.theme}
-                  </p>
-                  <p className="mt-3 leading-[1.75] text-olive-soft">{avis.text}</p>
-                </blockquote>
-                <figcaption className="mt-7 border-t border-line pt-4 text-[0.78rem] text-olive-soft">
-                  Avis d&apos;exemple · {avis.project}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+          <AvisCarousel avis={AVIS} googleUrl={GOOGLE_RATING.url} />
         </div>
-        <p className="mt-8 text-center text-[0.8rem] text-olive-soft">
-          Note et avis d&apos;exemple : à remplacer par la vraie note et des témoignages repris avec
-          l&apos;accord de leurs auteurs.
-        </p>
       </div>
     </section>
   );

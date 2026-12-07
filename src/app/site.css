@@ -1296,17 +1296,69 @@
 
 @media (min-width: 1024px) {
   .sv-avis {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    --gutter: 0rem;
     gap: 2rem;
     margin-inline: 0;
-    padding: 0;
-    overflow: visible;
   }
 
   .sv-avis > figure {
-    flex-basis: auto;
+    flex-basis: calc((100% - 4rem) / 3);
   }
+}
+
+/* Avis : « Lire la suite », flèches du carrousel, et fenêtre qui montre un avis long en entier. */
+.sv-avis__more {
+  margin-top: 0.5rem;
+  border-bottom: 1px solid var(--sun);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--olive);
+  cursor: pointer;
+}
+
+.sv-avis__arrow {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--ivory);
+  color: var(--olive);
+  cursor: pointer;
+  transition:
+    border-color 0.3s,
+    opacity 0.3s;
+}
+
+.sv-avis__arrow:hover {
+  border-color: var(--sun);
+}
+
+.sv-avis__arrow:disabled {
+  border-color: var(--line);
+  opacity: 0.35;
+  cursor: default;
+}
+
+.sv-avis-dialog {
+  margin: auto;
+  width: min(36rem, calc(100% - 2rem));
+  max-height: min(42rem, calc(100% - 2rem));
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  padding: 0;
+  background: var(--ivory);
+  color: var(--olive);
+  overscroll-behavior: contain;
+}
+
+.sv-avis-dialog[open] {
+  animation: reveal-fade 0.25s ease both;
+}
+
+.sv-avis-dialog::backdrop {
+  background: color-mix(in oklab, var(--olive) 70%, transparent);
 }
 
 /* Rangée fixe quand une pièce est choisie (grand écran ; sur mobile, le même carrousel continu). */

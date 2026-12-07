@@ -25,8 +25,9 @@ Le build de production (`SITE_ENV=production`) échoue tant qu'une valeur `todo(
 - [ ] Photo du hero en plus haute définition (2560 px de large) si possible
 - [ ] Image de la carte de France en relief, si elle remplace la version vectorielle (`suppliers.mapImage`)
 - [x] Logo en vrai vectoriel (SVG) : `public/img/logo/sud-veranda/`
-- [ ] Vraie note et vrais témoignages, repris avec l'accord de leurs auteurs (ou widget Google) : la note
-      4,7 et les 3 avis de `src/lib/v2/avis.ts` sont des exemples de maquette, masqués une fois `demo: false`
+- [x] Vraie note et avis de la fiche Google (`src/lib/v2/avis.ts`, `avis-google.json`)
+- [ ] Avis : confirmer que Sud Véranda a bien repris les chantiers de Vie & Véranda, citée dans une
+      vingtaine d'avis, et que leur reprise sur le site est acceptée
 
 À brancher avant le lancement :
 

@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { GOOGLE_RATING } from "./avis";
+import { AVIS, GOOGLE_RATING } from "./avis";
 import { FAQ } from "./faq";
 import { project, FRANCE_PATH } from "./france";
 import { METHODE } from "./methode";
@@ -42,10 +42,16 @@ describe("contenus", () => {
     }
   });
 
-  it("garde la note d'exemple de la maquette réservée au mode démo", () => {
-    expect(GOOGLE_RATING.demo).toBe(true);
+  it("a des avis complets, à 4 ou 5 étoiles, et la note de la fiche Google", () => {
+    expect(AVIS.length).toBeGreaterThan(0);
+    expect(AVIS.length).toBeLessThanOrEqual(GOOGLE_RATING.count);
+    for (const avis of AVIS) {
+      expect(avis.note).toBeGreaterThanOrEqual(4);
+      expect(avis.note).toBeLessThanOrEqual(5);
+      expect(avis.auteur).not.toBe("");
+      expect(avis.texte).not.toBe("");
+    }
     expect(GOOGLE_RATING.score).toBeLessThanOrEqual(5);
-    expect(GOOGLE_RATING.count).toBeGreaterThan(0);
   });
 
   it("a des questions et des étapes complètes", () => {

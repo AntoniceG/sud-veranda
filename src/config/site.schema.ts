@@ -69,7 +69,7 @@ export type SupplierConfig = z.infer<typeof supplierSchema>;
 
 export const siteConfigSchema = z.object({
   /**
-   * Mode maquette : affiche les contenus d'exemple (réalisations illustrées, avis fictifs).
+   * Mode maquette : affiche les contenus d'exemple (réalisations illustrées).
    * À passer à `false` pour le site client : ces contenus sont alors masqués sur le site publié.
    */
   demo: z.boolean(),
