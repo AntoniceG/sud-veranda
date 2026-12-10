@@ -63,7 +63,7 @@ agrandie au-delà de 1700 px de large.
 | « Pièce par pièce » (carrousel) | 10 photos d'ambiance (`demo: true`), filtrables par pièce | Ajouter les vraies photos de chantier dans `src/lib/v2/realisations.ts`   |
 | Avis                    | Note et avis de la fiche Google, relevés le 07/12/2026 | Actualiser `src/lib/v2/avis.ts` et `avis-google.json` à la main            |
 | Carte des ateliers      | Carte en relief fournie (`carte-france.png`), fond retiré | Remplacer le fichier source, relancer `npm run assets:photos`         |
-| Coordonnées             | Téléphone et adresse de la fiche Google ; e-mail d'exemple | Confirmer, renseigner l'e-mail dans `site.config.ts`              |
+| Coordonnées             | Téléphone et adresse de la fiche Google ; vrai e-mail          | Confirmer le téléphone et l'adresse                                         |
 | Logo                    | Détouré depuis les PNG du client, arcs rotatifs    | Remplacer par du vrai vectoriel (SVG) dès qu'il existe                         |
 | Formulaire `/devis`     | **Mode démo** : validé puis journalisé             | Renseigner les variables d'environnement (voir ci-dessous)                     |
 

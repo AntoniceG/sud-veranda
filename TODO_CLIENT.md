@@ -8,7 +8,8 @@ Le build de production (`SITE_ENV=production`) échoue tant qu'une valeur `todo(
 
 À confirmer (valeurs d'exemple dans la maquette) :
 
-- [ ] E-mail de contact (`contact.email`, valeur d'exemple) ; confirmer le téléphone et l'adresse repris de la fiche Google
+- [x] E-mail de contact (`contact.email`) : contact@sud-veranda.fr
+- [ ] Confirmer le téléphone et l'adresse repris de la fiche Google
 - [x] Délai de rappel promis : « sous 48 h ouvrées » (`promise.callbackDelay`), confirmé
 - [ ] Garantie décennale : assureur et attestation (`certifications.decennale`, `legal.insurer`)
 - [ ] Zone d'intervention : Bouches-du-Rhône, Var, Vaucluse et les 18 villes des cartes (`area`,
