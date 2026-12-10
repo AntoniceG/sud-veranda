@@ -222,7 +222,7 @@ function Carousel({ items, onOpen, className }: CarouselProps) {
 
   return (
     <div className={cn("sv-carousel", className)}>
-      <div ref={ref} className="sv-marquee" role="region" aria-label="Photos de réalisations">
+      <div ref={ref} className="sv-marquee" role="region" aria-label="Photos d’inspiration">
         <div className="sv-marquee__track">
           <div className="sv-marquee__set">
             {items.map((item, index) => (

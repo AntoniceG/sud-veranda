@@ -11,7 +11,6 @@ import { REALISATIONS } from "@/lib/v2/realisations";
 export function HomeRealisations() {
   const items = REALISATIONS.filter((item) => !item.demo || showPlaceholders);
   if (items.length === 0) return null;
-  const hasAmbiance = items.some((item) => item.demo);
 
   return (
     <section
@@ -35,12 +34,6 @@ export function HomeRealisations() {
       <div className="mt-10">
         <RoomGallery items={items} />
       </div>
-
-      {hasAmbiance ? (
-        <p className="container-page mt-2 text-center text-[0.8rem] text-olive-soft">
-          Photos d’ambiance : celles de vos chantiers prendront leur place.
-        </p>
-      ) : null}
     </section>
   );
 }

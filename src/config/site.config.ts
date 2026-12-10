@@ -161,7 +161,7 @@ export const siteConfig = defineSiteConfig(
     },
     nav: {
       links: [
-        { label: "Réalisations", href: "/#realisations" },
+        { label: "Inspirations", href: "/#realisations" },
         { label: "Savoir-faire", href: "/#expertises" },
         { label: "Nos ateliers", href: "/#ateliers" },
         { label: "Votre projet", href: "/#methode" },

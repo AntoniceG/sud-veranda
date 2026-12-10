@@ -239,11 +239,6 @@ export function ServicePage({ slug }: { slug: string }) {
           <div className="mt-8">
             <RoomGallery items={photos} filter={false} />
           </div>
-          {photos.some((item) => item.demo) ? (
-            <p className="container-page mt-4 text-center text-[0.8rem] text-olive-soft">
-              Photos d’ambiance : celles de vos chantiers prendront leur place.
-            </p>
-          ) : null}
         </section>
       ) : null}
 
