@@ -26,8 +26,8 @@ export function HomeRealisations() {
             Quelle pièce allez-vous <em>créer ?</em>
           </h2>
           <p className="mx-auto mt-6 max-w-lg text-[1.02rem] leading-[1.8] text-olive/80">
-            Salon, cuisine ouverte ou salon d&apos;été : chaque véranda commence par l&apos;usage
-            que vous en ferez.
+            Salon, cuisine ouverte ou salon d’été : chaque véranda commence par l’usage que vous en
+            ferez.
           </p>
         </div>
       </div>
@@ -38,7 +38,7 @@ export function HomeRealisations() {
 
       {hasAmbiance ? (
         <p className="container-page mt-2 text-center text-[0.8rem] text-olive-soft">
-          Photos d&apos;ambiance : celles de vos chantiers prendront leur place.
+          Photos d’ambiance : celles de vos chantiers prendront leur place.
         </p>
       ) : null}
     </section>

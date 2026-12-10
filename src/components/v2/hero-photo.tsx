@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { HeroMotionGate } from "@/components/v2/hero-motion-gate";
 import { PhotoImage } from "@/components/v2/photo-image";
 import { siteConfig } from "@/config/site.config";
 
@@ -149,6 +150,7 @@ export function HeroPhoto() {
 
   return (
     <div className="sv-hero__media">
+      <HeroMotionGate />
       <div className="sv-depth sv-depth--back">
         <div className="sv-photo" style={{ "--fx": photo.focusX } as CSSProperties}>
           <PhotoImage

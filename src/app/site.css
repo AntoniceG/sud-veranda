@@ -45,9 +45,11 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.08;
-  mix-blend-mode: soft-light;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  opacity: 0.05;
+  /* Texture fabriquée par `npm run assets:grain`. Fusion normale : un `mix-blend-mode` obligerait le
+     navigateur à recomposer toute la photo à chaque image du défilement. */
+  background-image: url("/img/grain.png");
+  background-size: 160px 160px;
 }
 
 /* ============================================================
@@ -580,6 +582,52 @@
       animation-range: 0px 100svh;
     }
   }
+}
+
+/*
+ * Économie de calcul : le balancement (7 calques de photo masqués) s'efface quand le hero est hors
+ * de l'écran et pendant le défilement (hero-motion-gate.tsx). Un mouvement de moins d'un degré ne se
+ * voit pas quand la page défile ; il revient en fondu dès qu'on s'arrête.
+ * Sur mobile et tablette, où ces calques coûtent le plus cher, il est coupé : les zones nettes
+ * dupliquent la photo (invisibles à l'arrêt) et les voiles flous restent en place.
+ */
+.sv-hero__media .sv-sway {
+  transition:
+    opacity 0.35s ease,
+    visibility 0s;
+}
+
+/* Les zones nettes (calques masqués, les plus coûteux à composer) s'effacent en fondu pour laisser la
+   photo fixe, qui est identique dessous ; les voiles flous, eux, restent mais se figent. */
+.sv-hero__media[data-still] .sv-sway {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.18s ease,
+    visibility 0s linear 0.18s;
+}
+
+.sv-hero__media[data-still] .sv-front {
+  animation-play-state: paused;
+}
+
+@media (max-width: 899px) {
+  .sv-hero__media .sv-sway {
+    display: none;
+  }
+
+  .sv-hero__media .sv-front {
+    animation: none;
+  }
+}
+
+/* Appareil modeste (détecté dans hero-motion-gate.tsx) : même rendu qu'à l'arrêt, sans animation. */
+.sv-hero__media[data-lite] .sv-sway {
+  display: none;
+}
+
+.sv-hero__media[data-lite] .sv-front {
+  animation: none;
 }
 
 /* Voile fumé léger : olive à gauche et en bas pour lire le titre, un peu en haut pour l'en-tête. */
@@ -1643,36 +1691,6 @@
   height: 100%;
   width: 100%;
   object-fit: cover;
-}
-
-/*
- * « Notre métier » : la photo s'ouvre comme une porte vitrée à deux battants, du milieu vers
- * les bords, pendant que l'arche arrive à l'écran (le cadre et son liseré doré sont là d'emblée).
- */
-@keyframes arch-open {
-  from {
-    clip-path: inset(0 50% 0 50%);
-  }
-  to {
-    clip-path: inset(0);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .sv-arch--open picture {
-      animation: arch-open cubic-bezier(0.3, 0.6, 0.3, 1) both;
-      animation-timeline: view();
-      animation-range: entry 35% cover 45%;
-    }
-
-    /* Mobile et tablette : l'ouverture attend que l'arche soit un peu plus avancée dans l'écran. */
-    @media (max-width: 1023px) {
-      .sv-arch--open picture {
-        animation-range: entry 50% cover 53%;
-      }
-    }
-  }
 }
 
 /*
@@ -3069,7 +3087,7 @@
 }
 
 /*
- * Tablette et grand écran : le nom seul, comme sur le dessin d'origine (même caractère à empattements,
+ * Tablette et grand écran : le nom seul, comme sur le dessin d'origine (en Inter,
  * terracotta, sur un léger voile clair), mais à la même taille sur les trois cartes : 3 % de la largeur de
  * la carte, entre 0,72 et 1,1 rem.
  */
@@ -3079,7 +3097,7 @@
     border-radius: 0;
     background: none;
     box-shadow: none;
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--font-sans);
     font-size: clamp(0.72rem, 3cqw, 1.1rem);
     font-weight: 700;
     line-height: 1.1;
@@ -3476,6 +3494,13 @@
 
   .sv-deps__label[data-hot] {
     color: var(--terracotta);
+  }
+
+  /* Le surlignage est posé sur le texte en ligne et non sur l'étiquette : sur un nom coupé en deux
+     lignes (« Saint-Raphaël »), le dégradé de l'étiquette entière ne tombait que sur la 2e ligne. */
+  .sv-deps__label[data-hot] .sv-deps__label-text {
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
     background: linear-gradient(
       transparent 58%,
       color-mix(in oklab, var(--sun) 70%, transparent) 58% 90%,

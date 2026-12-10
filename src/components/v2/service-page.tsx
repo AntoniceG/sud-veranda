@@ -241,7 +241,7 @@ export function ServicePage({ slug }: { slug: string }) {
           </div>
           {photos.some((item) => item.demo) ? (
             <p className="container-page mt-4 text-center text-[0.8rem] text-olive-soft">
-              Photos d&apos;ambiance : celles de vos chantiers prendront leur place.
+              Photos d’ambiance : celles de vos chantiers prendront leur place.
             </p>
           ) : null}
         </section>

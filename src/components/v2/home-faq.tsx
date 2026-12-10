@@ -28,7 +28,7 @@ export function HomeFaq({
       Vous vous <em>demandez</em> peut-être…
     </>
   ),
-  intro = "Démarches, performances, aménagement : les réponses aux questions que l'on nous pose le plus avant un projet.",
+  intro = "Démarches, performances, aménagement : les réponses aux questions que l’on nous pose le plus avant un projet.",
 }: HomeFaqProps) {
   return (
     <section id="faq" className="relative bg-stone py-24 md:py-36" aria-labelledby="faq-title">

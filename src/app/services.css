@@ -186,6 +186,58 @@
   color: var(--ivory);
 }
 
+/*
+ * Mobile et tablette : pas de survol, donc la carte se surélève au défilement, comme si on la touchait.
+ * Une seule carte à la fois : celle qui passe au milieu de l'écran monte, se cadre de doré et voit son icône se remplir, puis
+ * se repose dès qu'elle s'en écarte (pic unique, fenêtre plus étroite que l'espace entre deux cartes). Seuls `transform` et les couleurs bougent.
+ */
+@keyframes atout-lift {
+  0%,
+  100% {
+    transform: none;
+    border-color: var(--line);
+    box-shadow: 0 0 0 0 transparent;
+  }
+  50% {
+    transform: translateY(-6px);
+    border-color: color-mix(in oklab, var(--sun) 70%, transparent);
+    box-shadow: 0 26px 44px -34px color-mix(in oklab, var(--olive) 45%, transparent);
+  }
+}
+
+@keyframes atout-icon {
+  0%,
+  100% {
+    background: transparent;
+    color: var(--terracotta);
+  }
+  50% {
+    background: var(--terracotta);
+    color: var(--ivory);
+  }
+}
+
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* La carte et son icône suivent la même timeline : celle de l'élément de liste (`--atout`). */
+    .sv-atout {
+      view-timeline: --atout block;
+    }
+
+    .sv-atout .sv-card {
+      animation: atout-lift ease-in-out both;
+      animation-timeline: --atout;
+      animation-range: cover 30% cover 70%;
+    }
+
+    .sv-atout .sv-atout__icon {
+      animation: atout-icon ease-in-out both;
+      animation-timeline: --atout;
+      animation-range: cover 30% cover 70%;
+    }
+  }
+}
+
 .sv-next {
   position: relative;
   display: block;
@@ -298,9 +350,10 @@
   }
 }
 
+/* Le filet voyage en `translate` (largeur de la scène en `cqw`), pas en `left` : rien n'est recalculé. */
 @keyframes build-edge {
   0% {
-    left: 0%;
+    translate: -1px 0;
     opacity: 0;
   }
   8%,
@@ -308,7 +361,7 @@
     opacity: 1;
   }
   100% {
-    left: 100%;
+    translate: calc(100cqw - 1px) 0;
     opacity: 0;
   }
 }
@@ -375,6 +428,7 @@
       position: relative;
       display: block;
       overflow: hidden;
+      container-type: inline-size;
       justify-self: center;
       aspect-ratio: var(--ratio);
       /* La plus grande image qui tient avec le titre et le texte, sans déborder de l'écran. */
@@ -406,8 +460,8 @@
     .sv-build__edge {
       position: absolute;
       inset-block: 0;
+      left: 0;
       width: 2px;
-      translate: -50% 0;
       background: var(--sun);
       box-shadow: 0 0 18px color-mix(in oklab, var(--sun) 70%, transparent);
       opacity: 0;

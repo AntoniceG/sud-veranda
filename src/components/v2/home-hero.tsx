@@ -45,7 +45,7 @@ export function HomeHero() {
               style={{ "--delay": "0.3s" } as CSSProperties}
             >
               <span className="block">La liberté</span>
-              <span className="block text-sun">par l&apos;extension.</span>
+              <span className="block text-sun">par l’extension.</span>
             </h1>
           </div>
 
@@ -54,7 +54,7 @@ export function HomeHero() {
             style={{ "--delay": "0.5s" } as CSSProperties}
           >
             Vérandas et extensions de maison sur mesure, fabriquées en France. Un seul
-            interlocuteur, de l&apos;étude à la pose.
+            interlocuteur, de l’étude à la pose.
           </p>
 
           <div

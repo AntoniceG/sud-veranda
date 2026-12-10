@@ -80,6 +80,12 @@ sur le site réellement publié (jamais de photos d'ambiance présentées comme 
 4. Après la réponse au visiteur : e-mail de confirmation au prospect, notification à l'équipe
    (Resend, logo joint en ligne), webhook n8n signé HMAC (`docs/N8N_WEBHOOK.md`).
 
+Au plus 5 demandes par adresse IP et par heure (seule une empreinte de l'IP est gardée, un jour).
+
+Chaque matin, Vercel Cron appelle `/api/cron/maintenance` (`vercel.json`, protégé par
+`CRON_SECRET`) : renvoi des notifications en échec, puis suppression des demandes restées sans
+changement depuis 3 ans.
+
 Sans les variables Supabase, Turnstile et Resend, et hors `SITE_ENV=production`, le formulaire
 fonctionne en **mode démo** (la demande est validée puis seulement journalisée). En production, une
 variable manquante est une erreur explicite, jamais un lead perdu en silence.
@@ -89,7 +95,7 @@ variable manquante est une erreur explicite, jamais un lead perdu en silence.
 `NEXT_PUBLIC_SITE_URL`, `SITE_ENV`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`,
 `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`,
 `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `LEADS_NOTIFICATION_EMAIL`, `N8N_WEBHOOK_URL`,
-`N8N_WEBHOOK_SECRET` (les deux dernières sont facultatives). Voir `.env.example`.
+`N8N_WEBHOOK_SECRET` (ces deux-là sont facultatives), `CRON_SECRET`. Voir `.env.example`.
 
 ## Garde-fous
 

@@ -10,13 +10,13 @@ export default function NotFound() {
         <div className="container-page text-center">
           <p className="eyebrow">Erreur 404</p>
           <h1 className="mt-5 section-title text-[clamp(2.4rem,6vw,4.6rem)]">
-            Cette page <em>s&apos;est égarée.</em>
+            Cette page <em>s’est égarée.</em>
           </h1>
           <p className="mx-auto mt-6 max-w-md text-lg text-olive/85">
-            Elle n&apos;existe plus ou n&apos;a jamais existé. Revenons vers la lumière.
+            Elle n’existe plus ou n’a jamais existé. Revenons vers la lumière.
           </p>
           <Link href="/" className={cn(buttonVariants({ size: "lg" }), "mt-9")}>
-            Retour à l&apos;accueil
+            Retour à l’accueil
           </Link>
         </div>
       </section>

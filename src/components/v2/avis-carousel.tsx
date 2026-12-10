@@ -191,7 +191,7 @@ export function AvisCarousel({
               {cut.has(index) ? (
                 <button type="button" className="sv-avis__more" onClick={() => read(item)}>
                   Lire la suite
-                  <span className="sr-only"> de l&apos;avis de {item.auteur}</span>
+                  <span className="sr-only"> de l’avis de {item.auteur}</span>
                 </button>
               ) : null}
             </blockquote>
@@ -241,7 +241,7 @@ export function AvisCarousel({
         <div className="p-7 md:p-9">
           <button type="button" className="sv-avis__arrow ml-auto" onClick={close}>
             <X size={18} aria-hidden />
-            <span className="sr-only">Fermer l&apos;avis</span>
+            <span className="sr-only">Fermer l’avis</span>
           </button>
           {open ? (
             <figure>

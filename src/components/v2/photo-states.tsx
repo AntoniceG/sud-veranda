@@ -120,9 +120,7 @@ export function PhotoStates({ scene }: { scene: Scene }) {
           </div>
         </div>
 
-        <p className="mt-8 text-center text-[0.8rem] text-olive-soft">
-          Images d&apos;illustration.
-        </p>
+        <p className="mt-8 text-center text-[0.8rem] text-olive-soft">Images d’illustration.</p>
       </div>
     </section>
   );

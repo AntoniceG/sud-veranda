@@ -20,6 +20,9 @@ const OUTPUT = path.resolve("src/lib/v2/communes.ts");
 const IMAGE = { width: 1536, height: 1024 };
 const API = "https://geo.api.gouv.fr/departements";
 
+/** Le site écrit l’apostrophe courbe, l’API officielle l’apostrophe droite. */
+const apostrophe = (name) => name.replaceAll("'", "’");
+
 /** Villes pointées sur la carte de chaque département : { code: [{ name, x, y }] }. */
 async function mapCities() {
   const source = await readFile(DEPARTEMENTS, "utf8");
@@ -69,7 +72,7 @@ for (const [code, points] of Object.entries(cities)) {
   const position = (commune) => (commune.mairie ?? commune.centre).coordinates;
 
   const anchors = points.map((point) => {
-    const commune = list.find((entry) => entry.nom === point.name);
+    const commune = list.find((entry) => apostrophe(entry.nom) === point.name);
     if (!commune) throw new Error(`${point.name} introuvable dans le ${code}`);
     const [lon, lat] = position(commune);
     return { ...point, row: [lon, lat, 1] };
@@ -99,7 +102,7 @@ for (const [code, points] of Object.entries(cities)) {
   for (const commune of list) {
     const [x, y] = project(position(commune));
     communes.push({
-      name: commune.nom,
+      name: apostrophe(commune.nom),
       dep: code,
       postalCodes: [...commune.codesPostaux].sort(),
       x: Math.round(Math.min(IMAGE.width, Math.max(0, x))),

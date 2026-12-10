@@ -121,7 +121,7 @@ ${phoneLine}`,
   ].join("\n");
 
   return {
-    subject: `${brand.name} — votre demande d'étude (${data.ref})`,
+    subject: `${brand.name} — votre demande d’étude (${data.ref})`,
     html,
     text,
     inlineImages: inlineLogo(),
@@ -135,14 +135,14 @@ export function renderNotificationEmail(brand: EmailBrand, data: LeadEmailData):
     ["Nom", data.fullName],
     ["Téléphone", data.phoneDisplay],
     ["E-mail", data.email],
-    ["Créneau d'appel", data.callSlot],
+    ["Créneau d’appel", data.callSlot],
     ["Projet", data.projectLabel],
     ["Code postal", data.postalCode],
     ["Type de bien", data.propertyType],
     ["Situation", data.occupancy],
     ["Délai", data.timeline],
     ["Description", data.description],
-    ["Page d'arrivée", data.landingPath],
+    ["Page d’arrivée", data.landingPath],
     ["Provenance", data.referrer],
     ...Object.entries(data.utm).map(([key, value]): [string, string] => [key, value]),
   ];

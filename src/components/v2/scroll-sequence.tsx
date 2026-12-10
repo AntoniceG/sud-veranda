@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { PhotoImage } from "@/components/v2/photo-image";
 import { SectionOrnament } from "@/components/v2/section-ornament";
+import { SequenceWarmup } from "@/components/v2/sequence-warmup";
 import { SCENE_WIDTHS, type Sequence } from "@/lib/v2/scenes";
 
 /** Part de la course du défilement (en %) sur laquelle se répartissent les volets. */
@@ -31,6 +32,7 @@ export function ScrollSequence({ sequence }: { sequence: Sequence }) {
       style={{ "--steps": steps.length, "--ratio": ratio } as CSSProperties}
     >
       <SectionOrnament />
+      <SequenceWarmup />
       <div className="sv-build__track">
         <div className="sv-build__sticky container-page">
           <div className="text-center">
@@ -82,7 +84,7 @@ export function ScrollSequence({ sequence }: { sequence: Sequence }) {
             ))}
           </ol>
 
-          <p className="text-center text-[0.8rem] text-olive-soft">Images d&apos;illustration.</p>
+          <p className="text-center text-[0.8rem] text-olive-soft">Images d’illustration.</p>
         </div>
       </div>
     </section>

@@ -2,7 +2,7 @@
 export const ROOMS = [
   { id: "salon", label: "Salon" },
   { id: "repas", label: "Cuisine et salle à manger" },
-  { id: "ete", label: "Salon d'été" },
+  { id: "ete", label: "Salon d’été" },
 ] as const;
 
 export type RoomId = (typeof ROOMS)[number]["id"];
@@ -59,9 +59,9 @@ export const REALISATIONS: readonly Realisation[] = [
   {
     slug: "pergola-graphite",
     label: "Pergola bioclimatique",
-    title: "Salon d'été à l'ombre des lames",
+    title: "Salon d’été à l’ombre des lames",
     room: "ete",
-    alt: "Salon d'extérieur sous une pergola à lames orientables : canapé d'angle, fauteuils, table basse",
+    alt: "Salon d’extérieur sous une pergola à lames orientables : canapé d’angle, fauteuils, table basse",
     demo: true,
   },
   {
@@ -91,7 +91,7 @@ export const REALISATIONS: readonly Realisation[] = [
   {
     slug: "pergola-villa-blanche",
     label: "Pergola bioclimatique",
-    title: "Une table d'été pour recevoir",
+    title: "Une table d’été pour recevoir",
     room: "ete",
     alt: "Grande table dressée sous une pergola à lames, chaises vert sauge et bouquet de fleurs",
     objectPosition: "60% 50%",

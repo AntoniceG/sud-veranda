@@ -28,6 +28,8 @@ export interface InsertedLead {
 export interface SubmitDeps {
   verifyCaptcha: (token: string, ip?: string) => Promise<boolean>;
   hasRecentDuplicate: (email: string, projectType: string) => Promise<boolean>;
+  /** `false` si ce visiteur a déjà envoyé trop de demandes récemment. */
+  allowSubmission: (ip?: string) => Promise<boolean>;
   insertLead: (row: NewLeadRow) => Promise<InsertedLead>;
   /** Exécute une tâche après l'envoi de la réponse au visiteur (e-mails, webhook). */
   afterResponse: (task: () => Promise<void>) => void;
@@ -38,7 +40,7 @@ export interface SubmitDeps {
 export type SubmitResult =
   | { ok: true }
   | { ok: false; error: "invalid"; fieldErrors: Record<string, string> }
-  | { ok: false; error: "captcha" | "server" };
+  | { ok: false; error: "captcha" | "limit" | "server" };
 
 interface SubmitContext {
   ip?: string;
@@ -68,7 +70,7 @@ export function toRow(submission: LeadSubmission, now: Date): NewLeadRow {
 
 /**
  * Traite l'envoi du devis : validation, anti-robot (champ piège + Turnstile), anti-doublon,
- * enregistrement, puis e-mails et webhook après la réponse. Le lead est enregistré avant tout
+ * limite par visiteur, enregistrement, puis e-mails et webhook après la réponse. Le lead est enregistré avant tout
  * envoi : un échec d'e-mail ou de n8n n'en fait jamais perdre un.
  */
 export async function submitLead(
@@ -93,6 +95,8 @@ export async function submitLead(
   if (await deps.hasRecentDuplicate(submission.email, submission.projectType)) {
     return { ok: true };
   }
+
+  if (!(await deps.allowSubmission(context.ip))) return { ok: false, error: "limit" };
 
   const inserted = await deps.insertLead(toRow(submission, (deps.now ?? (() => new Date()))()));
   deps.afterResponse(() => deps.deliver(inserted, submission));

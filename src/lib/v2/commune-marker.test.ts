@@ -22,6 +22,6 @@ describe("nom de la commune trouvée sur la carte", () => {
 
   it("ne sort pas de l'écran au bord droit de la carte du Var", () => {
     expect(sideOf("Sainte-Maxime")).not.toBe("right");
-    expect(sideOf("Les Adrets-de-l'Estérel")).not.toBe("right");
+    expect(sideOf("Les Adrets-de-l’Estérel")).not.toBe("right");
   });
 });

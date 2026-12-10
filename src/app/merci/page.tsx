@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = pageMetadata({
   title: "Demande reçue",
   description:
-    "Merci : votre demande d'étude est bien arrivée, nous vous rappelons très vite pour en parler.",
+    "Merci : votre demande d’étude est bien arrivée, nous vous rappelons très vite pour en parler.",
   path: "/merci",
   noindex: true,
 });
@@ -40,7 +40,7 @@ export default function ThanksPage() {
               href="/"
               className={cn(buttonVariants({ variant: "secondary", size: "lg" }), "mt-9")}
             >
-              Retour à l&apos;accueil
+              Retour à l’accueil
             </Link>
           </div>
         </div>

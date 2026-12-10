@@ -56,9 +56,9 @@ export function HomeAteliers() {
             Fabriquée en France, <em>choisie pour votre maison.</em>
           </h2>
           <p className="mx-auto mt-6 max-w-lg text-[1.02rem] leading-[1.8] text-olive/80">
-            Sud Véranda s&apos;associe à deux fabricants français, l&apos;un en Normandie,
-            l&apos;autre en Haute-Savoie. Selon l&apos;architecture de votre maison, nous retenons
-            l&apos;atelier le plus adapté ; vous gardez un seul interlocuteur.
+            Sud Véranda s’associe à deux fabricants français, l’un en Normandie, l’autre en
+            Haute-Savoie. Selon l’architecture de votre maison, nous retenons l’atelier le plus
+            adapté ; vous gardez un seul interlocuteur.
           </p>
         </div>
 

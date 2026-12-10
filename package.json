@@ -16,6 +16,7 @@
     "assets:logo": "node design-v2/preparer-le-logo.mjs",
     "assets:photos": "node design-v2/preparer-les-photos.mjs",
     "assets:profondeur": "node design-v2/preparer-profondeur.mjs",
+    "assets:grain": "node scripts/preparer-le-grain.mjs",
     "assets:communes": "node scripts/preparer-les-communes.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

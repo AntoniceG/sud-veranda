@@ -30,12 +30,12 @@ export const TIMELINE_LABELS: Record<Timeline, string> = {
   "1-3-mois": "Dans 1 à 3 mois",
   "3-6-mois": "Dans 3 à 6 mois",
   "plus-tard": "Dans plus de 6 mois",
-  information: "Je me renseigne pour l'instant",
+  information: "Je me renseigne pour l’instant",
 };
 
 export const CALL_SLOT_LABELS: Record<CallSlot, string> = {
   matin: "Le matin",
-  "apres-midi": "L'après-midi",
+  "apres-midi": "L’après-midi",
   soir: "En fin de journée",
   "peu-importe": "Peu importe",
 };

@@ -30,7 +30,7 @@ export const METHODE: readonly MethodeStep[] = [
   },
   {
     title: "On fabrique à vos cotes",
-    text: "Votre véranda est fabriquée sur mesure dans l'atelier français le mieux adapté à votre maison. Pendant ce temps, vous gardez le même interlocuteur.",
+    text: "Votre véranda est fabriquée sur mesure dans l’atelier français le mieux adapté à votre maison. Pendant ce temps, vous gardez le même interlocuteur.",
     photo: {
       slug: "villa-veranda-vitree",
       alt: "Salon clair avec canapés et fauteuils derrière de grandes parois vitrées",

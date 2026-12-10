@@ -40,12 +40,12 @@ export const DEPARTEMENTS: readonly Departement[] = [
     code: "84",
     name: "Vaucluse",
     slug: "departement-vaucluse-v4",
-    alt: "Carte en relief du Vaucluse avec Orange, Carpentras, Avignon, L'Isle-sur-la-Sorgue, Cavaillon et Pertuis, et un brin de lavande",
+    alt: "Carte en relief du Vaucluse avec Orange, Carpentras, Avignon, L’Isle-sur-la-Sorgue, Cavaillon et Pertuis, et un brin de lavande",
     cities: [
       { name: "Avignon", x: 311, y: 530, dy: -0.25 },
       { name: "Orange", x: 370, y: 295 },
       { name: "Carpentras", x: 564, y: 420 },
-      { name: "L'Isle-sur-la-Sorgue", x: 572, y: 590 },
+      { name: "L’Isle-sur-la-Sorgue", x: 572, y: 590 },
       { name: "Cavaillon", x: 476, y: 690 },
       { name: "Pertuis", x: 843, y: 884 },
     ],
@@ -54,7 +54,7 @@ export const DEPARTEMENTS: readonly Departement[] = [
     code: "13",
     name: "Bouches-du-Rhône",
     slug: "departement-bouches-du-rhone-v4",
-    alt: "Carte en relief des Bouches-du-Rhône avec Arles, Istres, Martigues, Aix-en-Provence, Marseille et Aubagne, l'étang de Berre et un rameau d'olivier",
+    alt: "Carte en relief des Bouches-du-Rhône avec Arles, Istres, Martigues, Aix-en-Provence, Marseille et Aubagne, l’étang de Berre et un rameau d’olivier",
     cities: [
       { name: "Marseille", x: 851, y: 829 },
       { name: "Aix-en-Provence", x: 931, y: 463 },

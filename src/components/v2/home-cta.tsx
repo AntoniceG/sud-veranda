@@ -47,7 +47,7 @@ export function HomeCta({
           >
             Parlez-nous de votre maison et de vos envies.{" "}
             {callbackDelay ? `Nous vous rappelons ${callbackDelay} ` : "Nous vous rappelons "}
-            pour fixer l&apos;étude à domicile, gratuite et sans engagement.
+            pour fixer l’étude à domicile, gratuite et sans engagement.
           </p>
           <div
             className="reveal mt-10 flex flex-col justify-center gap-3 sm:flex-row"

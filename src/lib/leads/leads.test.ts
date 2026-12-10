@@ -27,6 +27,7 @@ function makeDeps(overrides: Partial<SubmitDeps> = {}): SubmitDeps {
   return {
     verifyCaptcha: vi.fn(async () => true),
     hasRecentDuplicate: vi.fn(async () => false),
+    allowSubmission: vi.fn(async () => true),
     insertLead: vi.fn(async () => ({ id: "1", refNumber: 42, createdAt: "2026-11-22T10:00:00Z" })),
     afterResponse: vi.fn((task) => void task()),
     deliver: vi.fn(async () => {}),
@@ -107,6 +108,16 @@ describe("submitLead", () => {
   it("ignore un doublon récent", async () => {
     const deps = makeDeps({ hasRecentDuplicate: vi.fn(async () => true) });
     expect(await submitLead(valid, { schemas }, deps)).toEqual({ ok: true });
+    expect(deps.insertLead).not.toHaveBeenCalled();
+  });
+
+  it("refuse au-delà de la limite d'envois, sans rien enregistrer", async () => {
+    const deps = makeDeps({ allowSubmission: vi.fn(async () => false) });
+    expect(await submitLead(valid, { ip: "203.0.113.7", schemas }, deps)).toEqual({
+      ok: false,
+      error: "limit",
+    });
+    expect(deps.allowSubmission).toHaveBeenCalledWith("203.0.113.7");
     expect(deps.insertLead).not.toHaveBeenCalled();
   });
 });

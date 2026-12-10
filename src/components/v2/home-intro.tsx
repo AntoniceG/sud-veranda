@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
+import { ArchDoor } from "@/components/v2/arch-door";
 import { PhotoImage } from "@/components/v2/photo-image";
 import { SectionOrnament } from "@/components/v2/section-ornament";
 import { siteConfig } from "@/config/site.config";
@@ -9,7 +10,7 @@ import { cn } from "@/lib/utils";
 const { nav, area } = siteConfig;
 
 const POINTS = [
-  "Étude à domicile gratuite, avec conseils d'orientation et de vitrage",
+  "Étude à domicile gratuite, avec conseils d’orientation et de vitrage",
   "Fabrication sur mesure dans des ateliers français",
   "Démarches administratives prises en charge",
   "Une équipe unique, du premier rendez-vous à la pose",
@@ -17,7 +18,7 @@ const POINTS = [
 
 /**
  * « Notre métier » : un propos éditorial, quatre engagements, une photo dans une arche. La photo
- * s'ouvre à l'arrivée dans la section, comme une porte vitrée (voir `.sv-arch--open`).
+ * s'ouvre toute seule à l'arrivée dans la section, comme sur les pages de savoir-faire (ArchDoor).
  */
 export function HomeIntro() {
   return (
@@ -31,15 +32,15 @@ export function HomeIntro() {
             className="reveal mt-5 section-title"
             style={{ "--i": 1 } as React.CSSProperties}
           >
-            Une véranda ne s&apos;achète pas, <em>elle se dessine.</em>
+            Une véranda ne s’achète pas, <em>elle se dessine.</em>
           </h2>
           <p
             className="reveal mt-8 max-w-2xl text-[1.05rem] leading-[1.8] text-olive/80"
             style={{ "--i": 2 } as React.CSSProperties}
           >
             Sud Véranda conçoit et installe vérandas et extensions de maison en {area.region}.
-            Chaque projet part de votre maison, de son orientation et de votre façon d&apos;y vivre
-            : nous étudions la lumière, la chaleur et les lignes de la bâtisse avant de tracer le
+            Chaque projet part de votre maison, de son orientation et de votre façon d’y vivre :
+            nous étudions la lumière, la chaleur et les lignes de la bâtisse avant de tracer le
             premier plan.
           </p>
 
@@ -66,15 +67,15 @@ export function HomeIntro() {
         </div>
 
         <div className="reveal-fade lg:col-span-5">
-          <div className="sv-arch sv-arch--open sv-parallax mx-auto aspect-[4/5] max-w-md bg-ivory">
+          <ArchDoor className="sv-parallax mx-auto aspect-[4/5] w-full max-w-md bg-ivory">
             <PhotoImage
               slug="veranda-lumiere"
-              alt="Angle vitré d'une véranda bronze sur façade en pierre, séjour baigné de lumière"
+              alt="Angle vitré d’une véranda bronze sur façade en pierre, séjour baigné de lumière"
               widths={[480, 960]}
               sizes="(min-width: 1024px) 28rem, 90vw"
               objectPosition="40% 50%"
             />
-          </div>
+          </ArchDoor>
         </div>
       </div>
     </section>

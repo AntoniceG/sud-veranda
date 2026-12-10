@@ -1,4 +1,5 @@
 import "server-only";
+import { createHmac } from "node:crypto";
 import { after } from "next/server";
 import { env } from "@/config/env";
 import { getServerEnv, isLeadBackendConfigured } from "@/config/server-env";
@@ -27,7 +28,11 @@ import type { InsertedLead, SubmitDeps } from "./submit";
 
 const DUPLICATE_WINDOW_MS = 10 * 60 * 1000;
 
-function buildEmailBrand(): EmailBrand {
+/** Au plus 5 demandes enregistrées par adresse IP et par heure. */
+const RATE_LIMIT_MAX = 5;
+const RATE_LIMIT_WINDOW_SECONDS = 60 * 60;
+
+export function buildEmailBrand(): EmailBrand {
   const { brand, promise, contact } = siteConfig;
   const hasPhone = !isTodo(contact.phone.display) && !isTodo(contact.phone.e164);
   return {
@@ -37,7 +42,25 @@ function buildEmailBrand(): EmailBrand {
   };
 }
 
-function buildEmailData(ref: string, submission: LeadSubmission): LeadEmailData {
+/** Les champs d'une demande repris dans les e-mails (envoi initial et renvoi). */
+export type LeadContent = Pick<
+  LeadSubmission,
+  | "projectType"
+  | "postalCode"
+  | "propertyType"
+  | "occupancy"
+  | "timeline"
+  | "description"
+  | "fullName"
+  | "phone"
+  | "email"
+  | "callSlot"
+  | "utm"
+  | "landingPath"
+  | "referrer"
+>;
+
+export function buildEmailData(ref: string, submission: LeadContent): LeadEmailData {
   return {
     ref,
     fullName: submission.fullName,
@@ -175,6 +198,24 @@ function createLiveDeps(): SubmitDeps {
       return (data?.length ?? 0) > 0;
     },
 
+    allowSubmission: async (ip) => {
+      if (!ip) return true;
+      const ipHash = createHmac("sha256", serverEnv.SUPABASE_SERVICE_ROLE_KEY)
+        .update(ip)
+        .digest("hex");
+      const { data, error } = await supabase.rpc("register_submission_attempt", {
+        p_ip_hash: ipHash,
+        p_max: RATE_LIMIT_MAX,
+        p_window_seconds: RATE_LIMIT_WINDOW_SECONDS,
+      });
+      // En cas de panne du compteur, on accepte : mieux vaut un envoi de trop qu'un lead perdu.
+      if (error) {
+        console.error(`[leads] limite d'envois indisponible : ${error.message}`);
+        return true;
+      }
+      return data !== false;
+    },
+
     insertLead: async (row) => {
       const { data, error } = await supabase
         .from("leads")
@@ -199,6 +240,7 @@ function createDemoDeps(): SubmitDeps {
   return {
     verifyCaptcha: async () => true,
     hasRecentDuplicate: async () => false,
+    allowSubmission: async () => true,
     insertLead: async (row) => {
       console.info(
         `[leads] MODE DÉMO : demande « ${row.project_type} » (${row.postal_code}) reçue.`,

@@ -26,7 +26,7 @@ export interface Scene {
 
 export const SEASONS_SCENE: Scene = {
   id: "saisons",
-  eyebrow: "Au fil de l'année",
+  eyebrow: "Au fil de l’année",
   title: { debut: "La même pièce,", fin: "quatre saisons." },
   objectPosition: "38% 50%",
   states: [
@@ -37,8 +37,8 @@ export const SEASONS_SCENE: Scene = {
       texts: [
         {
           heading: "Pièce de vie",
-          title: "Les baies s'ouvrent",
-          text: "Le salon et la terrasse ne font plus qu'une seule pièce.",
+          title: "Les baies s’ouvrent",
+          text: "Le salon et la terrasse ne font plus qu’une seule pièce.",
         },
         {
           heading: "Demi-saison",
@@ -54,8 +54,8 @@ export const SEASONS_SCENE: Scene = {
       texts: [
         {
           heading: "Pièce de vie",
-          title: "À l'ombre, au frais",
-          text: "Stores baissés le jour, ouvrants pour évacuer l'air chaud le soir.",
+          title: "À l’ombre, au frais",
+          text: "Stores baissés le jour, ouvrants pour évacuer l’air chaud le soir.",
         },
         {
           heading: "Demi-saison",
@@ -67,7 +67,7 @@ export const SEASONS_SCENE: Scene = {
     {
       label: "Automne",
       slug: "collines-automne",
-      alt: "Véranda dans la lumière dorée d'une fin de journée d'automne",
+      alt: "Véranda dans la lumière dorée d’une fin de journée d’automne",
       texts: [
         {
           heading: "Pièce de vie",
@@ -76,15 +76,15 @@ export const SEASONS_SCENE: Scene = {
         },
         {
           heading: "Demi-saison",
-          title: "Elle prolonge l'été",
-          text: "Quelques semaines de plus à table, à l'abri du vent et des averses.",
+          title: "Elle prolonge l’été",
+          text: "Quelques semaines de plus à table, à l’abri du vent et des averses.",
         },
       ],
     },
     {
       label: "Hiver",
       slug: "collines-hiver",
-      alt: "Véranda éclairée de l'intérieur un soir d'hiver, baies fermées",
+      alt: "Véranda éclairée de l’intérieur un soir d’hiver, baies fermées",
       texts: [
         {
           heading: "Pièce de vie",
@@ -126,13 +126,13 @@ export const BUILD_SEQUENCE: Sequence = {
       slug: "bois-terrasse-v2",
       alt: "Façade en pierre aux volets vert pâle et terrasse avant les travaux",
       title: "Votre terrasse",
-      text: "On part de la maison telle qu'elle est : façade, sol, exposition.",
+      text: "On part de la maison telle qu’elle est : façade, sol, exposition.",
     },
     {
       slug: "bois-charpente",
       alt: "Ossature en bois montée contre la façade en pierre",
       title: "La charpente",
-      text: "Le bois dessine le volume. C'est le plafond que vous verrez chaque jour.",
+      text: "Le bois dessine le volume. C’est le plafond que vous verrez chaque jour.",
     },
     {
       slug: "bois-isolation",
@@ -168,25 +168,25 @@ export const PERGOLA_SEQUENCE: Sequence = {
       slug: "pergola-graphite",
       alt: "Pergola graphite aux lames ouvertes, le soleil dessine des rayures sur la terrasse",
       title: "Lames ouvertes",
-      text: "Les lames inclinées laissent passer le soleil et circuler l'air.",
+      text: "Les lames inclinées laissent passer le soleil et circuler l’air.",
     },
     {
       slug: "pergola-fermee",
-      alt: "La même pergola lames fermées : le salon d'extérieur est à l'ombre",
+      alt: "La même pergola lames fermées : le salon d’extérieur est à l’ombre",
       title: "Lames fermées",
-      text: "Aux heures les plus chaudes, le salon d'été reste à l'abri du soleil.",
+      text: "Aux heures les plus chaudes, le salon d’été reste à l’abri du soleil.",
     },
     {
       slug: "pergola-averse",
       alt: "La même pergola sous une averse du soir, salon au sec et lumières allumées",
-      title: "Sous l'averse",
-      text: "Lames fermées, elle protège d'une pluie courante : la soirée continue dehors.",
+      title: "Sous l’averse",
+      text: "Lames fermées, elle protège d’une pluie courante : la soirée continue dehors.",
     },
     {
       slug: "pergola-screens",
       alt: "La même pergola avec ses deux stores screen descendus sur les côtés",
       title: "Screens latéraux",
-      text: "Les toiles descendent sur les côtés : à l'abri du soleil rasant, du vent et des regards.",
+      text: "Les toiles descendent sur les côtés : à l’abri du soleil rasant, du vent et des regards.",
     },
   ],
 };

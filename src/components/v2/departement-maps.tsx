@@ -254,7 +254,7 @@ export function DepartementMaps() {
           ) : missing ? (
             <>
               Nous ne trouvons pas « {missing} » dans le Vaucluse, les Bouches-du-Rhône ou le Var :
-              vérifiez l&apos;orthographe, ou essayez le code postal.
+              vérifiez l’orthographe, ou essayez le code postal.
             </>
           ) : null}
         </p>
@@ -317,7 +317,8 @@ export function DepartementMaps() {
                     aria-hidden
                     {...hover(key(city.name))}
                   >
-                    {city.name}
+                    {/* Surligneur sur un <span> en ligne : il suit chaque ligne d'un nom coupé en deux. */}
+                    <span className="sv-deps__label-text">{city.name}</span>
                   </span>
                 ))}
                 {hotCity ? (

@@ -56,7 +56,7 @@ export const siteConfig = defineSiteConfig(
         "Avignon",
         "Orange",
         "Carpentras",
-        "L'Isle-sur-la-Sorgue",
+        "L’Isle-sur-la-Sorgue",
         "Cavaillon",
         "Pertuis",
       ],
@@ -79,7 +79,7 @@ export const siteConfig = defineSiteConfig(
       // Photo d'une extension vitrée sur bastide provençale (design-v2/photos-source/hero.png).
       photo: {
         slug: "hero",
-        alt: "Extension vitrée d'une bastide provençale, entre oliviers, cyprès et lavande, éclairée par le soleil",
+        alt: "Extension vitrée d’une bastide provençale, entre oliviers, cyprès et lavande, éclairée par le soleil",
         width: 1672,
         height: 941,
         focusX: 0.62,
@@ -93,7 +93,7 @@ export const siteConfig = defineSiteConfig(
         kicker: "Vérandas bois",
         intro:
           "Une véranda en bois qui prolonge la maison : la chaleur du matériau, une vraie pièce isolée, raccordée à la bâtisse existante.",
-        highlights: ["Véranda bois", "Pièce isolée", "Raccord à l'existant", "Sur mesure"],
+        highlights: ["Véranda bois", "Pièce isolée", "Raccord à l’existant", "Sur mesure"],
         photo: {
           slug: "veranda-lumiere",
           alt: "Véranda au plafond de bois ouverte sur le jardin, salon clair sous les poutres",
@@ -105,7 +105,7 @@ export const siteConfig = defineSiteConfig(
         title: "Pièces de vie et demi-saison",
         kicker: "Vérandas aluminium",
         intro:
-          "Une pièce à vivre toute l'année, ou un espace de demi-saison pour profiter du jardin dès le printemps : des profilés fins et de grandes baies.",
+          "Une pièce à vivre toute l’année, ou un espace de demi-saison pour profiter du jardin dès le printemps : des profilés fins et de grandes baies.",
         highlights: ["Aluminium", "Pièce de vie", "Demi-saison", "Toit vitré ou isolé"],
         photo: {
           slug: "veranda-collines",
@@ -118,11 +118,11 @@ export const siteConfig = defineSiteConfig(
         title: "Pergolas et carports",
         kicker: "Pergolas bioclimatiques",
         intro:
-          "Des lames orientables qui règlent l'ombre et la ventilation de la terrasse, et des carports pour abriter la voiture, sur mesure.",
+          "Des lames orientables qui règlent l’ombre et la ventilation de la terrasse, et des carports pour abriter la voiture, sur mesure.",
         highlights: ["Pergola bioclimatique", "Lames orientables", "Carport", "Aluminium"],
         photo: {
           slug: "pergola-graphite",
-          alt: "Pergola bioclimatique graphite à lames orientables au-dessus d'un salon de jardin",
+          alt: "Pergola bioclimatique graphite à lames orientables au-dessus d’un salon de jardin",
           objectPosition: "50% 50%",
         },
       },

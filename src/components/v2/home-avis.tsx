@@ -11,7 +11,7 @@ export function HomeAvis() {
         <div className="reveal mx-auto max-w-3xl text-center">
           <p className="eyebrow eyebrow-centered">Ils nous ont fait confiance</p>
           <h2 id="avis-title" className="mt-5 section-title">
-            La lumière, <em>c&apos;est ce qu&apos;ils racontent.</em>
+            La lumière, <em>c’est ce qu’ils racontent.</em>
           </h2>
         </div>
 

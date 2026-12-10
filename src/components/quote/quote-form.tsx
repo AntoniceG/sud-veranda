@@ -70,6 +70,8 @@ const STEPS = [
 
 const ERROR_MESSAGES = {
   captcha: "La vérification anti-robot a échoué. Rechargez la page puis réessayez.",
+  limit:
+    "Plusieurs demandes ont déjà été envoyées depuis votre connexion. Réessayez dans une heure.",
   server: "Un problème est survenu de notre côté. Réessayez dans un instant ou appelez-nous.",
 } as const;
 
@@ -350,9 +352,9 @@ export function QuoteForm({
                   className="mt-1 size-5 shrink-0 accent-[var(--terracotta)]"
                 />
                 <span>
-                  J&apos;accepte que {consentNotice.controller} utilise ces informations pour me
-                  rappeler et établir un devis. Elles sont conservées {consentNotice.retention} et
-                  ne sont jamais revendues.
+                  J’accepte que {consentNotice.controller} utilise ces informations pour me rappeler
+                  et établir un devis. Elles sont conservées {consentNotice.retention} et ne sont
+                  jamais revendues.
                   {consentNotice.contactEmail
                     ? ` Pour les consulter ou les supprimer : ${consentNotice.contactEmail}.`
                     : ""}

@@ -5,11 +5,11 @@ import { SCENE_WIDTHS } from "@/lib/v2/scenes";
 const POINTS = [
   {
     title: "Contre le soleil",
-    text: "La voiture reste à l'ombre : volant et sièges moins brûlants au retour.",
+    text: "La voiture reste à l’ombre : volant et sièges moins brûlants au retour.",
   },
   {
     title: "Contre les intempéries",
-    text: "La pluie, les feuilles et la résine s'arrêtent sur le toit.",
+    text: "La pluie, les feuilles et la résine s’arrêtent sur le toit.",
   },
   {
     title: "Assorti à la maison",
@@ -28,14 +28,14 @@ export function CarportScene() {
         <div className="reveal mx-auto max-w-3xl text-center">
           <p className="eyebrow eyebrow-centered">Le carport</p>
           <h2 id="carport-title" className="mt-5 section-title">
-            Et pour la voiture, <em>une place à l&apos;ombre.</em>
+            Et pour la voiture, <em>une place à l’ombre.</em>
           </h2>
         </div>
 
         <div className="sv-carport sv-parallax mt-12 lg:mt-8">
           <PhotoImage
             slug="carport"
-            alt="Carport graphite à toit plat adossé à une maison blanche, berline à l'abri"
+            alt="Carport graphite à toit plat adossé à une maison blanche, berline à l’abri"
             widths={SCENE_WIDTHS}
             sizes="(min-width: 1280px) 76rem, 120vw"
             objectPosition="55% 50%"
@@ -54,7 +54,7 @@ export function CarportScene() {
             </li>
           ))}
         </ul>
-        <p className="mt-8 text-center text-[0.8rem] text-olive-soft">Image d&apos;illustration.</p>
+        <p className="mt-8 text-center text-[0.8rem] text-olive-soft">Image d’illustration.</p>
       </div>
     </section>
   );

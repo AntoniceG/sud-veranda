@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 /** Dimensions du badge détouré (design-v2/photos-source/badge-50-ans.png). */
 const BADGE_SIZE = { width: 1140, height: 524 } as const;
 const WIDTHS = [320, 640, 1140] as const;
-const ALT = "50 ans d'expérience, fabrication 100 % française";
+const ALT = "50 ans d’expérience, fabrication 100 % française";
 
 /**
  * Badge de confiance « 50 ans d'expérience · Fabrication 100 % française » : le visuel fourni par le

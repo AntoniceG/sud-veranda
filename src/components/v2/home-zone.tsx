@@ -9,7 +9,7 @@ export function HomeZone() {
     <section className="bg-ivory py-24 md:py-36" aria-labelledby="zone-title">
       <div className="container-page">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="reveal eyebrow eyebrow-centered">Zone d&apos;intervention</p>
+          <p className="reveal eyebrow eyebrow-centered">Zone d’intervention</p>
           <h2
             id="zone-title"
             className="reveal mt-5 section-title"

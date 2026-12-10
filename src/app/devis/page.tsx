@@ -11,7 +11,7 @@ const { brand, contact, promise } = siteConfig;
 
 export const metadata: Metadata = pageMetadata({
   title: "Étude gratuite",
-  description: `Décrivez votre projet de véranda ou d'extension en ${siteConfig.area.region} : ${brand.name} vous rappelle pour une étude gratuite, puis vous remet un devis détaillé.`,
+  description: `Décrivez votre projet de véranda ou d’extension en ${siteConfig.area.region} : ${brand.name} vous rappelle pour une étude gratuite, puis vous remet un devis détaillé.`,
   path: "/devis",
 });
 
@@ -63,7 +63,7 @@ export default function QuotePage() {
             <ol className="mt-6 space-y-6">
               {nextSteps.map((item, index) => (
                 <li key={item.title} className="flex gap-4">
-                  <span aria-hidden className="w-10 shrink-0 font-display text-3xl text-terracotta">
+                  <span aria-hidden className="w-12 shrink-0 font-display text-3xl text-terracotta">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <div>

@@ -122,18 +122,21 @@ export default function LegalPage() {
             sont conservées 3 ans maximum après notre dernier échange et ne sont jamais revendues.
           </p>
           <p>
-            Vous disposez d&apos;un droit d&apos;accès, de rectification, d&apos;effacement et
-            d&apos;opposition en nous écrivant à <Value>{contact.email}</Value>. Vous pouvez aussi
-            saisir la CNIL (cnil.fr).
+            Pour limiter les envois abusifs, une empreinte chiffrée de votre adresse IP est
+            conservée 48 heures au plus.
+          </p>
+          <p>
+            Vous disposez d’un droit d’accès, de rectification, d’effacement et d’opposition en nous
+            écrivant à <Value>{contact.email}</Value>. Vous pouvez aussi saisir la CNIL (cnil.fr).
           </p>
         </Section>
 
         <Section title="Cookies">
           <p>
-            Ce site n&apos;utilise aucun cookie publicitaire ni outil de mesure d&apos;audience. Il
-            mémorise seulement, dans la session de votre navigateur, la provenance de votre visite
-            et vos premières réponses au devis, pour vous éviter de les ressaisir ; ces informations
-            disparaissent à la fermeture de l&apos;onglet.
+            Ce site n’utilise aucun cookie publicitaire ni outil de mesure d’audience. Il mémorise
+            seulement, dans la session de votre navigateur, la provenance de votre visite et vos
+            premières réponses au devis, pour vous éviter de les ressaisir ; ces informations
+            disparaissent à la fermeture de l’onglet.
           </p>
         </Section>
 
