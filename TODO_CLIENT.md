@@ -23,7 +23,8 @@ Le build de production (`SITE_ENV=production`) échoue tant qu'une valeur `todo(
       (éclairage, stores, motorisation des pergolas) et la garantie sur les pergolas et carports. Les
       pages restent non indexées tant que ce n'est pas fait : retirer ensuite `noindex` dans
       `service-page.tsx` et les ajouter à `sitemap.ts`
-- [ ] Les deux ateliers partenaires : noms, régions, textes (`suppliers.partners`)
+- [ ] Les deux ateliers partenaires : régions et textes (`suppliers.partners`). Les noms des fabricants
+      ont été retirés du site à la demande, carte comprise
 
 À livrer :
 

@@ -58,7 +58,7 @@ export function FranceMap() {
         <svg
           viewBox={`0 0 ${MAP_VIEWBOX.width} ${MAP_VIEWBOX.height}`}
           role="img"
-          aria-label={`Carte de France : ateliers ${points.map((p) => `${p.name} (${p.region})`).join(" et ")}, chantiers en ${area.region}.`}
+          aria-label={`Carte de France : ateliers en ${points.map((p) => p.region).join(" et en ")}, chantiers en ${area.region}.`}
           className="h-auto w-full overflow-visible"
         >
           <defs>
@@ -145,7 +145,7 @@ export function FranceMap() {
           >
             {points.map((point, index) => (
               <path
-                key={point.name}
+                key={point.region}
                 className="sv-map__route"
                 d={route(point, home, index === 0 ? 70 : 44)}
               />
@@ -154,7 +154,7 @@ export function FranceMap() {
 
           {/* Ateliers */}
           {points.map((point) => (
-            <g key={point.name}>
+            <g key={point.region}>
               <circle cx={point.x} cy={point.y} r="7" fill="#292D24" />
               <circle
                 cx={point.x}
@@ -173,18 +173,7 @@ export function FranceMap() {
                 fill="#292D24"
                 style={LABEL_STYLE}
               >
-                {point.name}
-              </text>
-              <text
-                x={point.x - 16}
-                y={point.y + 12}
-                textAnchor="end"
-                fontSize="11"
-                letterSpacing="2.2"
-                fill="#5B5E52"
-                style={{ ...LABEL_STYLE, fontFamily: "var(--font-sans)", strokeWidth: 4 }}
-              >
-                {point.region.toUpperCase()}
+                {point.region}
               </text>
             </g>
           ))}

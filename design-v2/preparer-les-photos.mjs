@@ -20,8 +20,9 @@ const OUT = path.join(root, "public/img/photos");
 // Le hero est servi jusqu'à pleine largeur ; les autres photos s'affichent en tuiles (480, 960) et en
 // plein écran dans la visionneuse (1280). La carte a ses propres largeurs.
 // Visuels remplacés, gardés dans les originaux pour mémoire : jamais régénérés. « badge-25-ans.png » est le
-// badge « 50 ans » du client dont le nombre a été retouché.
-const RETIRED = new Set(["badge-50-ans"]);
+// badge « 50 ans » du client dont le nombre a été retouché ; « carte-france.png » est sa carte dont les
+// noms des fabricants ont été remplacés par leur région.
+const RETIRED = new Set(["badge-50-ans", "carte-france-avec-noms"]);
 
 const WIDTHS = {
   hero: [828, 1200, 1672],
@@ -109,6 +110,7 @@ const OUTLINE_GAP = new Set(["badge-25-ans"]);
  * site et supprimer les anciens fichiers.
  */
 const REVISIONS = {
+  "carte-france": 2,
   "departement-vaucluse": 4,
   "departement-var": 5,
   "departement-bouches-du-rhone": 4,

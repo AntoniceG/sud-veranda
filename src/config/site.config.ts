@@ -135,27 +135,25 @@ export const siteConfig = defineSiteConfig(
       // Carte en relief fournie par le client (design-v2/photos-source/carte-france.png, fond
       // retiré par `npm run assets:photos`). `null` : carte vectorielle intégrée.
       mapImage: {
-        slug: "carte-france",
-        alt: "Carte de France en relief : ateliers Alu Glass en Normandie et Vérandas Leymarie en Haute-Savoie, reliés à Sud Véranda à Plan de Campagne",
+        slug: "carte-france-v2",
+        alt: "Carte de France en relief : ateliers en Normandie et en Haute-Savoie, reliés à Sud Véranda à Plan de Campagne",
         width: 1402,
         height: 1122,
       },
       partners: [
         {
-          name: "Alu Glass",
           region: "Normandie",
           lat: 49.1,
           lon: 0.35,
           description:
-            "Alu Glass fabrique vérandas et menuiseries en aluminium : des profilés fins pour de grandes surfaces vitrées et des lignes actuelles.",
+            "L’atelier de l’aluminium : des vérandas et des menuiseries fabriquées sur mesure, aux profilés fins qui laissent toute leur place aux vitrages. De grandes surfaces lumineuses, des lignes actuelles et un matériau qui demande peu d’entretien.",
         },
         {
-          name: "Vérandas Leymarie",
           region: "Haute-Savoie",
           lat: 46.0,
           lon: 6.4,
           description:
-            "Vérandas Leymarie réalise des vérandas sur mesure, en aluminium ou en bois, conçues pour tenir face aux conditions de montagne.",
+            "L’atelier du bois, et du bois seulement. Une matière noble et résistante : le bois porte la toiture sans faiblir et traverse les années. Chaud au regard comme au toucher, il isole naturellement, et son veinage fait de chaque charpente un ouvrage unique.",
         },
       ],
     },

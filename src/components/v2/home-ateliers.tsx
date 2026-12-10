@@ -23,12 +23,9 @@ function AtelierBadge({
       data-side={side}
       style={{ "--i": index } as React.CSSProperties}
     >
-      <p className="flex items-center gap-2.5 text-[0.68rem] font-semibold tracking-[0.22em] text-terracotta uppercase">
-        <FrFlag className="h-[0.8rem] w-[1.2rem] rounded-[2px]" />
-        {partner.region}
-      </p>
+      <FrFlag className="h-[0.8rem] w-[1.2rem] rounded-[2px]" />
       <h3 className="font-display text-[1.55rem] leading-tight font-bold text-olive">
-        {partner.name}
+        {partner.region}
       </h3>
       <p className="text-[0.92rem] leading-[1.7] text-olive-soft">{partner.description}</p>
     </article>
@@ -37,7 +34,7 @@ function AtelierBadge({
 
 /**
  * « Fabrication française » : titre centré, la carte en relief fournie par le client au milieu,
- * le badge d'Alu Glass à gauche et celui de Vérandas Leymarie à droite (sous la carte sur mobile).
+ * le badge de l'atelier de Normandie à gauche et celui de Haute-Savoie à droite (sous la carte sur mobile).
  */
 export function HomeAteliers() {
   const [left, right] = suppliers.partners;
@@ -56,9 +53,9 @@ export function HomeAteliers() {
             Fabriquée en France, <em>choisie pour votre maison.</em>
           </h2>
           <p className="mx-auto mt-6 max-w-lg text-[1.02rem] leading-[1.8] text-olive/80">
-            Sud Véranda s’associe à deux fabricants français, l’un en Normandie, l’autre en
-            Haute-Savoie. Selon l’architecture de votre maison, nous retenons l’atelier le plus
-            adapté ; vous gardez un seul interlocuteur.
+            Sud Véranda s’associe à deux fabricants français : l’un en Normandie pour l’aluminium,
+            l’autre en Haute-Savoie pour le bois. Selon l’architecture de votre maison, nous
+            retenons l’atelier le plus adapté ; vous gardez un seul interlocuteur.
           </p>
         </div>
 

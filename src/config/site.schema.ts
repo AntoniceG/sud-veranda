@@ -57,8 +57,8 @@ const serviceSchema = z.object({
 });
 export type ServiceConfig = z.infer<typeof serviceSchema>;
 
+/** Atelier partenaire : le site ne cite que sa région, jamais le nom du fabricant. */
 const supplierSchema = z.object({
-  name: z.string().min(2),
   region: z.string().min(2),
   /** Position approximative pour la carte. */
   lat: z.number().min(41).max(52),

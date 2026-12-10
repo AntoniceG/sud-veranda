@@ -35,9 +35,9 @@ describe("site.config.ts", () => {
   });
 
   it("contient bien les deux ateliers partenaires", () => {
-    expect(siteConfig.suppliers.partners.map((partner) => partner.name)).toEqual([
-      "Alu Glass",
-      "Vérandas Leymarie",
+    expect(siteConfig.suppliers.partners.map((partner) => partner.region)).toEqual([
+      "Normandie",
+      "Haute-Savoie",
     ]);
   });
 
