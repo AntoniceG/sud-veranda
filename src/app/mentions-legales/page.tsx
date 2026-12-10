@@ -77,7 +77,11 @@ export default function LegalPage() {
               TVA intracommunautaire : <Value>{legal.vat}</Value>
             </p>
           ) : null}
-          {address ? (
+          {legal.headOffice ? (
+            <p>
+              Siège social : <Value>{legal.headOffice}</Value>
+            </p>
+          ) : address ? (
             <p>
               Siège : <Value>{address.street}</Value>, <Value>{address.postalCode}</Value>{" "}
               <Value>{address.city}</Value>

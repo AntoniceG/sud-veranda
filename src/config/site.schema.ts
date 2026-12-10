@@ -113,6 +113,8 @@ export const siteConfigSchema = z.object({
     siret: orTodo(z.string().regex(/^(?:\d ?){14}$|^(?:\d ?){9}$/)),
     registration: orTodo(z.string().min(2)).optional(),
     vat: orTodo(z.string().min(2)).optional(),
+    /** Siège social, s'il diffère de l'adresse d'accueil du public (`contact.address`). */
+    headOffice: orTodo(z.string().min(2)).optional(),
     publicationDirector: orTodo(z.string().min(2)),
     mediator: z.object({ name: orTodo(z.string().min(2)), url: orTodo(z.url()) }).optional(),
     insurer: orTodo(z.string().min(2)).optional(),

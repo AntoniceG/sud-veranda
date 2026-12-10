@@ -1,10 +1,13 @@
 # À fournir ou confirmer par le client
 
 Le build de production (`SITE_ENV=production`) échoue tant qu'une valeur `todo("…")` reste dans
-`src/config/site.config.ts`. Aujourd'hui, ce sont :
+`src/config/site.config.ts`. Il n'en reste aucune.
 
-- [ ] Raison sociale (`brand.legalName`)
-- [ ] Forme juridique, SIRET, directeur de la publication (`legal`)
+- [x] Raison sociale, forme juridique, capital, SIRET, RCS, TVA, siège social (registre des
+      entreprises)
+- [ ] Confirmer le directeur de la publication : Olivier Lesecq (dirigeant au registre)
+- [ ] Médiateur de la consommation (`legal.mediator`) : obligatoire pour une clientèle de
+      particuliers
 
 À confirmer (valeurs d'exemple dans la maquette) :
 

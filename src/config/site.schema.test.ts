@@ -41,9 +41,15 @@ describe("site.config.ts", () => {
     ]);
   });
 
+  it("est complète pour la production", () => {
+    const input = structuredClone(siteConfig) as SiteConfigInput;
+    expect(() => defineSiteConfig(input, { production: true })).not.toThrow();
+  });
+
   it("refuse la production tant qu'il reste des todo()", () => {
     const input = structuredClone(siteConfig) as SiteConfigInput;
+    input.legal.siret = todo("SIRET");
     expect(() => defineSiteConfig(input, { production: false })).not.toThrow();
-    expect(() => defineSiteConfig(input, { production: true })).toThrow(/à compléter/);
+    expect(() => defineSiteConfig(input, { production: true })).toThrow(/legal\.siret/);
   });
 });

@@ -1,5 +1,5 @@
 import { env } from "./env";
-import { defineSiteConfig, todo } from "./site.schema";
+import { defineSiteConfig } from "./site.schema";
 
 /**
  * SEUL fichier d'identité à modifier pour réutiliser le template sur une autre entreprise
@@ -13,7 +13,7 @@ export const siteConfig = defineSiteConfig(
     demo: true,
     brand: {
       name: "Sud Véranda",
-      legalName: todo("raison sociale"),
+      legalName: "SUD-VERANDA",
       tagline: "La liberté par l’extension",
       description:
         "Vérandas et extensions de maison sur mesure en Provence. Étude à domicile, démarches administratives et pose par un seul interlocuteur. Étude gratuite.",
@@ -65,9 +65,13 @@ export const siteConfig = defineSiteConfig(
       decennale: { enabled: true },
     },
     legal: {
-      legalForm: todo("forme juridique"),
-      siret: todo("SIRET"),
-      publicationDirector: todo("directeur de la publication"),
+      legalForm: "SAS (société par actions simplifiée)",
+      capital: "20 000 €",
+      siret: "924 916 158 00026",
+      registration: "RCS Aix-en-Provence 924 916 158",
+      vat: "FR48924916158",
+      headOffice: "543 avenue du Plan de Campagne, Zone commerciale Sud, 13170 Les Pennes-Mirabeau",
+      publicationDirector: "Olivier Lesecq",
       host: {
         name: "Vercel Inc.",
         address: "440 N Barranca Ave #4133, Covina, CA 91723, États-Unis",
