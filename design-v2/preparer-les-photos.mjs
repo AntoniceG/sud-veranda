@@ -19,6 +19,10 @@ const OUT = path.join(root, "public/img/photos");
 
 // Le hero est servi jusqu'à pleine largeur ; les autres photos s'affichent en tuiles (480, 960) et en
 // plein écran dans la visionneuse (1280). La carte a ses propres largeurs.
+// Visuels remplacés, gardés dans les originaux pour mémoire : jamais régénérés. « badge-25-ans.png » est le
+// badge « 50 ans » du client dont le nombre a été retouché.
+const RETIRED = new Set(["badge-50-ans"]);
+
 const WIDTHS = {
   hero: [828, 1200, 1672],
   "carte-france": [700, 1050, 1402],
@@ -26,7 +30,7 @@ const WIDTHS = {
   "departement-vaucluse": [640, 960, 1280],
   "departement-var": [640, 960, 1280],
   "departement-bouches-du-rhone": [640, 960, 1280],
-  "badge-50-ans": [320, 640, 1140],
+  "badge-25-ans": [320, 640, 1140],
   // Grandes images des pages de savoir-faire (fondus et volets) : jusqu'à la taille de l'original.
   "veranda-collines": [480, 960, 1280, 1672],
   "collines-printemps": [480, 960, 1280, 1672],
@@ -60,7 +64,7 @@ const QUALITY = {
   "departement-vaucluse": { avif: 78, webp: 90 },
   "departement-var": { avif: 78, webp: 90 },
   "departement-bouches-du-rhone": { avif: 78, webp: 90 },
-  "badge-50-ans": { avif: 70, webp: 88 },
+  "badge-25-ans": { avif: 70, webp: 88 },
 };
 const DEFAULT_QUALITY = { avif: 58, webp: 80 };
 const DEFAULT_WIDTHS = [480, 960, 1280];
@@ -75,11 +79,11 @@ const TRANSPARENT_BACKGROUND = new Set([
 ]);
 
 /**
- * Dessins en aplats de couleur sur fond blanc, posés sur une photo (badge « 50 ans d'expérience ») : tout le
+ * Dessins en aplats de couleur sur fond blanc, posés sur une photo (badge « 25 ans d'expérience ») : tout le
  * blanc disparaît, y compris dans la carte de France et dans les lettres, et les bords sont recalculés à
  * partir de la couleur pleine voisine (pas de liseré blanc sur une photo sombre). Voir `keySolidDrawing`.
  */
-const SOLID_DRAWINGS = new Set(["badge-50-ans"]);
+const SOLID_DRAWINGS = new Set(["badge-25-ans"]);
 
 /**
  * Version claire d'un dessin détouré, pour la poser sur une photo : le texte terracotta devient ivoire
@@ -88,7 +92,7 @@ const SOLID_DRAWINGS = new Set(["badge-50-ans"]);
  * carte est sous 5°, le jaune du trait vers 42°.
  */
 const LIGHT_VARIANTS = {
-  "badge-50-ans": { output: "badge-50-ans-clair", ink: [0xf6, 0xf0, 0xe7] },
+  "badge-25-ans": { output: "badge-25-ans-clair", ink: [0xf6, 0xf0, 0xe7] },
 };
 
 /**
@@ -96,7 +100,7 @@ const LIGHT_VARIANTS = {
  * `fillOutlineGap`), comme sur le dessin d'origine : l'original du badge et sa version claire (sur la
  * photo du hero, le liseré reste blanc au lieu de laisser voir la photo).
  */
-const OUTLINE_GAP = new Set(["badge-50-ans"]);
+const OUTLINE_GAP = new Set(["badge-25-ans"]);
 
 /**
  * Images refaites sous un nouveau nom. Le navigateur garde les images une semaine (next.config.ts) : refaite
@@ -105,8 +109,6 @@ const OUTLINE_GAP = new Set(["badge-50-ans"]);
  * site et supprimer les anciens fichiers.
  */
 const REVISIONS = {
-  "badge-50-ans": 2,
-  "badge-50-ans-clair": 3,
   "departement-vaucluse": 4,
   "departement-var": 5,
   "departement-bouches-du-rhone": 4,
@@ -1665,7 +1667,9 @@ await mkdir(OUT, { recursive: true });
 const only = process.argv.slice(2);
 const files = (await readdir(SOURCE)).filter(
   (file) =>
-    /\.(png|jpe?g)$/i.test(file) && (only.length === 0 || only.includes(path.parse(file).name)),
+    /\.(png|jpe?g)$/i.test(file) &&
+    !RETIRED.has(path.parse(file).name) &&
+    (only.length === 0 || only.includes(path.parse(file).name)),
 );
 
 for (const file of files) {

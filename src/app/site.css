@@ -2611,10 +2611,10 @@
 }
 
 /* ============================================================
-   Badge de confiance « 50 ans d'expérience · Fabrication française »
+   Badge de confiance « 25 ans d'expérience · Fabrication française »
    ============================================================ */
 
-/* Badge « 50 ans d'expérience » : le visuel du client détouré, sans fond. */
+/* Badge « 25 ans d'expérience » : le visuel du client détouré, sans fond. */
 .sv-trust__layer {
   display: block;
 }
