@@ -45,13 +45,15 @@ export function ScrollSequence({ sequence }: { sequence: Sequence }) {
           <div className="sv-build__stage" aria-hidden>
             {steps.map((step, i) => (
               <div key={step.slug} className="sv-build__layer" style={i ? wipe(i) : undefined}>
-                <PhotoImage
-                  slug={step.slug}
-                  alt=""
-                  widths={SCENE_WIDTHS}
-                  sizes="(min-width: 1280px) 76rem, 120vw"
-                  objectPosition={objectPosition}
-                />
+                <div className="sv-build__photo">
+                  <PhotoImage
+                    slug={step.slug}
+                    alt=""
+                    widths={SCENE_WIDTHS}
+                    sizes="(min-width: 1280px) 76rem, 120vw"
+                    objectPosition={objectPosition}
+                  />
+                </div>
               </div>
             ))}
             {steps.slice(1).map((step, i) => (

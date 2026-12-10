@@ -341,12 +341,24 @@
   color: var(--terracotta);
 }
 
+/* Le volet est un cadre qui entre par la gauche pendant que sa photo recule d'autant (elle reste donc
+   immobile). Tout en `translate`, comme le filet doré : les deux avancent dans la même image. Avec un
+   `clip-path`, la photo, redessinée à part, prenait du retard sur le filet pendant le défilement. */
 @keyframes build-wipe {
   from {
-    clip-path: inset(0 100% 0 0);
+    translate: -100cqw 0;
   }
   to {
-    clip-path: inset(0);
+    translate: 0 0;
+  }
+}
+
+@keyframes build-hold {
+  from {
+    translate: 100cqw 0;
+  }
+  to {
+    translate: 0 0;
   }
 }
 
@@ -447,13 +459,23 @@
     .sv-build__layer {
       position: absolute;
       inset: 0;
+      overflow: hidden;
+    }
+
+    .sv-build__photo {
+      height: 100%;
     }
 
     /* Les bornes `--from` et `--to` de chaque volet et de chaque texte sont calculées par le composant. */
-    .sv-build__layer + .sv-build__layer {
+    .sv-build__layer + .sv-build__layer,
+    .sv-build__layer + .sv-build__layer .sv-build__photo {
       animation: build-wipe linear both;
       animation-timeline: --build;
       animation-range: contain var(--from) contain var(--to);
+    }
+
+    .sv-build__layer + .sv-build__layer .sv-build__photo {
+      animation-name: build-hold;
     }
 
     /* Filet doré au bord du volet. */
