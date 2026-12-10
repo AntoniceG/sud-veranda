@@ -2,13 +2,14 @@ import "server-only";
 import { Resend } from "resend";
 import { getServerEnv } from "@/config/server-env";
 import { siteConfig } from "@/config/site.config";
+import { realValue } from "@/config/site.schema";
 import type { RenderedEmail } from "./templates";
 
 let resend: Resend | undefined;
 
 /**
  * Envoie un e-mail via Resend. L'expéditeur est `RESEND_FROM_EMAIL` (domaine vérifié) ; les
- * réponses reviennent à la même adresse, qui redirige vers la boîte de l'équipe.
+ * réponses reviennent à l'e-mail de contact du site, qui peut être sur un autre domaine.
  */
 export async function sendEmail(to: string, email: RenderedEmail): Promise<void> {
   const env = getServerEnv();
@@ -16,7 +17,7 @@ export async function sendEmail(to: string, email: RenderedEmail): Promise<void>
   const { error } = await resend.emails.send({
     from: `${siteConfig.brand.name} <${env.RESEND_FROM_EMAIL}>`,
     to,
-    replyTo: env.RESEND_FROM_EMAIL,
+    replyTo: realValue(siteConfig.contact.email) ?? env.RESEND_FROM_EMAIL,
     subject: email.subject,
     html: email.html,
     text: email.text,

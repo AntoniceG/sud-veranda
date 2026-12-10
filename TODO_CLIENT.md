@@ -8,7 +8,7 @@ Le build de production (`SITE_ENV=production`) échoue tant qu'une valeur `todo(
 
 À confirmer (valeurs d'exemple dans la maquette) :
 
-- [x] E-mail de contact (`contact.email`) : contact@sud-veranda.fr
+- [x] E-mail de contact (`contact.email`) : contact@sud-veranda.com
 - [ ] Confirmer le téléphone et l'adresse repris de la fiche Google
 - [x] Délai de rappel promis : « sous 48 h ouvrées » (`promise.callbackDelay`), confirmé
 - [ ] Garantie décennale : assureur et attestation (`certifications.decennale`, `legal.insurer`)

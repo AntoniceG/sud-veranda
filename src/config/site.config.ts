@@ -28,7 +28,7 @@ export const siteConfig = defineSiteConfig(
     contact: {
       // Téléphone et adresse : ceux de la fiche Google de l'entreprise. E-mail fourni par le client.
       phone: { display: "04 42 75 51 58", e164: "+33442755158" },
-      email: "contact@sud-veranda.fr",
+      email: "contact@sud-veranda.com",
       address: {
         street: "Le Petit Péage, 554 route de Calas (CD543)",
         postalCode: "13170",
