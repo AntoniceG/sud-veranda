@@ -1,8 +1,30 @@
 import type { NextConfig } from "next";
 
-// CSP volontairement absente : elle dépend de Turnstile (et d'un futur outil de mesure) et sera
-// posée avant le lancement chez le client.
+const isDev = process.env.NODE_ENV === "development";
+const TURNSTILE = "https://challenges.cloudflare.com";
+
+// Seules sources autorisées : le site lui-même, et Cloudflare pour l'anti-robot du devis. Un nouvel
+// outil externe (mesure d'audience, carte, vidéo) doit être ajouté ici, sinon il sera bloqué.
+// 'unsafe-inline' reste nécessaire aux scripts de Next tant que les pages sont prérendues sans nonce.
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  // 'unsafe-eval' : outils de développement de React, jamais en production.
+  `script-src 'self' 'unsafe-inline' ${TURNSTILE}${isDev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  `frame-src ${TURNSTILE}`,
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  // Sur Vercel seulement : un essai local en http depuis un téléphone resterait possible.
+  ...(process.env.VERCEL ? ["upgrade-insecure-requests"] : []),
+].join("; ");
+
 const securityHeaders = [
+  { key: "Content-Security-Policy", value: contentSecurityPolicy },
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },

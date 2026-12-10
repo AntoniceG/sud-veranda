@@ -104,8 +104,8 @@ variable manquante est une erreur explicite, jamais un lead perdu en silence.
 - Hors production : `noindex` partout et `robots.txt` interdit tout (maquette, aperçus, dev).
 - `env.isPublicDeployment` (`SITE_ENV=production` ou `VERCEL_ENV=production`) masque les contenus
   fictifs dès que `demo` vaut `false`.
-- En-têtes de sécurité dans `next.config.ts` (HSTS, nosniff, X-Frame-Options, Referrer-Policy,
-  Permissions-Policy). La CSP viendra avant le lancement chez le client.
+- En-têtes de sécurité dans `next.config.ts` (CSP, HSTS, nosniff, X-Frame-Options, Referrer-Policy,
+  Permissions-Policy). Tout nouveau service externe doit être autorisé dans la CSP.
 - Aucun cookie publicitaire ni outil de mesure : seulement `sessionStorage` (provenance de la
   visite, brouillon du devis).
 
